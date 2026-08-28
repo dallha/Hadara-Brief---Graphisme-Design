@@ -3,28 +3,24 @@ PublicChatService — Assistant commercial intelligent pour le chat public.
 
 Ce module transforme le chatbot de simple FAQ en assistant commercial
 capable de :
-- Détecter l'intention de l'utilisateur (11 intents)
+- Détecter l'intention de l'utilisateur (12 intents)
+- Maintenir le contexte conversationnel entre les tours
+- Gérer les références implicites ("3 mètres" après "bâche")
+- Accumuler les entities (service, dimension, quantité, urgence)
 - Fournir des estimations de prix via le Pricing Engine
 - Poser des questions ciblées quand l'information est insuffisante
 - Répondre aux questions sur le studio, les services, la localisation
 - Rediriger vers le brief uniquement quand nécessaire
 
 Architecture :
-    User message
-        ↓
-    IntentDetector
-        ↓
-    ├── GREETING → salutation
-    ├── SERVICE_REQUEST → besoin spécifique + questions ciblées
-    ├── PRICING → PricingEngine + estimation
-    ├── PRICING_CLARIFICATION → questions sur le prix
-    ├── SERVICES → catalogue complet
-    ├── ABOUT_STUDIO → informations sur le studio
-    ├── LOCATION → localisation
-    ├── CONTACT → coordonnées
-    ├── BRIEF → formulaire
-    ├── HUMAN_CONTACT → contact humain
-    └── FAQ → base de connaissances
+    message 1: "Je veux une bâche"
+        → intent=SERVICE_REQUEST, service=bache
+    message 2: "3 mètres"
+        → intent=CLARIFICATION, entities={dimension: "3m"}
+    message 3: "Et pour 2 exemplaires ?"
+        → intent=CLARIFICATION, entities={dimension: "3m", quantity: 2}
+    message 4: "Quel est le prix ?"
+        → intent=PRICING, service=bache, entities={dimension: "3m", quantity: 2}
 
     Le Pricing Engine reste souverain. Le LLM ne fabrique jamais de prix.
 """
@@ -38,6 +34,12 @@ from enum import Enum
 from typing import Optional
 
 from hadara_ai.brand.profile import PROFILE, Service
+from hadara_ai.services.conversation import (
+    ConversationContext,
+    ConversationEntities,
+    ConversationPhase,
+    conversation_store,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -51,6 +53,7 @@ class Intent(Enum):
     SERVICE_REQUEST = "service_request"
     PRICING = "pricing"
     PRICING_CLARIFICATION = "pricing_clarification"
+    CLARIFICATION = "clarification"
     SERVICES = "services"
     ABOUT_STUDIO = "about_studio"
     LOCATION = "location"
@@ -111,9 +114,17 @@ BRIEF_KEYWORDS = [
 class IntentDetector:
     """Détecte l'intention de l'utilisateur à partir de son message."""
 
-    def detect(self, message: str) -> DetectedIntent:
+    def detect(
+        self, message: str, context: Optional[ConversationContext] = None
+    ) -> DetectedIntent:
         """Analyse le message et retourne l'intention détectée."""
         lower = message.lower().strip()
+
+        # Si on a un contexte et qu'on attend une clarification
+        if context and context.is_awaiting_clarification():
+            clarification = self._detect_clarification(lower, context)
+            if clarification:
+                return clarification
 
         # 1. Salutation (priorité haute si message court)
         if any(kw in lower for kw in GREETING_KEYWORDS):
@@ -154,6 +165,14 @@ class IntentDetector:
                 extracted_info=self._extract_info(lower),
             )
         elif has_pricing_keyword:
+            # Si on a un contexte avec un service, utiliser ce service
+            if context and context.entities.service:
+                return DetectedIntent(
+                    intent=Intent.PRICING,
+                    service=context.entities.service,
+                    confidence=0.85,
+                    extracted_info=self._extract_info(lower),
+                )
             return DetectedIntent(
                 intent=Intent.PRICING,
                 confidence=0.7,
@@ -204,6 +223,46 @@ class IntentDetector:
                 return DetectedIntent(intent=Intent.FAQ, confidence=0.7)
 
         return DetectedIntent(intent=Intent.UNKNOWN, confidence=0.3)
+
+    def _detect_clarification(
+        self, text: str, context: ConversationContext
+    ) -> Optional[DetectedIntent]:
+        """Détecte les clarifications dans le contexte d'une conversation."""
+        # Extraire les nouvelles entities
+        new_info = self._extract_info(text)
+
+        # Si on a des nouvelles entities, c'est une clarification
+        if new_info:
+            return DetectedIntent(
+                intent=Intent.CLARIFICATION,
+                service=context.entities.service,
+                confidence=0.8,
+                extracted_info=new_info,
+            )
+
+        # Si c'est un message court sans intent clair, c'est probablement
+        # une réponse à une question de clarification
+        if len(text.split()) <= 5:
+            # Vérifier si c'est un nombre (dimension, quantité)
+            if re.search(r"\d+", text):
+                return DetectedIntent(
+                    intent=Intent.CLARIFICATION,
+                    service=context.entities.service,
+                    confidence=0.75,
+                    extracted_info=self._extract_info(text),
+                )
+
+            # Vérifier si c'est une réponse courte (oui, non, etc.)
+            short_answers = ["oui", "non", "ok", "d'accord", "merci", "super"]
+            if text in short_answers:
+                return DetectedIntent(
+                    intent=Intent.CLARIFICATION,
+                    service=context.entities.service,
+                    confidence=0.7,
+                    extracted_info={},
+                )
+
+        return None
 
     def _extract_info(self, text: str) -> dict:
         """Extrait les informations exploitables du message."""
@@ -513,28 +572,72 @@ class PublicChatService:
         self.detector = IntentDetector()
         self.responder = ResponseGenerator()
 
-    def process_message(self, user_message: str) -> str:
-        """Traite un message utilisateur et retourne la réponse."""
-        detected = self.detector.detect(user_message)
+    def process_message(
+        self, user_message: str, session_id: Optional[str] = None
+    ) -> tuple[str, str]:
+        """Traite un message utilisateur et retourne (réponse, session_id).
+
+        Args:
+            user_message: Le message de l'utilisateur
+            session_id: ID de session optionnel pour la conversation
+
+        Returns:
+            Tuple (réponse, session_id)
+        """
+        # Récupérer ou créer le contexte conversationnel
+        ctx = conversation_store.get_or_create(session_id)
+
+        # Ajouter le message utilisateur
+        ctx.add_user_message(user_message)
+
+        # Détecter l'intention avec le contexte
+        detected = self.detector.detect(user_message, ctx)
 
         logger.info(
-            "Chat intent: %s (service=%s, confidence=%.2f)",
+            "Chat intent: %s (service=%s, confidence=%.2f, turn=%d)",
             detected.intent.value,
             detected.service.key if detected.service else None,
             detected.confidence,
+            ctx.turn_count,
         )
 
+        # Générer la réponse selon l'intention
+        response = self._generate_response(detected, ctx)
+
+        # Mettre à jour le contexte
+        self._update_context(ctx, detected)
+
+        # Ajouter la réponse au contexte
+        ctx.add_assistant_message(response, detected.intent.value)
+
+        # Sauvegarder le contexte
+        conversation_store.get_or_create(ctx.session_id)
+
+        return response, ctx.session_id
+
+    def _generate_response(
+        self, detected: DetectedIntent, ctx: ConversationContext
+    ) -> str:
+        """Génère la réponse selon l'intention détectée."""
         if detected.intent == Intent.GREETING:
             return self.responder.generate_greeting()
 
         elif detected.intent == Intent.SERVICE_REQUEST:
+            # Mettre à jour le service dans le contexte
+            if detected.service:
+                ctx.set_service(detected.service)
             return self.responder.generate_service_request(
                 detected.service, detected.extracted_info
             )
 
+        elif detected.intent == Intent.CLARIFICATION:
+            return self._handle_clarification(detected, ctx)
+
         elif detected.intent == Intent.PRICING:
+            # Utiliser le service du contexte si pas dans la détection
+            service = detected.service or ctx.entities.service
             return self.responder.generate_pricing(
-                detected.service, detected.extracted_info
+                service, detected.extracted_info
             )
 
         elif detected.intent == Intent.SERVICES:
@@ -556,10 +659,72 @@ class PublicChatService:
             return self.responder.generate_human_contact()
 
         elif detected.intent == Intent.FAQ:
-            return self.responder.generate_faq(user_message)
+            return self.responder.generate_faq()
 
         else:
             return self.responder.generate_fallback()
+
+    def _handle_clarification(
+        self, detected: DetectedIntent, ctx: ConversationContext
+    ) -> str:
+        """Gère les clarifications dans la conversation."""
+        if not detected.extracted_info:
+            return "Pouvez-vous préciser votre demande ?"
+
+        # Fusionner les nouvelles entities avec le contexte
+        new_entities = ConversationEntities(
+            dimension=detected.extracted_info.get("dimension"),
+            quantity=detected.extracted_info.get("quantity"),
+            urgency=detected.extracted_info.get("urgency"),
+            context=detected.extracted_info.get("context"),
+        )
+        ctx.update_entities(new_entities)
+
+        # Si on a un service et des infos, proposer une estimation
+        if ctx.entities.service:
+            # Vérifier si on a assez d'infos pour un devis
+            if ctx.entities.dimension or ctx.entities.quantity:
+                estimate = pricing_integration.get_estimate(
+                    ctx.entities.service, ctx.entities.to_dict()
+                )
+                return self.responder._format_pricing_response(
+                    estimate, ctx.entities.to_dict()
+                )
+            else:
+                # Demander des précisions
+                return self.responder._ask_clarification_questions(
+                    ctx.entities.service
+                )
+
+        return "Pouvez-vous me dire quel service vous intéresse ?"
+
+    def _update_context(
+        self, ctx: ConversationContext, detected: DetectedIntent
+    ) -> None:
+        """Met à jour le contexte après traitement."""
+        # Mettre à jour le dernier intent
+        ctx.last_intent = detected.intent.value
+
+        # Si on a un service, le sauvegarder
+        if detected.service:
+            ctx.last_service_mentioned = detected.service
+
+        # Mettre à jour la phase selon l'intention
+        if detected.intent == Intent.PRICING:
+            ctx.mark_pricing_ready()
+        elif detected.intent == Intent.BRIEF:
+            ctx.mark_conversion()
+        elif detected.intent == Intent.SERVICE_REQUEST:
+            if not detected.extracted_info:
+                ctx.mark_clarification_needed([
+                    "dimensions", "quantité", "délai"
+                ])
+        elif detected.intent == Intent.CLARIFICATION:
+            # Si on a assez d'infos, on peut passer au pricing
+            if ctx.entities.service and (
+                ctx.entities.dimension or ctx.entities.quantity
+            ):
+                ctx.mark_pricing_ready()
 
 
 # ─────────────────────────────────────────────────────────────────────────────

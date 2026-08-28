@@ -20,33 +20,34 @@ class TestPublicChatService(unittest.TestCase):
 
     def test_greeting_returns_welcome(self):
         from hadara_ai.services.public_chat import public_chat
-        result = public_chat.process_message("Bonjour")
-        self.assertIn("Niass Madina", result)
+        response, session_id = public_chat.process_message("Bonjour")
+        self.assertIn("Niass Madina", response)
+        self.assertIsNotNone(session_id)
 
     def test_pricing_request_with_project_type(self):
         from hadara_ai.services.public_chat import public_chat
-        result = public_chat.process_message("Combien coûte un logo ?")
-        self.assertIn("FCFA", result)
+        response, _ = public_chat.process_message("Combien coûte un logo ?")
+        self.assertIn("FCFA", response)
 
     def test_pricing_request_bache(self):
         from hadara_ai.services.public_chat import public_chat
-        result = public_chat.process_message("Prix d'une bâche")
-        self.assertIn("FCFA", result)
+        response, _ = public_chat.process_message("Prix d'une bâche")
+        self.assertIn("FCFA", response)
 
     def test_service_inquiry(self):
         from hadara_ai.services.public_chat import public_chat
-        result = public_chat.process_message("Je veux une affiche")
-        self.assertIn("affiche", result.lower())
+        response, _ = public_chat.process_message("Je veux une affiche")
+        self.assertIn("affiche", response.lower())
 
     def test_human_contact(self):
         from hadara_ai.services.public_chat import public_chat
-        result = public_chat.process_message("Parler à un humain")
-        self.assertIn("WhatsApp", result)
+        response, _ = public_chat.process_message("Parler à un humain")
+        self.assertIn("WhatsApp", response)
 
     def test_fallback_for_unknown(self):
         from hadara_ai.services.public_chat import public_chat
-        result = public_chat.process_message("abc xyz 123")
-        self.assertIn("services", result.lower())
+        response, _ = public_chat.process_message("abc xyz 123")
+        self.assertIn("services", response.lower())
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -134,7 +135,7 @@ class TestCompatibilityServiceChat(unittest.TestCase):
 
     @patch("hadara_ai.services.compatibility.public_chat_instance")
     def test_chat_returns_reply(self, mock_pci):
-        mock_pci.process_message.return_value = "Bonjour !"
+        mock_pci.process_message.return_value = ("Bonjour !", "session-1")
         from hadara_ai.services.compatibility import chat
         result = chat([{"role": "user", "content": "Bonjour"}])
         self.assertIsInstance(result, str)
@@ -142,7 +143,7 @@ class TestCompatibilityServiceChat(unittest.TestCase):
 
     @patch("hadara_ai.services.compatibility.public_chat_instance")
     def test_chat_strips_markdown(self, mock_pci):
-        mock_pci.process_message.return_value = "```json\nGras\n```"
+        mock_pci.process_message.return_value = ("```json\nGras\n```", "session-1")
         from hadara_ai.services.compatibility import chat
         result = chat([{"role": "user", "content": "test"}])
         self.assertNotIn("```", result)
@@ -156,7 +157,7 @@ class TestCompatibilityServiceChat(unittest.TestCase):
 
     @patch("hadara_ai.services.compatibility.public_chat_instance")
     def test_chat_includes_system_prompt(self, mock_pci):
-        mock_pci.process_message.return_value = "Bonjour ! Je suis Mme Niass Madina"
+        mock_pci.process_message.return_value = ("Bonjour ! Je suis Mme Niass Madina", "session-1")
         from hadara_ai.services.compatibility import chat
         result = chat([{"role": "user", "content": "Bonjour"}])
         self.assertIn("Niass Madina", result)
@@ -312,25 +313,94 @@ class TestBusinessProfile(unittest.TestCase):
 
 
 # ─────────────────────────────────────────────────────────────────────────────
-# Tests de l'assitant (P1.5.3)
+# Tests de la Conversation Context (P1.5.4)
 # ─────────────────────────────────────────────────────────────────────────────
+
+class TestConversationContext(unittest.TestCase):
+    """Tests de la mémoire conversationnelle."""
+
+    def test_session_creation(self):
+        from hadara_ai.services.conversation import ConversationStore
+        store = ConversationStore()
+        ctx = store.get_or_create()
+        self.assertIsNotNone(ctx.session_id)
+        self.assertEqual(ctx.turn_count, 0)
+
+    def test_session_reuse(self):
+        from hadara_ai.services.conversation import ConversationStore
+        store = ConversationStore()
+        ctx1 = store.get_or_create("test-123")
+        ctx2 = store.get_or_create("test-123")
+        self.assertEqual(ctx1.session_id, ctx2.session_id)
+
+    def test_entity_merge(self):
+        from hadara_ai.services.conversation import ConversationEntities
+        from hadara_ai.brand.profile import PROFILE
+
+        e1 = ConversationEntities(service=PROFILE.services.find_by_key("bache"))
+        e2 = ConversationEntities(dimension="3m")
+        merged = e1.merge(e2)
+
+        self.assertEqual(merged.service.key, "bache")
+        self.assertEqual(merged.dimension, "3m")
+
+    def test_entity_accumulation(self):
+        from hadara_ai.services.public_chat import public_chat
+
+        # Tour 1: demande de service
+        response1, session_id = public_chat.process_message("Je veux une bâche")
+        self.assertIn("bâche", response1.lower())
+
+        # Tour 2: clarification dimension
+        response2, _ = public_chat.process_message("3 mètres")
+        # Devrait contenir une estimation ou des questions
+        self.assertTrue(len(response2) > 0)
+
+    def test_multi_turn_conversation(self):
+        from hadara_ai.services.public_chat import public_chat
+
+        # Tour 1: demande de service
+        _, session_id = public_chat.process_message("Je veux un logo")
+
+        # Tour 2: clarification
+        _, _ = public_chat.process_message("Pour mon entreprise", session_id)
+
+        # Tour 3: demande de prix
+        response, _ = public_chat.process_message("Quel est le prix ?", session_id)
+        self.assertIn("FCFA", response)
+
+    def test_context_preserves_service(self):
+        from hadara_ai.services.public_chat import public_chat
+        from hadara_ai.services.conversation import conversation_store
+
+        # Tour 1: demande de bâche
+        _, session_id = public_chat.process_message("Je veux une bâche")
+
+        # Vérifier que le service est dans le contexte
+        ctx = conversation_store.get(session_id)
+        self.assertIsNotNone(ctx)
+        self.assertEqual(ctx.entities.service.key, "bache")
+
+        # Tour 2: clarification avec dimensions
+        response, _ = public_chat.process_message("5 mètres de large", session_id)
+        # Devrait utiliser le service bâche du contexte et donner une estimation
+        self.assertIn("FCFA", response)
 
 class TestAssistantIdentity(unittest.TestCase):
     """Tests que l'assistant utilise toujours la bonne identité."""
 
     def test_assistant_uses_correct_name(self):
         from hadara_ai.services.public_chat import public_chat
-        result = public_chat.process_message("Bonjour")
-        self.assertIn("Niass Madina", result)
+        response, _ = public_chat.process_message("Bonjour")
+        self.assertIn("Niass Madina", response)
 
     def test_assistant_uses_correct_phone(self):
         from hadara_ai.services.public_chat import public_chat
-        result = public_chat.process_message("Votre numéro ?")
-        self.assertIn("77 623 27 41", result)
+        response, _ = public_chat.process_message("Votre numéro ?")
+        self.assertIn("77 623 27 41", response)
 
     def test_assistant_never_invents_price(self):
         from hadara_ai.services.public_chat import public_chat
-        result = public_chat.process_message("Combien coûte un logo ?")
-        self.assertIn("FCFA", result)
-        # The PricingEngine calculates prices dynamically, not static defaults
-        self.assertTrue(any(str(x) in result for x in range(10, 100)))
+        response, _ = public_chat.process_message("Combien coûte un logo ?")
+        self.assertIn("FCFA", response)
+        self.assertTrue(any(str(x) in response for x in range(10, 100)))

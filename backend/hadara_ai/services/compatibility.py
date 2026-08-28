@@ -95,7 +95,7 @@ def chat(messages: list[dict[str, str]]) -> str:
     if len(messages) <= 1:
         user_message = messages[-1]["content"] if messages else ""
         try:
-            response = public_chat_instance.process_message(user_message)
+            response, _session_id = public_chat_instance.process_message(user_message)
             return _strip_markdown(response)
         except Exception as e:
             logger.error("Erreur public_chat: %s", e)

@@ -1,8 +1,7 @@
 """
 Tests de la couche IA — AI-Safe, robustesse JSON, fallback provider.
 
-Ces tests vérifient `analyze_brief_with_ai` depuis le Core (`hadara_ai.services.ai_service`)
-et la couche de compatibilité (`api.ai_utils`).
+Ces tests vérifient `analyze_brief_with_ai` depuis le Core (`hadara_ai.services.ai_service`).
 """
 
 import json
@@ -11,7 +10,6 @@ from unittest.mock import patch, MagicMock
 
 from hadara_ai.services.ai_service import analyze_brief_with_ai
 from hadara_ai.services.ai_service import get_ai_response
-from api.ai_utils import analyze_brief_with_ai as compat_analyze_brief
 
 
 class BriefStub:
@@ -232,37 +230,6 @@ class TestValidResponse(unittest.TestCase):
         self.assertEqual(res["ai"]["decision_recommandee"], "ACCEPTER")
         self.assertEqual(res["engine_version"], "pricing-v1.0")
         self.assertEqual(res["pricing"]["prix_min"], 50000)
-
-
-class TestCompatibilityLayer(unittest.TestCase):
-    """La couche de compatibilité `api.ai_utils` fonctionne correctement."""
-
-    def setUp(self):
-        self.pricing_result = {
-            "engine_version": "pricing-v1.0",
-            "prix_min_fcfa": 50000,
-            "prix_max_fcfa": 80000,
-            "heures_min": 4,
-            "heures_max": 8,
-            "delai_min_jours": 2,
-            "delai_max_jours": 5,
-            "score_complexite": 6,
-            "score_completude": 80,
-            "acompte_conseille": 25000,
-        }
-
-    @patch("hadara_ai.services.ai_service.get_ai_response")
-    def test_compat_layer_delegates_to_core(self, mock_get_ai_response):
-        """api.ai_utils.analyze_brief_with_ai délègue bien au Core."""
-        mock_response = MagicMock()
-        mock_response.content = json.dumps({"statut_brief": "exploitable"})
-        mock_get_ai_response.return_value = mock_response
-
-        brief = BriefStub()
-        res = compat_analyze_brief(brief, self.pricing_result)
-
-        self.assertTrue(mock_get_ai_response.called)
-        self.assertEqual(res["ai"]["statut_brief"], "exploitable")
 
 
 if __name__ == "__main__":

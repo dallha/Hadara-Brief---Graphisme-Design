@@ -1,7 +1,7 @@
 from django.contrib import admin
 from django.db.models import Sum
 from django.utils.html import format_html
-from .models import Brief, PortfolioItem, StoreProduct, Template, ToolUsageLog, Client, BillingDocument, BillingLine, Payment
+from .models import Brief, PortfolioItem, StoreProduct, Template, Client, BillingDocument, BillingLine, Payment
 from hadara_ai.services.ai_service import analyze_brief_with_ai
 from django.contrib import messages
 
@@ -891,14 +891,6 @@ class TemplateAdmin(admin.ModelAdmin):
             'fields': ('default_budget_range', 'suggested_price_fcfa', 'id', 'usage_count')
         }),
     )
-
-@admin.register(ToolUsageLog)
-class ToolUsageLogAdmin(admin.ModelAdmin):
-    list_display = ('tool_name', 'created_at', 'ip_address')
-    list_filter = ('tool_name', 'created_at')
-    search_fields = ('tool_name', 'ip_address')
-    readonly_fields = ('created_at',)
-
 
 # ─── MODULE FACTURATION & REVENUS ────────────────────────────────────────────────────
 

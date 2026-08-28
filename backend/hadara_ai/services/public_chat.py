@@ -284,6 +284,7 @@ class IntentDetector:
         qty_patterns = [
             r"(\d+)\s*(?:pièce|piece|exemplaire|unité|unit|nb)",
             r"(\d+)\s*(?:x|×)\s*(?:pièce|piece)",
+            r"(\d+)\s+(?:logo|affiche|bâche|bache|flyer|carte|dépliant|depliant|brochure)",
         ]
         for pattern in qty_patterns:
             qty_match = re.search(pattern, text)

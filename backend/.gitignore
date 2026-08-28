@@ -15,5 +15,3 @@ __pycache__/
 # SQLite
 db.sqlite3
 db.sqlite3-journal
-
-test_*.py

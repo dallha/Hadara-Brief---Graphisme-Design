@@ -384,7 +384,9 @@ class ResponseGenerator:
             f"{PROFILE.identity.assistant_role}.\n\n"
             "Je peux vous renseigner sur nos services et vous donner "
             "une estimation pour votre projet.\n\n"
-            "Que recherchez-vous ?"
+            "Que recherchez-vous ?\n\n"
+            "💡 **Exemples** : « Je veux un logo », « Prix d'une bâche », "
+            "« Où êtes-vous ? »"
         )
 
     def generate_service_request(
@@ -406,12 +408,13 @@ class ResponseGenerator:
             f"**{service.name}** — excellent choix !\n\n"
             f"Fourchette de base : **{service.price_min:,} à {service.price_max:,} FCFA**\n"
             f"Délai estimé : {service.delay_min_days} à {service.delay_max_days} jours\n\n"
-            "Pour affiner l'estimation, j'aurais besoin de quelques précisions :\n\n"
-            "1. **Dimensions** : quelle taille souhaitez-vous ?\n"
-            "2. **Quantité** : combien d'exemplaires ?\n"
-            "3. **Délai** : quand avez-vous besoin du livrable ?\n\n"
-            "Ou vous pouvez "
-            "[remplir notre brief](/brief) pour un devis complet."
+            "Pour affiner l'estimation, précisez-moi :\n\n"
+            "1️⃣ **Dimensions** : quelle taille ? (ex: 3x2m)\n"
+            "2️⃣ **Quantité** : combien d'exemplaires ?\n"
+            "3️⃣ **Délai** : date souhaitée ?\n\n"
+            "💬 *Répondez avec les dimensions ou la quantité, "
+            "je calculerai automatiquement !*\n\n"
+            "📋 Ou [remplissez notre brief](/brief) pour un devis complet."
         )
 
     def generate_pricing(
@@ -449,12 +452,17 @@ class ResponseGenerator:
                 )
             if extra_info.get("dimension"):
                 response += f"📏 Format détecté : {extra_info['dimension']}\n\n"
+            if extra_info.get("quantity"):
+                response += f"📦 Quantité : {extra_info['quantity']} exemplaire(s)\n\n"
 
         response += (
             "Ces tarifs sont indicatifs et peuvent varier selon les "
-            "spécifications exactes (finition, quantité, complexité).\n\n"
-            "Pour un devis définitif, "
-            "[remplissez notre brief](/brief) ou donnez-moi plus de détails."
+            "spécifications exactes.\n\n"
+            "📋 **Pour un devis définitif** :\n"
+            "• [Remplissez notre brief](/brief)\n"
+            f"• 📞 WhatsApp : [{PROFILE.contacts.phone_primary}]"
+            f"(https://wa.me/{PROFILE.contacts.whatsapp_primary.replace('+', '')})\n\n"
+            "💬 *Autre question ? Je suis là !*"
         )
 
         return response
@@ -520,24 +528,34 @@ class ResponseGenerator:
         return (
             "**Contactez-nous**\n\n"
             f"📱 **WhatsApp** : [{PROFILE.contacts.phone_primary}]"
-            f"(https://wa.me/{PROFILE.contacts.whatsapp_primary})\n"
-            f"📱 **WhatsApp** : [{PROFILE.contacts.phone_secondary}]"
-            f"(https://wa.me/{PROFILE.contacts.whatsapp_secondary})\n"
+            f"(https://wa.me/{PROFILE.contacts.whatsapp_primary.replace('+', '')})\n"
+            f"📱 **WhatsApp secondaire** : [{PROFILE.contacts.phone_secondary}]"
+            f"(https://wa.me/{PROFILE.contacts.whatsapp_secondary.replace('+', '')})\n"
             f"✉️ **Email** : {PROFILE.contacts.email}\n"
             f"🎨 **Behance** : {PROFILE.contacts.behance}\n\n"
-            "Nous sommes disponibles du lundi au samedi."
+            "💬 *Envoyez-nous un message sur WhatsApp pour une réponse rapide !*"
         )
 
     def generate_human_contact(self) -> str:
         """Contact humain."""
-        return self.generate_contact()
+        return (
+            " Je vous connecte immédiatement à notre équipe.\n\n"
+            f"📱 **WhatsApp** : [{PROFILE.contacts.phone_primary}]"
+            f"(https://wa.me/{PROFILE.contacts.whatsapp_primary.replace('+', '')})\n\n"
+            "💬 *Cliquez sur le lien pour démarrer une conversation !*"
+        )
 
     def generate_brief(self) -> str:
         """Encourage le formulaire de brief."""
         return (
-            "Pour soumettre un brief, rendez-vous sur "
-            "[notre formulaire](/brief). C'est gratuit et sans engagement !\n\n"
-            "Je peux aussi vous donner une estimation avant si vous le souhaitez."
+            "📋 **Soumettez votre brief**\n\n"
+            "Rendez-vous sur [notre formulaire](/brief) pour nous décrire "
+            "votre projet. C'est gratuit et sans engagement !\n\n"
+            "✨ **En 2 minutes** vous aurez :\n"
+            "• Une estimation personnalisée\n"
+            "• Un devis sous 24h\n"
+            "• Un contact dédié\n\n"
+            "Ou continuez ici avec vos questions ! 😊"
         )
 
     def generate_faq(self, question: Optional[str] = None) -> str:

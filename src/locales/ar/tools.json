@@ -22,7 +22,8 @@
     "watermark": "علامة مائية",
     "qrCode": "رمز QR",
     "ocr": "استخراج النص",
-    "timer": "مؤقت الفوترة"
+    "timer": "مؤقت الفوترة",
+    "graphisteprint": "غرافيست برينت"
   },
   "hub": {
     "badge": "مجموعة أدوات حضارة",
@@ -363,7 +364,14 @@
     "importSilhouette": "استيراد شكلي الخاص (PNG)",
     "sectionComposition": "03 — التكوين",
     "density": "الكثافة",
-    "densityLevels": ["", "متباعد", "خفيف", "متوازن", "متراص", "كثيف"],
+    "densityLevels": [
+      "",
+      "متباعد",
+      "خفيف",
+      "متوازن",
+      "متراص",
+      "كثيف"
+    ],
     "densityMin": "متباعد",
     "densityMax": "كثيف",
     "maxWords": "أقصى عدد كلمات ({{count}})",

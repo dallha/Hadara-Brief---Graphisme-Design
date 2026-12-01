@@ -19,7 +19,8 @@
       "darkDesc": "Guddi",
       "light": "Leer",
       "lightDesc": "Bëccëg"
-    }
+    },
+    "print": "Móol"
   },
   "splash": {
     "studioHd": "Studio bu Design bu kawe HD",
@@ -116,7 +117,9 @@
       "title": "Ndax jàppandi nga ngir rafetal sa melokaan ?",
       "subtitle": "Feesalal ab bëgg-bëgg bu gàtt te jot ci sa dewi ci 24 waxtu.",
       "button": "Tàmbali sama sémb"
-    }
+    },
+    "ctaPrintOrder": "Yónne ab móol",
+    "ctaPrintTracking": "Topp sa komànd"
   },
   "whatsapp": {
     "defaultMessage": "Salaam El Hadji Abdoulaye Niass, dama bëggoon waxtaan ak yaw ci ab sémbu nataal / dalu web.",

@@ -278,7 +278,10 @@
         "manager": "Saytukat (gp_manager)",
         "operator": "Liggéeykat (gp_operator)"
       },
-      "sessionChecking": "Mi ngi seet sa duggu..."
+      "sessionChecking": "Mi ngi seet sa duggu...",
+      "clientShortcutsTitle": "Kiliyaan nga?",
+      "publicOrderLink": "Yónne ab dencukaay",
+      "trackingLink": "Topp komànd"
     },
     "tabs": {
       "orders": "Santaane yi",

@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useLocation } from 'react-router-dom';
-import { Wand2, QrCode, FileText, Receipt, Palette, Smartphone, Stamp, FileImage, Timer, Calculator, Cloud, Maximize2 } from 'lucide-react';
+import { Wand2, QrCode, FileText, Receipt, Palette, Smartphone, Stamp, FileImage, Timer, Calculator, Cloud, Maximize2, Printer } from 'lucide-react';
 import { cn } from '../utils/cn';
 
 export const ToolsNav: React.FC = () => {
@@ -10,6 +10,7 @@ export const ToolsNav: React.FC = () => {
   const currentPath = location.pathname;
 
   const links = [
+    { name: t('nav.graphisteprint'), path: "/outils/graphisteprint", icon: <Printer className="w-4 h-4" /> },
     { name: t('nav.upscale'), path: "/outils/upscale", icon: <Maximize2 className="w-4 h-4" /> },
     { name: t('nav.wordcloud'), path: "/outils/nuage-mots", icon: <Cloud className="w-4 h-4" /> },
     { name: t('nav.quote'), path: "/outils/devis", icon: <Calculator className="w-4 h-4" /> },

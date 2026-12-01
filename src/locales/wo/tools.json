@@ -22,7 +22,8 @@
     "watermark": "Màndarga",
     "qrCode": "QR Code",
     "ocr": "OCR",
-    "timer": "Waxtu"
+    "timer": "Waxtu",
+    "graphisteprint": "GraphistePrint"
   },
   "hub": {
     "badge": "Hadara Tools Suite",
@@ -363,7 +364,14 @@
     "importSilhouette": "Duggal sama melokaan (PNG)",
     "sectionComposition": "03 — Tëralin",
     "density": "Gëstu",
-    "densityLevels": ["", "Yàgg", "Woyof", "Yamale", "Dajale", "Fatt"],
+    "densityLevels": [
+      "",
+      "Yàgg",
+      "Woyof",
+      "Yamale",
+      "Dajale",
+      "Fatt"
+    ],
     "densityMin": "Yàgg",
     "densityMax": "Fatt",
     "maxWords": "Baat yi ëpp ({{count}})",

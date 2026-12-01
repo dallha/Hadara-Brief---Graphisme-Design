@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router-dom';
 import { BriefData } from '../../types';
 import API_BASE from '../../config';
 import { formatCurrency, formatDate } from '../../i18n';
@@ -279,6 +280,24 @@ export const ClientPortalView: React.FC<ClientPortalViewProps> = ({
               {t('brief:clientPortal.login.backToSite')}
             </button>
           )}
+
+          <div className="pt-4 border-t border-slate-800 space-y-2">
+            <p className="text-[11px] text-slate-400">{t('brief:clientPortal.login.printShortcutTitle')}</p>
+            <div className="flex flex-wrap items-center justify-center gap-2">
+              <Link
+                to="/suivi"
+                className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 text-xs font-semibold transition-colors"
+              >
+                {t('brief:clientPortal.login.printTrackingLink')}
+              </Link>
+              <Link
+                to="/print/dakar-plateau"
+                className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold transition-colors"
+              >
+                {t('brief:clientPortal.login.printOrderLink')}
+              </Link>
+            </div>
+          </div>
         </div>
       </div>
     );

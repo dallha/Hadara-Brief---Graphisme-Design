@@ -22,7 +22,8 @@
     "watermark": "Filigrane",
     "qrCode": "QR Code",
     "ocr": "OCR",
-    "timer": "Minuterie"
+    "timer": "Minuterie",
+    "graphisteprint": "GraphistePrint"
   },
   "hub": {
     "badge": "Hadara Tools Suite",
@@ -363,7 +364,14 @@
     "importSilhouette": "Importer ma silhouette (PNG)",
     "sectionComposition": "03 — Composition",
     "density": "Densité",
-    "densityLevels": ["", "Aérée", "Légère", "Équilibrée", "Compacte", "Dense"],
+    "densityLevels": [
+      "",
+      "Aérée",
+      "Légère",
+      "Équilibrée",
+      "Compacte",
+      "Dense"
+    ],
     "densityMin": "Aérée",
     "densityMax": "Dense",
     "maxWords": "Mots max ({{count}})",

@@ -278,7 +278,10 @@
         "manager": "المدير (gp_manager)",
         "operator": "المشغل (gp_operator)"
       },
-      "sessionChecking": "جاري التحقق من الجلسة..."
+      "sessionChecking": "جاري التحقق من الجلسة...",
+      "clientShortcutsTitle": "هل أنت عميل؟",
+      "publicOrderLink": "إرسال ملف للطباعة",
+      "trackingLink": "تتبع الطلب"
     },
     "tabs": {
       "orders": "الطلبات",

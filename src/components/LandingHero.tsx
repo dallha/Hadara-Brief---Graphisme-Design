@@ -2,9 +2,12 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import Typewriter from 'typewriter-effect';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router-dom';
 import { 
   Sparkles, 
-  ArrowRight, 
+  ArrowRight,
+  Printer,
+  Search, 
   CheckCircle2, 
   Image as ImageIcon, 
   Layers, 
@@ -105,6 +108,23 @@ export const LandingHero: React.FC<LandingHeroProps> = ({
             >
               <span>{t('hero.ctaPortfolio')}</span>
             </button>
+          </motion.div>
+
+          <motion.div variants={fadeUp} className="flex flex-wrap items-center justify-center gap-3 pt-2">
+            <Link
+              to="/print/dakar-plateau"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-900/80 hover:bg-slate-800 border border-amber-500/30 text-amber-300 text-xs sm:text-sm font-semibold transition-colors"
+            >
+              <Printer className="w-4 h-4" />
+              <span>{t('hero.ctaPrintOrder')}</span>
+            </Link>
+            <Link
+              to="/suivi"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-900/80 hover:bg-slate-800 border border-slate-700 text-slate-300 text-xs sm:text-sm font-semibold transition-colors"
+            >
+              <Search className="w-4 h-4" />
+              <span>{t('hero.ctaPrintTracking')}</span>
+            </Link>
           </motion.div>
         </div>
       </motion.section>

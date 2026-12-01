@@ -198,7 +198,7 @@ export default function App() {
     const routes: Record<string, string> = {
       home: '/studio', brief: '/brief', portfolio: '/portfolio', store: '/boutique',
       admin: '/admin', cv: '/cv', confirmation: '/confirmation',
-      client: '/espace-client', tools: '/outils',
+      client: '/espace-client', tools: '/outils', print: '/outils/graphisteprint',
     };
     navigate(routes[tab] || '/studio');
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -725,6 +725,9 @@ export default function App() {
             } />
             <Route path="/print/:slug" element={
               <PublicOrderPage />
+            } />
+            <Route path="/suivi" element={
+              <OrderTrackingPage />
             } />
             <Route path="/suivi/:reference" element={
               <OrderTrackingPage />

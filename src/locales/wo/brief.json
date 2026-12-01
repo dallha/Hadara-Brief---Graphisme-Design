@@ -1,46 +1,142 @@
 {
   "constants": {
     "projectTypes": {
-      "affiche": { "label": "Afis bu xew", "desc": "Siyaara, Gàmmu, Waxtaan, Njata" },
-      "bache": { "label": "Bàas / Bandërol", "desc": "Dayoo bu mag ngir estaañ walla kanam" },
-      "flyer": { "label": "Filayeer (A5 / A6)", "desc": "Porogaraam, waxtu, kayit yu ñuy séddale" },
-      "identite_visuelle": { "label": "Nataalu Màndarga / Logo", "desc": "Logo Daayira, sàrt & màndarga" },
-      "site_web": { "label": "Dalub Web bu Wone", "desc": "Wone sa liggéeyukaay" },
-      "reseaux_sociaux": { "label": "Rëddi Jokkoo yi", "desc": "Yor rëddi jokkoo yi, feeñ ci internet" },
-      "pack_starter": { "label": "Pàkk \"Starter\"", "desc": "Afis + Nataalu Rëddi Jokkoo" },
-      "pack_event": { "label": "Pàkk \"Event Global\"", "desc": "Afis + Bàas + Filayeer + Story IG" },
-      "pack_hajj_oumrah": { "label": "Pàkk \"Tukki / Màkka\"", "desc": "Bàj, Esaarp, Saak, ak yeneen" },
-      "broderie": { "label": "Bordeeri (Ci kanam tuuti)", "desc": "Defar fiise Inkstitch (.pes)" },
-      "autre": { "label": "Yeneen naal yu ñu jagleel", "desc": "Soxla bu jagoo" }
+      "affiche": {
+        "label": "Afis bu xew",
+        "desc": "Siyaara, Gàmmu, Waxtaan, Njata"
+      },
+      "bache": {
+        "label": "Bàas / Bandërol",
+        "desc": "Dayoo bu mag ngir estaañ walla kanam"
+      },
+      "flyer": {
+        "label": "Filayeer (A5 / A6)",
+        "desc": "Porogaraam, waxtu, kayit yu ñuy séddale"
+      },
+      "identite_visuelle": {
+        "label": "Nataalu Màndarga / Logo",
+        "desc": "Logo Daayira, sàrt & màndarga"
+      },
+      "site_web": {
+        "label": "Dalub Web bu Wone",
+        "desc": "Wone sa liggéeyukaay"
+      },
+      "reseaux_sociaux": {
+        "label": "Rëddi Jokkoo yi",
+        "desc": "Yor rëddi jokkoo yi, feeñ ci internet"
+      },
+      "pack_starter": {
+        "label": "Pàkk \"Starter\"",
+        "desc": "Afis + Nataalu Rëddi Jokkoo"
+      },
+      "pack_event": {
+        "label": "Pàkk \"Event Global\"",
+        "desc": "Afis + Bàas + Filayeer + Story IG"
+      },
+      "pack_hajj_oumrah": {
+        "label": "Pàkk \"Tukki / Màkka\"",
+        "desc": "Bàj, Esaarp, Saak, ak yeneen"
+      },
+      "broderie": {
+        "label": "Bordeeri (Ci kanam tuuti)",
+        "desc": "Defar fiise Inkstitch (.pes)"
+      },
+      "autre": {
+        "label": "Yeneen naal yu ñu jagleel",
+        "desc": "Soxla bu jagoo"
+      }
     },
     "styles": {
-      "spirituel": { "label": "Diine & Xol", "desc": "Nataali penku, wurus, arabesk yu rafet, màggal" },
-      "luxueux": { "label": "Rafet & Taaru Lool", "desc": "Wurus, melo yu ñuul, bind bu buur" },
-      "moderne": { "label": "Tees & Bees", "desc": "Rëdd yu set, melo yu leer, tërëlin bu bees" },
-      "traditionnel": { "label": "Cosaanu Réew Mi", "desc": "Màndargay cosaan, melo yu tàng" },
-      "classique": { "label": "Klasik bu Dal", "desc": "Tërëlin bu jàppandi, leer lool ci jàng" },
-      "minimaliste": { "label": "Woyof & Set", "desc": "Yëf yu néew, jëmmal ci bataaxal bi rekk" }
+      "spirituel": {
+        "label": "Diine & Xol",
+        "desc": "Nataali penku, wurus, arabesk yu rafet, màggal"
+      },
+      "luxueux": {
+        "label": "Rafet & Taaru Lool",
+        "desc": "Wurus, melo yu ñuul, bind bu buur"
+      },
+      "moderne": {
+        "label": "Tees & Bees",
+        "desc": "Rëdd yu set, melo yu leer, tërëlin bu bees"
+      },
+      "traditionnel": {
+        "label": "Cosaanu Réew Mi",
+        "desc": "Màndargay cosaan, melo yu tàng"
+      },
+      "classique": {
+        "label": "Klasik bu Dal",
+        "desc": "Tërëlin bu jàppandi, leer lool ci jàng"
+      },
+      "minimaliste": {
+        "label": "Woyof & Set",
+        "desc": "Yëf yu néew, jëmmal ci bataaxal bi rekk"
+      }
     },
     "formats": {
-      "A3_A4": { "label": "Afis A3 / A4 HD", "desc": "Dayoo bu ñu baaxoo ci móol ak internet" },
-      "bache_3x1": { "label": "Bàas bu Mag (misaal: 3m x 1.5m)", "desc": "Jëmmal ngir bën-bën ak móol bu mag" },
-      "flyer_A5": { "label": "Filayeer A5 Kanam / Ginnaaw", "desc": "Dayoo bu ndaw ngir séddale" },
-      "post_RS": { "label": "Post Rëddi Jokkoo (1:1 / 4:5)", "desc": "Instagram, WhatsApp, Facebook" },
-      "story_vertical": { "label": "Story & Reels (9:16 Taxaw)", "desc": "Feesal ekaraa telefon" },
-      "sur_mesure": { "label": "Dayoo yu ñu waxtaane", "desc": "Tudd dayoo yi ci lu leer" }
+      "A3_A4": {
+        "label": "Afis A3 / A4 HD",
+        "desc": "Dayoo bu ñu baaxoo ci móol ak internet"
+      },
+      "bache_3x1": {
+        "label": "Bàas bu Mag (misaal: 3m x 1.5m)",
+        "desc": "Jëmmal ngir bën-bën ak móol bu mag"
+      },
+      "flyer_A5": {
+        "label": "Filayeer A5 Kanam / Ginnaaw",
+        "desc": "Dayoo bu ndaw ngir séddale"
+      },
+      "post_RS": {
+        "label": "Post Rëddi Jokkoo (1:1 / 4:5)",
+        "desc": "Instagram, WhatsApp, Facebook"
+      },
+      "story_vertical": {
+        "label": "Story & Reels (9:16 Taxaw)",
+        "desc": "Feesal ekaraa telefon"
+      },
+      "sur_mesure": {
+        "label": "Dayoo yu ñu waxtaane",
+        "desc": "Tudd dayoo yi ci lu leer"
+      }
     },
     "budgets": {
-      "sur_devis": { "label": "Laaj njëg ci nataalkat bi", "desc": "Saytu bu amul fay te yónnee la njëg bu jagoo" },
-      "30k-50k": { "label": "Njëg : 30 000 – 50 000 FCFA", "desc": "Ngir afis bu yomb, filayeer walla benn nataal" },
-      "50k-80k": { "label": "Njëg : 50 000 – 80 000 FCFA", "desc": "Ngir bàas bu mag walla Pàkk Starter" },
-      "80k-120k": { "label": "Njëg : 80 000 – 120 000 FCFA", "desc": "Ngir Pàkk Event bu mat walla Logo bu mat" }
+      "sur_devis": {
+        "label": "Laaj njëg ci nataalkat bi",
+        "desc": "Saytu bu amul fay te yónnee la njëg bu jagoo"
+      },
+      "30k-50k": {
+        "label": "Njëg : 30 000 – 50 000 FCFA",
+        "desc": "Ngir afis bu yomb, filayeer walla benn nataal"
+      },
+      "50k-80k": {
+        "label": "Njëg : 50 000 – 80 000 FCFA",
+        "desc": "Ngir bàas bu mag walla Pàkk Starter"
+      },
+      "80k-120k": {
+        "label": "Njëg : 80 000 – 120 000 FCFA",
+        "desc": "Ngir Pàkk Event bu mat walla Logo bu mat"
+      }
     },
     "steps": {
-      "1": { "label": "1. Jokkoo", "short": "Jokkoo" },
-      "2": { "label": "2. Tànn Naal bi", "short": "Naal" },
-      "3": { "label": "3. Koj & Mbind", "short": "Bataaxal" },
-      "4": { "label": "4. Melokaan & Fiise", "short": "Melokaan" },
-      "5": { "label": "5. Dëggal", "short": "Dëggal" }
+      "1": {
+        "label": "1. Jokkoo",
+        "short": "Jokkoo"
+      },
+      "2": {
+        "label": "2. Tànn Naal bi",
+        "short": "Naal"
+      },
+      "3": {
+        "label": "3. Koj & Mbind",
+        "short": "Bataaxal"
+      },
+      "4": {
+        "label": "4. Melokaan & Fiise",
+        "short": "Melokaan"
+      },
+      "5": {
+        "label": "5. Dëggal",
+        "short": "Dëggal"
+      }
     }
   },
   "form": {
@@ -170,10 +266,22 @@
     "newBrief": "Tërël bu Bees",
     "nextStepsTitle": "Jéego yi ci topp",
     "workflow": {
-      "01": { "title": "Saytu tërël bi", "desc": "Nataalkatu Hadara bi mi ngi saytu sa dossier ak say fiise." },
-      "02": { "title": "Yónnee njëg bi", "desc": "Dinga jot ci WhatsApp njëg bu leer ci FCFA." },
-      "03": { "title": "Tambali liggéey bi", "desc": "Gannaaw bu ñu fayee avans bi (50%), liggéey bi dafay tambali ci saa si." },
-      "04": { "title": "Jébbal fiise yi", "desc": "Bu nataal bi jàllee te nga fay des bi, dinga jot say fiise HD yu pare ngir móol." }
+      "01": {
+        "title": "Saytu tërël bi",
+        "desc": "Nataalkatu Hadara bi mi ngi saytu sa dossier ak say fiise."
+      },
+      "02": {
+        "title": "Yónnee njëg bi",
+        "desc": "Dinga jot ci WhatsApp njëg bu leer ci FCFA."
+      },
+      "03": {
+        "title": "Tambali liggéey bi",
+        "desc": "Gannaaw bu ñu fayee avans bi (50%), liggéey bi dafay tambali ci saa si."
+      },
+      "04": {
+        "title": "Jébbal fiise yi",
+        "desc": "Bu nataal bi jàllee te nga fay des bi, dinga jot say fiise HD yu pare ngir móol."
+      }
     },
     "whatsappMessage": "ASSALAMOU 'ALAYKOUM,\n\nMaa ngi leen di yëgal ni yónne naa tërël bu bees ci seen dal bi. Lii mooy xibaar yi aju ci sama laaj :\n\n• Nimero dossier : {{id}}\n• Kiliyaan : {{clientName}} ({{org}})\n• Xeetu naal : {{projectType}}\n• Koj : « {{mainTitle}} »\n• Dayoo yi ñu bëgg : {{technicalFormat}}\n• Bés bi ñu bëgg jébbal : {{deliveryDate}}\n\nMaa ngi leen di ñaan ngeen saytu lii te yónnee ma njëg bi ci lu gaaw.\n\nMaa ngi fi ngir bépp xibaar bu ci dolli.\n\nJërëjëf,",
     "copyTemplate": "--- TËRËLUB NATAAL — NATAALKATU HADARA BI ---\nNimero Dossier : {{id}}\nKiliyaan       : {{clientName}} ({{org}})\nWhatsApp       : {{whatsapp}}\nEmail          : {{email}}\nNaal           : {{projectType}}\nKoj            : {{mainTitle}}\nCëslaay        : {{context}}\nMbind          : {{fullText}}\nMelokaan       : {{styles}}\nDayoo          : {{format}} {{dimensions}}\nNjëg           : {{budget}}\nJébbal         : {{delivery}}"
@@ -219,12 +327,30 @@
   },
   "clientPortal": {
     "workflow": {
-      "nouveau": { "label": "Jot nañu Tërël bi", "desc": "Dossier bi denc nañu ko ci studio bi" },
-      "devis_envoye": { "label": "Yónnee nañu Njëg bi", "desc": "Njëg bu wér bi dëggal nañu ko" },
-      "acompte_recu": { "label": "Avans bi Jàll na (50%)", "desc": "Jot nañu fayu tambali gi" },
-      "en_creation": { "label": "Mi ngi ci Liggéey", "desc": "Nataal ak tërël maket bi" },
-      "validation": { "label": "Saytub Kiliyaan", "desc": "Soppi ak xalaat" },
-      "termine": { "label": "Jébbal HD", "desc": "Fiise HD yi pare nañu ngir yebbi" }
+      "nouveau": {
+        "label": "Jot nañu Tërël bi",
+        "desc": "Dossier bi denc nañu ko ci studio bi"
+      },
+      "devis_envoye": {
+        "label": "Yónnee nañu Njëg bi",
+        "desc": "Njëg bu wér bi dëggal nañu ko"
+      },
+      "acompte_recu": {
+        "label": "Avans bi Jàll na (50%)",
+        "desc": "Jot nañu fayu tambali gi"
+      },
+      "en_creation": {
+        "label": "Mi ngi ci Liggéey",
+        "desc": "Nataal ak tërël maket bi"
+      },
+      "validation": {
+        "label": "Saytub Kiliyaan",
+        "desc": "Soppi ak xalaat"
+      },
+      "termine": {
+        "label": "Jébbal HD",
+        "desc": "Fiise HD yi pare nañu ngir yebbi"
+      }
     },
     "login": {
       "badge": "HADARA SUITE PORTAL",
@@ -235,7 +361,10 @@
       "submit": "Dugg ci sama bërëb",
       "backToSite": "← Dellu ci dalub web bi",
       "notFoundError": "Gisuñu nimero bii. Saytul sa nimero WhatsApp.",
-      "networkError": "Jafe-jafe jokkoo. Saytul sa internet."
+      "networkError": "Jafe-jafe jokkoo. Saytul sa internet.",
+      "printShortcutTitle": "Ndax am nga komàndu móol GraphistePrint?",
+      "printTrackingLink": "Topp komànd",
+      "printOrderLink": "Yónne ab dencukaay"
     },
     "header": {
       "badge": "Bërëbu Kiliyaan bu Wóor",
@@ -460,7 +589,9 @@
           "Téereetub jëfandikoo bu wér",
           "Fiise vectoriel (AI, SVG, PDF, PNG HD 300DPI)"
         ],
-        "notIncluded": ["Bind màndarga ci OAPI"]
+        "notIncluded": [
+          "Bind màndarga ci OAPI"
+        ]
       },
       "model-branding-pro": {
         "title": "Pàkk Branding bu Mag",
@@ -721,12 +852,30 @@
       "profileText": "Nataalkat bu xarañ ci sos màndarga, jokkooy xew ak kayit yu ñu móol. Maa ngi jàppale liggéeyukaay yi, mbootaay yi ak ñiy def xew ngir defar nataal yu rafet. Dama itam di def montaas wideo ak dalub web ak IA.",
       "expertiseHeading": "XAM-XAM YI",
       "expertiseItems": [
-        { "label": "Màndarga:", "text": "Logo, Branding, Sàrtu nataal" },
-        { "label": "Jokkooy xew:", "text": "Afis, Filayeer, Dépliant, Téereet, Invitasioŋ, Sertifikaa" },
-        { "label": "Dayoo bu mag:", "text": "Bàas, Roll-up, Kakémono, Pano" },
-        { "label": "Jokkoo ci internet:", "text": "Facebook, Instagram, LinkedIn, Stories, YouTube" },
-        { "label": "Wideo:", "text": "Montaas wideo, Mbind ci suuf, Nataal" },
-        { "label": "Dalub web:", "text": "Dalub wone, Design ak IA" }
+        {
+          "label": "Màndarga:",
+          "text": "Logo, Branding, Sàrtu nataal"
+        },
+        {
+          "label": "Jokkooy xew:",
+          "text": "Afis, Filayeer, Dépliant, Téereet, Invitasioŋ, Sertifikaa"
+        },
+        {
+          "label": "Dayoo bu mag:",
+          "text": "Bàas, Roll-up, Kakémono, Pano"
+        },
+        {
+          "label": "Jokkoo ci internet:",
+          "text": "Facebook, Instagram, LinkedIn, Stories, YouTube"
+        },
+        {
+          "label": "Wideo:",
+          "text": "Montaas wideo, Mbind ci suuf, Nataal"
+        },
+        {
+          "label": "Dalub web:",
+          "text": "Dalub wone, Design ak IA"
+        }
       ],
       "skillsHeading": "XAM-XAMU TEKKNIK",
       "adobeLineLabel": "Adobe Creative Cloud:",
@@ -752,16 +901,37 @@
       ],
       "educationHeading": "JÀNG",
       "eduList": [
-        { "label": "Diploomu Imaam:", "text": "Institut Mohammed VI (2020)" },
-        { "label": "Informatik & Biro:", "text": "Jàng (2013)" },
-        { "label": "Bakalóoreya:", "text": "Al-Azhar, Keer (2013)" },
-        { "label": "BFEM:", "text": "Al-Azhar, Keer (2008)" },
-        { "label": "CFEE:", "text": "Institut islamique franco-arabe (2005)" }
+        {
+          "label": "Diploomu Imaam:",
+          "text": "Institut Mohammed VI (2020)"
+        },
+        {
+          "label": "Informatik & Biro:",
+          "text": "Jàng (2013)"
+        },
+        {
+          "label": "Bakalóoreya:",
+          "text": "Al-Azhar, Keer (2013)"
+        },
+        {
+          "label": "BFEM:",
+          "text": "Al-Azhar, Keer (2008)"
+        },
+        {
+          "label": "CFEE:",
+          "text": "Institut islamique franco-arabe (2005)"
+        }
       ],
       "certificationsHeading": "SERTIFIKAA YI",
       "certList": [
-        { "label": "Khayal Academy:", "text": "Interactive Files in InDesign (2021), Photoshop 2021 (2022), Graphs in Illustrator (2022), Script in Illustrator (2024)" },
-        { "label": "Udemy:", "text": "Adobe After Effects CC 2022, American English Language & Accent (13,5h)" }
+        {
+          "label": "Khayal Academy:",
+          "text": "Interactive Files in InDesign (2021), Photoshop 2021 (2022), Graphs in Illustrator (2022), Script in Illustrator (2024)"
+        },
+        {
+          "label": "Udemy:",
+          "text": "Adobe After Effects CC 2022, American English Language & Accent (13,5h)"
+        }
       ],
       "languagesHeading": "LÀKK YI",
       "languagesSummary": "Wolof (Làkku cosaan - 100%) • Araab (90%) • Farañse (80%) • Àngale (25%)",
@@ -772,37 +942,96 @@
     "expertiseDomains": [
       {
         "category": "Màndarga & Branding",
-        "items": ["Sos logo", "Branding & Màndarga", "Sàrtu nataal bu mat", "Yeesal màndarga"]
+        "items": [
+          "Sos logo",
+          "Branding & Màndarga",
+          "Sàrtu nataal bu mat",
+          "Yeesal màndarga"
+        ]
       },
       {
         "category": "Jokkooy Xew",
-        "items": ["Afis yu leer", "Filayeer & Dépliant", "Téereet & Magasin", "Porogaraam & Invitasioŋ", "Sertifikaa & Diploom"]
+        "items": [
+          "Afis yu leer",
+          "Filayeer & Dépliant",
+          "Téereet & Magasin",
+          "Porogaraam & Invitasioŋ",
+          "Sertifikaa & Diploom"
+        ]
       },
       {
         "category": "Dayoo bu Mag",
-        "items": ["Bàas yu mag (Siyaara, Gàmmu, Màggal)", "Roll-up & Kakémono", "Pano", "Màndarga xew"]
+        "items": [
+          "Bàas yu mag (Siyaara, Gàmmu, Màggal)",
+          "Roll-up & Kakémono",
+          "Pano",
+          "Màndarga xew"
+        ]
       },
       {
         "category": "Jokkoo ci Internet",
-        "items": ["Nataali Facebook, Instagram, LinkedIn", "Stories", "Bañeer", "YouTube Thumbnails"]
+        "items": [
+          "Nataali Facebook, Instagram, LinkedIn",
+          "Stories",
+          "Bañeer",
+          "YouTube Thumbnails"
+        ]
       },
       {
         "category": "Wideo & Montaas",
-        "items": ["Montaas wideo (Premiere Pro)", "Mbind ci suuf", "Nataal ci wideo", "Reels, TikTok"]
+        "items": [
+          "Montaas wideo (Premiere Pro)",
+          "Mbind ci suuf",
+          "Nataal ci wideo",
+          "Reels, TikTok"
+        ]
       },
       {
         "category": "Dalub Web ak IA",
-        "items": ["Dalub web yu bees", "Xëti wone", "Ekaraa yu set", "Defar ak IA"]
+        "items": [
+          "Dalub web yu bees",
+          "Xëti wone",
+          "Ekaraa yu set",
+          "Defar ak IA"
+        ]
       }
     ],
     "adobeSkills": [
-      { "name": "Adobe Photoshop", "badge": "Xarañ", "desc": "Retouche HD, afis, bàas yu mag & photomontage" },
-      { "name": "Adobe Illustrator", "badge": "Xarañ", "desc": "Logo, màndarga, nataal vectoriel & sàrt" },
-      { "name": "Adobe InDesign", "badge": "Kawe", "desc": "Téereet, magasin, katalóg & kayit" },
-      { "name": "Adobe Premiere Pro", "badge": "Kawe", "desc": "Montaas wideo, Reels, TikTok & mbind ci suuf" },
-      { "name": "Adobe Lightroom", "badge": "Baax", "desc": "Melo ak rafetal nataal" },
-      { "name": "Adobe Acrobat Pro", "badge": "Kawe", "desc": "Pré-presse, saytu PDF móolukaay & HD" },
-      { "name": "Adobe After Effects", "badge": "Tambali", "desc": "Yëngu-yëngu yu yomb" }
+      {
+        "name": "Adobe Photoshop",
+        "badge": "Xarañ",
+        "desc": "Retouche HD, afis, bàas yu mag & photomontage"
+      },
+      {
+        "name": "Adobe Illustrator",
+        "badge": "Xarañ",
+        "desc": "Logo, màndarga, nataal vectoriel & sàrt"
+      },
+      {
+        "name": "Adobe InDesign",
+        "badge": "Kawe",
+        "desc": "Téereet, magasin, katalóg & kayit"
+      },
+      {
+        "name": "Adobe Premiere Pro",
+        "badge": "Kawe",
+        "desc": "Montaas wideo, Reels, TikTok & mbind ci suuf"
+      },
+      {
+        "name": "Adobe Lightroom",
+        "badge": "Baax",
+        "desc": "Melo ak rafetal nataal"
+      },
+      {
+        "name": "Adobe Acrobat Pro",
+        "badge": "Kawe",
+        "desc": "Pré-presse, saytu PDF móolukaay & HD"
+      },
+      {
+        "name": "Adobe After Effects",
+        "badge": "Tambali",
+        "desc": "Yëngu-yëngu yu yomb"
+      }
     ],
     "aiSkills": [
       "Nataal & sos image (Midjourney, DALL-E)",
@@ -883,10 +1112,26 @@
       }
     ],
     "languages": [
-      { "name": "Wolof", "level": "Làkku Cosaan", "score": "100%" },
-      { "name": "Araab", "level": "Ñaareelu Làkk (Xàtt ak Diine)", "score": "90%" },
-      { "name": "Farañse", "level": "Làkku Liggéey (Jokkoo & Mbind)", "score": "80%" },
-      { "name": "Àngale", "level": "Tambali (Xam-xam yu ndaw)", "score": "25%" }
+      {
+        "name": "Wolof",
+        "level": "Làkku Cosaan",
+        "score": "100%"
+      },
+      {
+        "name": "Araab",
+        "level": "Ñaareelu Làkk (Xàtt ak Diine)",
+        "score": "90%"
+      },
+      {
+        "name": "Farañse",
+        "level": "Làkku Liggéey (Jokkoo & Mbind)",
+        "score": "80%"
+      },
+      {
+        "name": "Àngale",
+        "level": "Tambali (Xam-xam yu ndaw)",
+        "score": "25%"
+      }
     ],
     "qualities": [
       "Xalaat bu bees",
@@ -917,7 +1162,11 @@
         "badge": "Pàkk Logo & Branding",
         "priceEstimate": "Tambalee ci 60 000 FCFA",
         "imageTheme": "Wurus & Wert Emërod",
-        "features": ["3 Xalaati Logo", "Ba 3 soppi", "Fiise PNG, JPG, SVG, PDF HD"]
+        "features": [
+          "3 Xalaati Logo",
+          "Ba 3 soppi",
+          "Fiise PNG, JPG, SVG, PDF HD"
+        ]
       },
       "p2": {
         "title": "Afis & Filayeer Xew",
@@ -926,7 +1175,11 @@
         "badge": "Afis & Filayeer bu Yomb",
         "priceEstimate": "30 000 FCFA",
         "imageTheme": "Daraja & Màggal",
-        "features": ["Nataal HD bu leer", "Dayoo A3/A4 Móol & Web", "PDF Móolukaay + JPG"]
+        "features": [
+          "Nataal HD bu leer",
+          "Dayoo A3/A4 Móol & Web",
+          "PDF Móolukaay + JPG"
+        ]
       },
       "p3": {
         "title": "Afis & Filayeer Liggéeyukaay",
@@ -935,7 +1188,11 @@
         "badge": "Afis Business Marketing",
         "priceEstimate": "50 000 FCFA",
         "imageTheme": "Bees & Pro",
-        "features": ["Tërël bu marketing", "Wone yëf ak liggéey yi", "Rëddi jokkoo ci biir"]
+        "features": [
+          "Tërël bu marketing",
+          "Wone yëf ak liggéey yi",
+          "Rëddi jokkoo ci biir"
+        ]
       },
       "p4": {
         "title": "Bàas & Bandërol yu Mag",
@@ -944,7 +1201,11 @@
         "badge": "Bàas bu Mag",
         "priceEstimate": "Tambalee ci 45 000 FCFA",
         "imageTheme": "Leer bu Kawe",
-        "features": ["Vectoriel bu mag", "Pegg & bën-bën", "Pare ngir móolukaay"]
+        "features": [
+          "Vectoriel bu mag",
+          "Pegg & bën-bën",
+          "Pare ngir móolukaay"
+        ]
       },
       "p5": {
         "title": "Starter Pack Booster",
@@ -953,7 +1214,11 @@
         "badge": "Pàkk Tambali",
         "priceEstimate": "Ci Njëg",
         "imageTheme": "Branding bu Mat",
-        "features": ["Logo + Sàrtu Nataal", "Kart-wisit HD", "Gidub Melo & Araf"]
+        "features": [
+          "Logo + Sàrtu Nataal",
+          "Kart-wisit HD",
+          "Gidub Melo & Araf"
+        ]
       },
       "p6": {
         "title": "Event Pack Booster",
@@ -962,7 +1227,11 @@
         "badge": "Pàkk Xew bu Mat",
         "priceEstimate": "Ci Njëg",
         "imageTheme": "Màndargay Xew",
-        "features": ["Afis/Filayeer + Bàj + Kakémono", "Méngoo ci nataal", "Ndimbal bu gaaw"]
+        "features": [
+          "Afis/Filayeer + Bàj + Kakémono",
+          "Méngoo ci nataal",
+          "Ndimbal bu gaaw"
+        ]
       },
       "p7": {
         "title": "Sos Dalub Web ak IA",
@@ -971,13 +1240,33 @@
         "badge": "Dalub Web IA",
         "priceEstimate": "Ci Njëg",
         "imageTheme": "Dijital & IA",
-        "features": ["Design Responsive Telefon", "Defar ak IA", "WhatsApp & Jokkoo ci biir"]
+        "features": [
+          "Design Responsive Telefon",
+          "Defar ak IA",
+          "WhatsApp & Jokkoo ci biir"
+        ]
       },
       "processSteps": [
-        { "title": "Jokkoo & Tërël", "subtitle": "Waxtaan ci naal bi", "description": "Nu ngi waxtaan ci sa naal ak say soxla ci kayit bi walla WhatsApp." },
-        { "title": "Njëg & Avans", "subtitle": "Avans 50% fàww la", "description": "Yónnee njëg bu leer. Avans 50% fàww la bala liggéey bi tambali." },
-        { "title": "Nataal & Soppi", "subtitle": "Xalaat & Jekkali", "description": "Liggéey ci nataal yi ak waxtaan ba mu mat sëkk." },
-        { "title": "Dëggal & Fay", "subtitle": "Fay des bi & Jébbal HD", "description": "Bu nataal bi jàllee, nga fay des bi te jot say fiise HD." }
+        {
+          "title": "Jokkoo & Tërël",
+          "subtitle": "Waxtaan ci naal bi",
+          "description": "Nu ngi waxtaan ci sa naal ak say soxla ci kayit bi walla WhatsApp."
+        },
+        {
+          "title": "Njëg & Avans",
+          "subtitle": "Avans 50% fàww la",
+          "description": "Yónnee njëg bu leer. Avans 50% fàww la bala liggéey bi tambali."
+        },
+        {
+          "title": "Nataal & Soppi",
+          "subtitle": "Xalaat & Jekkali",
+          "description": "Liggéey ci nataal yi ak waxtaan ba mu mat sëkk."
+        },
+        {
+          "title": "Dëggal & Fay",
+          "subtitle": "Fay des bi & Jébbal HD",
+          "description": "Bu nataal bi jàllee, nga fay des bi te jot say fiise HD."
+        }
       ]
     },
     "store": {

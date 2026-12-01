@@ -19,7 +19,8 @@
       "darkDesc": "Nuit",
       "light": "Clair",
       "lightDesc": "Jour"
-    }
+    },
+    "print": "Impression"
   },
   "splash": {
     "studioHd": "Studio de Design Graphique HD",
@@ -116,7 +117,9 @@
       "title": "Prêt à sublimer votre image ?",
       "subtitle": "Remplissez un brief rapide et obtenez un devis personnalisé sous 24h.",
       "button": "Démarrer mon projet"
-    }
+    },
+    "ctaPrintOrder": "Déposer une impression",
+    "ctaPrintTracking": "Suivre une commande"
   },
   "whatsapp": {
     "defaultMessage": "Bonjour El Hadji Abdoulaye Niass, je souhaite discuter d'un projet de création visuelle / site web.",

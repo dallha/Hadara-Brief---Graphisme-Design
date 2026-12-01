@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
-import { FolderKanban, Home, PlusCircle, UserCheck, Sun, Moon, Laptop, Check, Sparkles, User, ShoppingBag, Wand2 } from 'lucide-react';
+import { FolderKanban, Home, PlusCircle, UserCheck, Sun, Moon, Laptop, Check, Sparkles, User, ShoppingBag, Wand2, Printer } from 'lucide-react';
 import { HadaraLogo } from './HadaraLogo';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { cn } from '../utils/cn';
@@ -147,6 +147,13 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab }) => {
                 </span>
               </button>
             ))}
+            <button
+              onClick={() => handleTabChange('print')}
+              className="relative px-4 py-2 rounded-full text-sm font-medium transition-colors flex items-center gap-1.5 text-amber-300 hover:text-amber-200"
+            >
+              <Printer className="w-3.5 h-3.5" />
+              <span className="font-sans">{t('nav.print')}</span>
+            </button>
           </nav>
 
           {/* Actions */}

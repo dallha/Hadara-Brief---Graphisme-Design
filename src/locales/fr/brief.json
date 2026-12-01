@@ -1,46 +1,142 @@
 {
   "constants": {
     "projectTypes": {
-      "affiche": { "label": "Affiche événementielle", "desc": "Ziarra, Gamou, Conférence, Causerie" },
-      "bache": { "label": "Bâche / Banderole", "desc": "Grand format pour scène ou façade" },
-      "flyer": { "label": "Flyer (A5 / A6)", "desc": "Programme, horaires, tract impression" },
-      "identite_visuelle": { "label": "Identité Visuelle / Logo", "desc": "Logo Dahira, charte & marque" },
-      "site_web": { "label": "Site Web Vitrine", "desc": "Présentation de votre entreprise" },
-      "reseaux_sociaux": { "label": "Réseaux Sociaux", "desc": "Community management, visibilité" },
-      "pack_starter": { "label": "Pack \"Starter\"", "desc": "Affiche + Visuel Réseaux Sociaux" },
-      "pack_event": { "label": "Pack \"Event Global\"", "desc": "Affiche + Bâche + Flyer + Story IG" },
-      "pack_hajj_oumrah": { "label": "Pack \"Voyage / Pèlerinage\"", "desc": "Badges, Écharpes, Sacoches, etc." },
-      "broderie": { "label": "Broderie (Bientôt)", "desc": "Génération de fichiers Inkstitch (.pes)" },
-      "autre": { "label": "Autre projet sur mesure", "desc": "Besoin spécifique" }
+      "affiche": {
+        "label": "Affiche événementielle",
+        "desc": "Ziarra, Gamou, Conférence, Causerie"
+      },
+      "bache": {
+        "label": "Bâche / Banderole",
+        "desc": "Grand format pour scène ou façade"
+      },
+      "flyer": {
+        "label": "Flyer (A5 / A6)",
+        "desc": "Programme, horaires, tract impression"
+      },
+      "identite_visuelle": {
+        "label": "Identité Visuelle / Logo",
+        "desc": "Logo Dahira, charte & marque"
+      },
+      "site_web": {
+        "label": "Site Web Vitrine",
+        "desc": "Présentation de votre entreprise"
+      },
+      "reseaux_sociaux": {
+        "label": "Réseaux Sociaux",
+        "desc": "Community management, visibilité"
+      },
+      "pack_starter": {
+        "label": "Pack \"Starter\"",
+        "desc": "Affiche + Visuel Réseaux Sociaux"
+      },
+      "pack_event": {
+        "label": "Pack \"Event Global\"",
+        "desc": "Affiche + Bâche + Flyer + Story IG"
+      },
+      "pack_hajj_oumrah": {
+        "label": "Pack \"Voyage / Pèlerinage\"",
+        "desc": "Badges, Écharpes, Sacoches, etc."
+      },
+      "broderie": {
+        "label": "Broderie (Bientôt)",
+        "desc": "Génération de fichiers Inkstitch (.pes)"
+      },
+      "autre": {
+        "label": "Autre projet sur mesure",
+        "desc": "Besoin spécifique"
+      }
     },
     "styles": {
-      "spirituel": { "label": "Spirituel & Religieux", "desc": "Motifs orientaux, dorures, arabesques fines, solennel" },
-      "luxueux": { "label": "Luxueux & Premium", "desc": "Orfèvrerie, contrastes sombres, typographie royale" },
-      "moderne": { "label": "Moderne & Dynamique", "desc": "Lignes épurées, couleurs vives, mise en page actuelle" },
-      "traditionnel": { "label": "Traditionnel Local", "desc": "Références culturelles, tonalités chaleureuses" },
-      "classique": { "label": "Classique Sobriété", "desc": "Structure académique, grande clarté de lecture" },
-      "minimaliste": { "label": "Minimaliste & Épuré", "desc": "Moins d’éléments, focus absolu sur le message" }
+      "spirituel": {
+        "label": "Spirituel & Religieux",
+        "desc": "Motifs orientaux, dorures, arabesques fines, solennel"
+      },
+      "luxueux": {
+        "label": "Luxueux & Premium",
+        "desc": "Orfèvrerie, contrastes sombres, typographie royale"
+      },
+      "moderne": {
+        "label": "Moderne & Dynamique",
+        "desc": "Lignes épurées, couleurs vives, mise en page actuelle"
+      },
+      "traditionnel": {
+        "label": "Traditionnel Local",
+        "desc": "Références culturelles, tonalités chaleureuses"
+      },
+      "classique": {
+        "label": "Classique Sobriété",
+        "desc": "Structure académique, grande clarté de lecture"
+      },
+      "minimaliste": {
+        "label": "Minimaliste & Épuré",
+        "desc": "Moins d’éléments, focus absolu sur le message"
+      }
     },
     "formats": {
-      "A3_A4": { "label": "Affiche A3 / A4 HD", "desc": "Standard impression & numérique" },
-      "bache_3x1": { "label": "Bâche Grand Format (ex: 3m x 1.5m)", "desc": "Optimisé œillets & grand tirage" },
-      "flyer_A5": { "label": "Flyer A5 Recto / Verso", "desc": "Format poche distribution" },
-      "post_RS": { "label": "Post Réseaux Sociaux (1:1 / 4:5)", "desc": "Instagram, WhatsApp, Facebook" },
-      "story_vertical": { "label": "Story & Reels (9:16 Vertical)", "desc": "Plein écran smartphone" },
-      "sur_mesure": { "label": "Dimensions personnalisées", "desc": "Préciser les mesures exactes" }
+      "A3_A4": {
+        "label": "Affiche A3 / A4 HD",
+        "desc": "Standard impression & numérique"
+      },
+      "bache_3x1": {
+        "label": "Bâche Grand Format (ex: 3m x 1.5m)",
+        "desc": "Optimisé œillets & grand tirage"
+      },
+      "flyer_A5": {
+        "label": "Flyer A5 Recto / Verso",
+        "desc": "Format poche distribution"
+      },
+      "post_RS": {
+        "label": "Post Réseaux Sociaux (1:1 / 4:5)",
+        "desc": "Instagram, WhatsApp, Facebook"
+      },
+      "story_vertical": {
+        "label": "Story & Reels (9:16 Vertical)",
+        "desc": "Plein écran smartphone"
+      },
+      "sur_mesure": {
+        "label": "Dimensions personnalisées",
+        "desc": "Préciser les mesures exactes"
+      }
     },
     "budgets": {
-      "sur_devis": { "label": "Demander un devis au graphiste", "desc": "Analyse gratuite de votre brief et envoi d’un devis personnalisé" },
-      "30k-50k": { "label": "Budget : 30 000 – 50 000 FCFA", "desc": "Pour affiche simple, flyer ou visuel unique" },
-      "50k-80k": { "label": "Budget : 50 000 – 80 000 FCFA", "desc": "Pour bâche grand format ou Pack Starter" },
-      "80k-120k": { "label": "Budget : 80 000 – 120 000 FCFA", "desc": "Pour Pack Event complet ou Identité Visuelle" }
+      "sur_devis": {
+        "label": "Demander un devis au graphiste",
+        "desc": "Analyse gratuite de votre brief et envoi d’un devis personnalisé"
+      },
+      "30k-50k": {
+        "label": "Budget : 30 000 – 50 000 FCFA",
+        "desc": "Pour affiche simple, flyer ou visuel unique"
+      },
+      "50k-80k": {
+        "label": "Budget : 50 000 – 80 000 FCFA",
+        "desc": "Pour bâche grand format ou Pack Starter"
+      },
+      "80k-120k": {
+        "label": "Budget : 80 000 – 120 000 FCFA",
+        "desc": "Pour Pack Event complet ou Identité Visuelle"
+      }
     },
     "steps": {
-      "1": { "label": "1. Contact", "short": "Contact" },
-      "2": { "label": "2. Choix du Projet", "short": "Projet" },
-      "3": { "label": "3. Titre & Contenu", "short": "Message" },
-      "4": { "label": "4. Style & Fichiers", "short": "Style" },
-      "5": { "label": "5. Validation", "short": "Validation" }
+      "1": {
+        "label": "1. Contact",
+        "short": "Contact"
+      },
+      "2": {
+        "label": "2. Choix du Projet",
+        "short": "Projet"
+      },
+      "3": {
+        "label": "3. Titre & Contenu",
+        "short": "Message"
+      },
+      "4": {
+        "label": "4. Style & Fichiers",
+        "short": "Style"
+      },
+      "5": {
+        "label": "5. Validation",
+        "short": "Validation"
+      }
     }
   },
   "form": {
@@ -170,10 +266,22 @@
     "newBrief": "Nouveau Brief",
     "nextStepsTitle": "Prochaines étapes",
     "workflow": {
-      "01": { "title": "Analyse du brief", "desc": "Le Graphiste de la Hadara examine votre dossier et vos fichiers joints." },
-      "02": { "title": "Envoi du devis", "desc": "Vous recevez par WhatsApp un devis détaillé avec le tarif exact en FCFA." },
-      "03": { "title": "Démarrage création", "desc": "Après versement de l'acompte (50%), la création graphique démarre immédiatement." },
-      "04": { "title": "Livraison des fichiers", "desc": "Une fois le visuel validé et le solde réglé, vous recevez vos fichiers HD prêts pour l'imprimeur." }
+      "01": {
+        "title": "Analyse du brief",
+        "desc": "Le Graphiste de la Hadara examine votre dossier et vos fichiers joints."
+      },
+      "02": {
+        "title": "Envoi du devis",
+        "desc": "Vous recevez par WhatsApp un devis détaillé avec le tarif exact en FCFA."
+      },
+      "03": {
+        "title": "Démarrage création",
+        "desc": "Après versement de l'acompte (50%), la création graphique démarre immédiatement."
+      },
+      "04": {
+        "title": "Livraison des fichiers",
+        "desc": "Une fois le visuel validé et le solde réglé, vous recevez vos fichiers HD prêts pour l'imprimeur."
+      }
     },
     "whatsappMessage": "ASSALAMOU 'ALAYKOUM,\n\nJe vous informe avoir soumis un nouveau brief créatif sur votre plateforme. Vous trouverez ci-dessous les informations relatives à ma demande :\n\n• N° de dossier : {{id}}\n• Client : {{clientName}} ({{org}})\n• Type de projet : {{projectType}}\n• Intitulé : « {{mainTitle}} »\n• Formats souhaités : {{technicalFormat}}\n• Date de livraison souhaitée : {{deliveryDate}}\n\nJe vous serais reconnaissant de bien vouloir prendre en charge cette demande et de me transmettre votre devis dans les meilleurs délais.\n\nJe reste disponible pour toute information complémentaire.\n\nCordialement,",
     "copyTemplate": "--- BRIEF DE CONCEPTION — GRAPHISTE DE LA HADARA ---\nN° de Dossier  : {{id}}\nClient         : {{clientName}} ({{org}})\nWhatsApp       : {{whatsapp}}\nEmail          : {{email}}\nProjet         : {{projectType}}\nIntitulé       : {{mainTitle}}\nContexte       : {{context}}\nTexte visuel   : {{fullText}}\nStyles         : {{styles}}\nFormat         : {{format}} {{dimensions}}\nBudget         : {{budget}}\nLivraison      : {{delivery}}"
@@ -219,12 +327,30 @@
   },
   "clientPortal": {
     "workflow": {
-      "nouveau": { "label": "Brief Reçu", "desc": "Commande enregistrée par le studio" },
-      "devis_envoye": { "label": "Devis Transmis", "desc": "Tarif officiel validé" },
-      "acompte_recu": { "label": "Acompte Validé (50%)", "desc": "Paiement de démarrage reçu" },
-      "en_creation": { "label": "En Création", "desc": "Direction artistique & maquette" },
-      "validation": { "label": "Révision Client", "desc": "Ajustements & retours" },
-      "termine": { "label": "Livraison HD", "desc": "Fichiers HD imprimables téléchargeables" }
+      "nouveau": {
+        "label": "Brief Reçu",
+        "desc": "Commande enregistrée par le studio"
+      },
+      "devis_envoye": {
+        "label": "Devis Transmis",
+        "desc": "Tarif officiel validé"
+      },
+      "acompte_recu": {
+        "label": "Acompte Validé (50%)",
+        "desc": "Paiement de démarrage reçu"
+      },
+      "en_creation": {
+        "label": "En Création",
+        "desc": "Direction artistique & maquette"
+      },
+      "validation": {
+        "label": "Révision Client",
+        "desc": "Ajustements & retours"
+      },
+      "termine": {
+        "label": "Livraison HD",
+        "desc": "Fichiers HD imprimables téléchargeables"
+      }
     },
     "login": {
       "badge": "HADARA SUITE PORTAL",
@@ -235,7 +361,10 @@
       "submit": "Accéder à mon espace",
       "backToSite": "← Retour au site principal",
       "notFoundError": "Numéro non trouvé. Vérifiez votre numéro WhatsApp.",
-      "networkError": "Erreur de connexion. Vérifiez votre connexion internet."
+      "networkError": "Erreur de connexion. Vérifiez votre connexion internet.",
+      "printShortcutTitle": "Commande d’impression GraphistePrint ?",
+      "printTrackingLink": "Suivre une commande",
+      "printOrderLink": "Déposer un document"
     },
     "header": {
       "badge": "Espace Client Sécurisé",
@@ -460,7 +589,9 @@
           "Guide d’utilisation officiel de la charte",
           "Export vectoriel (AI, SVG, PDF, PNG HD 300DPI)"
         ],
-        "notIncluded": ["Dépôt de marque officiel auprès de l’OAPI"]
+        "notIncluded": [
+          "Dépôt de marque officiel auprès de l’OAPI"
+        ]
       },
       "model-branding-pro": {
         "title": "Pack Branding Professionnel",
@@ -721,12 +852,30 @@
       "profileText": "Graphiste créatif spécialisé dans la conception d’identités visuelles, la communication événementielle et les supports publicitaires. J’accompagne les entreprises, associations, institutions et organisateurs d’événements dans la création de visuels élégants, stratégiques et adaptés à leurs objectifs. Je réalise également des montages vidéo et conçois des sites web vitrines avec l’assistance des technologies d’intelligence artificielle afin de proposer des solutions modernes, rapides et efficaces.",
       "expertiseHeading": "DOMAINES D’EXPERTISE",
       "expertiseItems": [
-        { "label": "Identité visuelle:", "text": "Logos, Branding, Charte graphique, Identité de marque" },
-        { "label": "Communication événementielle:", "text": "Affiches, Flyers, Dépliants, Brochures, Magazines, Invitations, Certificats" },
-        { "label": "Supports publicitaires:", "text": "Bâches grand format, Roll-up, Kakémonos, Panneaux, Signalétique" },
-        { "label": "Communication digitale:", "text": "Publications Facebook, Instagram, LinkedIn, Stories, Bannières, Miniatures YouTube" },
-        { "label": "Création audiovisuelle:", "text": "Montage vidéo, Sous-titrage, Habillage graphique, Formats réseaux sociaux" },
-        { "label": "Création de sites web:", "text": "Sites vitrines, Pages de présentation, Interfaces modernes, Conception assistée par l’IA" }
+        {
+          "label": "Identité visuelle:",
+          "text": "Logos, Branding, Charte graphique, Identité de marque"
+        },
+        {
+          "label": "Communication événementielle:",
+          "text": "Affiches, Flyers, Dépliants, Brochures, Magazines, Invitations, Certificats"
+        },
+        {
+          "label": "Supports publicitaires:",
+          "text": "Bâches grand format, Roll-up, Kakémonos, Panneaux, Signalétique"
+        },
+        {
+          "label": "Communication digitale:",
+          "text": "Publications Facebook, Instagram, LinkedIn, Stories, Bannières, Miniatures YouTube"
+        },
+        {
+          "label": "Création audiovisuelle:",
+          "text": "Montage vidéo, Sous-titrage, Habillage graphique, Formats réseaux sociaux"
+        },
+        {
+          "label": "Création de sites web:",
+          "text": "Sites vitrines, Pages de présentation, Interfaces modernes, Conception assistée par l’IA"
+        }
       ],
       "skillsHeading": "COMPÉTENCES TECHNIQUES",
       "adobeLineLabel": "Adobe Creative Cloud:",
@@ -752,16 +901,37 @@
       ],
       "educationHeading": "FORMATIONS",
       "eduList": [
-        { "label": "Diplôme d’Imam:", "text": "Institut Mohammed VI (2020)" },
-        { "label": "Informatique & Bureautique:", "text": "Formation (2013)" },
-        { "label": "Baccalauréat:", "text": "École Al-Azhar, Le Caire (2013)" },
-        { "label": "BFEM:", "text": "Al-Azhar, Le Caire (2008)" },
-        { "label": "CFEE:", "text": "Institut islamique franco-arabe (2005)" }
+        {
+          "label": "Diplôme d’Imam:",
+          "text": "Institut Mohammed VI (2020)"
+        },
+        {
+          "label": "Informatique & Bureautique:",
+          "text": "Formation (2013)"
+        },
+        {
+          "label": "Baccalauréat:",
+          "text": "École Al-Azhar, Le Caire (2013)"
+        },
+        {
+          "label": "BFEM:",
+          "text": "Al-Azhar, Le Caire (2008)"
+        },
+        {
+          "label": "CFEE:",
+          "text": "Institut islamique franco-arabe (2005)"
+        }
       ],
       "certificationsHeading": "CERTIFICATIONS PROFESSIONNELLES",
       "certList": [
-        { "label": "Khayal Academy:", "text": "Interactive Files in InDesign (2021), Photoshop 2021 (2022), Graphs in Illustrator (2022), Script in Illustrator (2024)" },
-        { "label": "Udemy:", "text": "Adobe After Effects CC 2022, American English Language & Accent (13,5h)" }
+        {
+          "label": "Khayal Academy:",
+          "text": "Interactive Files in InDesign (2021), Photoshop 2021 (2022), Graphs in Illustrator (2022), Script in Illustrator (2024)"
+        },
+        {
+          "label": "Udemy:",
+          "text": "Adobe After Effects CC 2022, American English Language & Accent (13,5h)"
+        }
       ],
       "languagesHeading": "LANGUES",
       "languagesSummary": "Wolof (Maternelle - 100%) • Arabe (Secondaire - 90%) • Français (Principale - 80%) • Anglais (Débutant - 25%)",
@@ -772,37 +942,96 @@
     "expertiseDomains": [
       {
         "category": "Identité Visuelle & Branding",
-        "items": ["Création de logos", "Branding & Identité de marque", "Charte graphique complète", "Régénération d’identité"]
+        "items": [
+          "Création de logos",
+          "Branding & Identité de marque",
+          "Charte graphique complète",
+          "Régénération d’identité"
+        ]
       },
       {
         "category": "Communication Événementielle",
-        "items": ["Affiches d’impact", "Flyers & Dépliants", "Brochures & Magazines", "Programmes & Invitations", "Certificats & Diplômes"]
+        "items": [
+          "Affiches d’impact",
+          "Flyers & Dépliants",
+          "Brochures & Magazines",
+          "Programmes & Invitations",
+          "Certificats & Diplômes"
+        ]
       },
       {
         "category": "Supports Publicitaires Grand Format",
-        "items": ["Bâches grand format (Ziarra, Gamou, Magal)", "Roll-up & Kakémonos", "Panneaux & Enseignes", "Signalétique événementielle"]
+        "items": [
+          "Bâches grand format (Ziarra, Gamou, Magal)",
+          "Roll-up & Kakémonos",
+          "Panneaux & Enseignes",
+          "Signalétique événementielle"
+        ]
       },
       {
         "category": "Communication Digitale & Social Media",
-        "items": ["Visuels Facebook, Instagram, LinkedIn", "Stories dynamiques", "Bannières de couverture", "Miniatures YouTube d’impact"]
+        "items": [
+          "Visuels Facebook, Instagram, LinkedIn",
+          "Stories dynamiques",
+          "Bannières de couverture",
+          "Miniatures YouTube d’impact"
+        ]
       },
       {
         "category": "Création Audiovisuelle & Montage",
-        "items": ["Montage vidéo (Premiere Pro)", "Sous-titrage dynamique", "Habillage graphique", "Formatage réseaux (Reels, TikTok)"]
+        "items": [
+          "Montage vidéo (Premiere Pro)",
+          "Sous-titrage dynamique",
+          "Habillage graphique",
+          "Formatage réseaux (Reels, TikTok)"
+        ]
       },
       {
         "category": "Création de Sites Web via IA",
-        "items": ["Sites vitrines modernes", "Pages de présentation", "Interfaces épurées", "Conception assistée par l’IA"]
+        "items": [
+          "Sites vitrines modernes",
+          "Pages de présentation",
+          "Interfaces épurées",
+          "Conception assistée par l’IA"
+        ]
       }
     ],
     "adobeSkills": [
-      { "name": "Adobe Photoshop", "badge": "Expert", "desc": "Retouche photo HD, affiches d’impact, bâches grand format & photomontage" },
-      { "name": "Adobe Illustrator", "badge": "Expert", "desc": "Logos, identité visuelle, illustrations vectorielles & chartes graphiques" },
-      { "name": "Adobe InDesign", "badge": "Maîtrise avancée", "desc": "Brochures, magazines, catalogues, mises en page & documents interactifs" },
-      { "name": "Adobe Premiere Pro", "badge": "Maîtrise avancée", "desc": "Montage vidéo professionnel, formats réseaux sociaux (Reels, TikTok) & sous-titres" },
-      { "name": "Adobe Lightroom", "badge": "Bonne maîtrise", "desc": "Colorimétrie, étalonnage & développement photo" },
-      { "name": "Adobe Acrobat Pro", "badge": "Maîtrise avancée", "desc": "Pré-presse, contrôle PDF imprimeur, vérification HD & BAT" },
-      { "name": "Adobe After Effects", "badge": "Notions", "desc": "Animations simples & motion design de base" }
+      {
+        "name": "Adobe Photoshop",
+        "badge": "Expert",
+        "desc": "Retouche photo HD, affiches d’impact, bâches grand format & photomontage"
+      },
+      {
+        "name": "Adobe Illustrator",
+        "badge": "Expert",
+        "desc": "Logos, identité visuelle, illustrations vectorielles & chartes graphiques"
+      },
+      {
+        "name": "Adobe InDesign",
+        "badge": "Maîtrise avancée",
+        "desc": "Brochures, magazines, catalogues, mises en page & documents interactifs"
+      },
+      {
+        "name": "Adobe Premiere Pro",
+        "badge": "Maîtrise avancée",
+        "desc": "Montage vidéo professionnel, formats réseaux sociaux (Reels, TikTok) & sous-titres"
+      },
+      {
+        "name": "Adobe Lightroom",
+        "badge": "Bonne maîtrise",
+        "desc": "Colorimétrie, étalonnage & développement photo"
+      },
+      {
+        "name": "Adobe Acrobat Pro",
+        "badge": "Maîtrise avancée",
+        "desc": "Pré-presse, contrôle PDF imprimeur, vérification HD & BAT"
+      },
+      {
+        "name": "Adobe After Effects",
+        "badge": "Notions",
+        "desc": "Animations simples & motion design de base"
+      }
     ],
     "aiSkills": [
       "Création graphique & génération d’images (Midjourney, DALL-E)",
@@ -883,10 +1112,26 @@
       }
     ],
     "languages": [
-      { "name": "Wolof", "level": "Langue Maternelle", "score": "100%" },
-      { "name": "Arabe", "level": "Langue Secondaire (Calligraphie & Textes Religieux)", "score": "90%" },
-      { "name": "Français", "level": "Langue Principale (Communication & Rédaction)", "score": "80%" },
-      { "name": "Anglais", "level": "Niveau Très Débutant (Notions de base)", "score": "25%" }
+      {
+        "name": "Wolof",
+        "level": "Langue Maternelle",
+        "score": "100%"
+      },
+      {
+        "name": "Arabe",
+        "level": "Langue Secondaire (Calligraphie & Textes Religieux)",
+        "score": "90%"
+      },
+      {
+        "name": "Français",
+        "level": "Langue Principale (Communication & Rédaction)",
+        "score": "80%"
+      },
+      {
+        "name": "Anglais",
+        "level": "Niveau Très Débutant (Notions de base)",
+        "score": "25%"
+      }
     ],
     "qualities": [
       "Créativité & Innovation",
@@ -917,7 +1162,11 @@
         "badge": "Pack Logo & Branding",
         "priceEstimate": "À partir de 60 000 FCFA",
         "imageTheme": "Or & Vert Émeraude",
-        "features": ["3 Concepts de Logo", "Jusqu’à 3 révisions", "Fichiers PNG, JPG, SVG, PDF HD"]
+        "features": [
+          "3 Concepts de Logo",
+          "Jusqu’à 3 révisions",
+          "Fichiers PNG, JPG, SVG, PDF HD"
+        ]
       },
       "p2": {
         "title": "Affiches & Flyers Événementiel",
@@ -926,7 +1175,11 @@
         "badge": "Affiche & Flyer Simple",
         "priceEstimate": "30 000 FCFA",
         "imageTheme": "Prestige & Solennité",
-        "features": ["Design percutant HD", "Format A3/A4 Print & Web", "Export PDF Imprimeur + JPG"]
+        "features": [
+          "Design percutant HD",
+          "Format A3/A4 Print & Web",
+          "Export PDF Imprimeur + JPG"
+        ]
       },
       "p3": {
         "title": "Affiches & Flyers Business",
@@ -935,7 +1188,11 @@
         "badge": "Affiche Business Marketing",
         "priceEstimate": "50 000 FCFA",
         "imageTheme": "Moderne & Corporate",
-        "features": ["Mise en page marketing avancée", "Mise en valeur produits/services", "Déclinaisons RS incluses"]
+        "features": [
+          "Mise en page marketing avancée",
+          "Mise en valeur produits/services",
+          "Déclinaisons RS incluses"
+        ]
       },
       "p4": {
         "title": "Bâches & Bannières Grand Format",
@@ -944,7 +1201,11 @@
         "badge": "Bâche Grand Format",
         "priceEstimate": "À partir de 45 000 FCFA",
         "imageTheme": "Haute Précision",
-        "features": ["Format vectoriel grand tirage", "Marges & repères œillets", "Prêt pour l’imprimeur"]
+        "features": [
+          "Format vectoriel grand tirage",
+          "Marges & repères œillets",
+          "Prêt pour l’imprimeur"
+        ]
       },
       "p5": {
         "title": "Starter Pack Booster",
@@ -953,7 +1214,11 @@
         "badge": "Pack Lancement",
         "priceEstimate": "Sur Devis",
         "imageTheme": "Branding Complet",
-        "features": ["Logo + Charte Graphique Simple", "Carte de Visite HD", "Guide Couleurs & Typo"]
+        "features": [
+          "Logo + Charte Graphique Simple",
+          "Carte de Visite HD",
+          "Guide Couleurs & Typo"
+        ]
       },
       "p6": {
         "title": "Event Pack Booster",
@@ -962,7 +1227,11 @@
         "badge": "Pack Événementiel Complet",
         "priceEstimate": "Sur Devis",
         "imageTheme": "Identité Événementielle",
-        "features": ["Affiche/Flyer + Badge + Kakemono", "Cohérence visuelle globale", "Support prioritaire"]
+        "features": [
+          "Affiche/Flyer + Badge + Kakemono",
+          "Cohérence visuelle globale",
+          "Support prioritaire"
+        ]
       },
       "p7": {
         "title": "Création de Sites Web par IA",
@@ -971,13 +1240,33 @@
         "badge": "Site Web Vitrine IA",
         "priceEstimate": "Sur Devis",
         "imageTheme": "Digital & IA",
-        "features": ["Design Web Responsive Mobile", "Conception guidée par IA", "Intégration WhatsApp & Contact"]
+        "features": [
+          "Design Web Responsive Mobile",
+          "Conception guidée par IA",
+          "Intégration WhatsApp & Contact"
+        ]
       },
       "processSteps": [
-        { "title": "Contact & Briefing", "subtitle": "Discussion du projet", "description": "Nous discutons de votre projet et de vos besoins précis via le formulaire ou WhatsApp." },
-        { "title": "Devis & Acompte", "subtitle": "Acompte de 50% requis", "description": "Envoi d’un devis détaillé. Un acompte de 50% est requis avant de commencer le travail." },
-        { "title": "Création & Révisions", "subtitle": "Propositions & Ajustements", "description": "Travail sur les propositions. Collaboration directe pour arriver au résultat parfait." },
-        { "title": "Validation & Paiement", "subtitle": "Règlement solde & Livraison HD", "description": "Une fois le design validé, vous réglez le solde restant. Envoi de tous les fichiers finaux HD." }
+        {
+          "title": "Contact & Briefing",
+          "subtitle": "Discussion du projet",
+          "description": "Nous discutons de votre projet et de vos besoins précis via le formulaire ou WhatsApp."
+        },
+        {
+          "title": "Devis & Acompte",
+          "subtitle": "Acompte de 50% requis",
+          "description": "Envoi d’un devis détaillé. Un acompte de 50% est requis avant de commencer le travail."
+        },
+        {
+          "title": "Création & Révisions",
+          "subtitle": "Propositions & Ajustements",
+          "description": "Travail sur les propositions. Collaboration directe pour arriver au résultat parfait."
+        },
+        {
+          "title": "Validation & Paiement",
+          "subtitle": "Règlement solde & Livraison HD",
+          "description": "Une fois le design validé, vous réglez le solde restant. Envoi de tous les fichiers finaux HD."
+        }
       ]
     },
     "store": {

@@ -278,7 +278,10 @@
         "manager": "Gérant (gp_manager)",
         "operator": "Opérateur (gp_operator)"
       },
-      "sessionChecking": "Vérification de votre session..."
+      "sessionChecking": "Vérification de votre session...",
+      "clientShortcutsTitle": "Vous êtes client ?",
+      "publicOrderLink": "Déposer un document",
+      "trackingLink": "Suivre une commande"
     },
     "tabs": {
       "orders": "Commandes",

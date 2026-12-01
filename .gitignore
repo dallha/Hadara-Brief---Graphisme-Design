@@ -1,8 +1,28 @@
+# Dependencies
 node_modules/
+venv/
+.venv/
+
+# Build & Bundles
 build/
 dist/
 coverage/
-.DS_Store
-*.log
+
+# Environments & Secrets
 .env*
 !.env.example
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# Logs & Tools
+*.log
+.opencode/
+
+# Python & Django
+__pycache__/
+*.py[cod]
+*$py.class
+*.sqlite3
+db.sqlite3

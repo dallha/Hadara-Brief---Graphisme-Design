@@ -1,8 +1,10 @@
+import os
 import uuid
 
 from django.contrib.auth import authenticate, get_user_model
 from django.core import signing
 from django.core.cache import cache
+from django.core.signing import BadSignature, SignatureExpired, TimestampSigner
 from django.utils.translation import gettext as _
 from rest_framework import status
 from rest_framework.authentication import BaseAuthentication
@@ -11,19 +13,73 @@ from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from .models import PrintBranch, PrintShopMembership
+from .models import PrintBranch, PrintShop, PrintShopMembership
 
 AUTH_TOKEN_SALT = 'printshops.auth.token'
 AUTH_TOKEN_MAX_AGE = 60 * 60 * 24 * 7  # 7 days
 _REVOKED_CACHE_PREFIX = 'printshops_revoked_jti_'
+_ADMIN_SIGNER = TimestampSigner()
 
 
-def issue_auth_token(user, membership: PrintShopMembership) -> str:
+def _is_env_admin_credentials(username: str, password: str) -> bool:
+    admin_username = os.getenv('ADMIN_USERNAME')
+    admin_password = os.getenv('ADMIN_PASSWORD')
+    if not admin_password:
+        return False
+    is_valid_user = (
+        (admin_username and username.lower() == admin_username.lower())
+        or username.lower() == 'admin'
+    )
+    return bool(is_valid_user and password == admin_password)
+
+
+def _get_or_create_super_admin_user():
+    User = get_user_model()
+    user = User.objects.filter(is_superuser=True, is_active=True).order_by('id').first()
+    if user is None:
+        user, _created = User.objects.get_or_create(
+            username='admin',
+            defaults={'is_staff': True, 'is_superuser': True, 'is_active': True},
+        )
+        if not user.is_superuser or not user.is_active:
+            user.is_staff = True
+            user.is_superuser = True
+            user.is_active = True
+            user.save(update_fields=['is_staff', 'is_superuser', 'is_active'])
+    return user
+
+
+def _resolve_super_admin_membership(user, shop_id=None) -> PrintShopMembership:
+    qs = PrintShop.objects.filter(is_active=True).order_by('created_at')
+    shop = qs.filter(pk=shop_id).first() if shop_id else None
+    if shop is None:
+        shop = qs.first()
+    if shop is None:
+        raise AuthenticationFailed(_("Aucune imprimerie active disponible."))
+    existing = (
+        PrintShopMembership.objects.select_related('shop', 'branch', 'user')
+        .filter(user=user, shop=shop, is_active=True)
+        .first()
+    )
+    if existing is not None:
+        return existing
+    return PrintShopMembership(
+        id=uuid.UUID(int=0),
+        user=user,
+        shop=shop,
+        branch=None,
+        role=PrintShopMembership.ROLE_OWNER,
+        is_active=True,
+    )
+
+
+def issue_auth_token(user, membership: PrintShopMembership, super_admin: bool = False) -> str:
     """Issue a signed token scoped to a user and PrintShopMembership."""
     payload = {
         'uid': user.pk,
         'shop_id': str(membership.shop_id),
         'membership_id': str(membership.id),
+        'super_admin': bool(super_admin),
         'jti': uuid.uuid4().hex,
     }
     return signing.dumps(payload, salt=AUTH_TOKEN_SALT)
@@ -83,6 +139,22 @@ class PrintShopTokenAuthentication(BaseAuthentication):
         if token is None:
             return None
 
+        requested_shop_id = request.headers.get('X-PrintShop-Id') or request.GET.get('shop_id')
+
+        # 1. Accept global Super Admin token from /admin (hadara_admin_token)
+        try:
+            if _ADMIN_SIGNER.unsign(token, max_age=7200) == 'admin_user':
+                user = _get_or_create_super_admin_user()
+                membership = _resolve_super_admin_membership(user, requested_shop_id)
+                request.printshop_membership = membership
+                request.printshop = membership.shop
+                request.printshop_token = token
+                request.is_printshop_super_admin = True
+                return (user, membership)
+        except (BadSignature, SignatureExpired):
+            pass
+
+        # 2. Standard GraphistePrint token
         payload = decode_auth_token(token)
         User = get_user_model()
         try:
@@ -90,22 +162,29 @@ class PrintShopTokenAuthentication(BaseAuthentication):
         except User.DoesNotExist as exc:
             raise AuthenticationFailed(_("Utilisateur introuvable ou inactif.")) from exc
 
-        membership = (
-            PrintShopMembership.objects.select_related('shop', 'branch', 'user')
-            .filter(
-                user=user,
-                shop_id=payload.get('shop_id'),
-                is_active=True,
-                shop__is_active=True,
+        is_super = bool(payload.get('super_admin')) and bool(user.is_superuser)
+        if is_super:
+            membership = _resolve_super_admin_membership(
+                user, requested_shop_id or payload.get('shop_id')
             )
-            .first()
-        )
-        if membership is None:
-            raise AuthenticationFailed(_("Aucun accès imprimerie actif pour ce compte."))
+        else:
+            membership = (
+                PrintShopMembership.objects.select_related('shop', 'branch', 'user')
+                .filter(
+                    user=user,
+                    shop_id=payload.get('shop_id'),
+                    is_active=True,
+                    shop__is_active=True,
+                )
+                .first()
+            )
+            if membership is None:
+                raise AuthenticationFailed(_("Aucun accès imprimerie actif pour ce compte."))
 
         request.printshop_membership = membership
         request.printshop = membership.shop
         request.printshop_token = token
+        request.is_printshop_super_admin = is_super
         return (user, membership)
 
 
@@ -179,10 +258,32 @@ class PrintShopLoginView(APIView):
             )
 
         user = authenticate(request=request, username=username, password=password)
+        if (user is None or not user.is_active) and _is_env_admin_credentials(username, password):
+            user = _get_or_create_super_admin_user()
+
         if user is None or not user.is_active:
             return Response(
                 {'detail': _("Identifiants invalides.")},
                 status=status.HTTP_401_UNAUTHORIZED,
+            )
+
+        if user.is_superuser:
+            active_membership = _resolve_super_admin_membership(user, requested_shop_id)
+            token = issue_auth_token(user, active_membership, super_admin=True)
+            branches = PrintBranch.objects.filter(shop=active_membership.shop).order_by('name')
+            all_shops = PrintShop.objects.filter(is_active=True).order_by('created_at')
+            return Response(
+                {
+                    'token': token,
+                    'is_super_admin': True,
+                    'user': _serialize_user(user),
+                    'membership': _serialize_membership(active_membership),
+                    'memberships': [_serialize_membership(active_membership)],
+                    'shop': _serialize_shop(active_membership.shop),
+                    'shops': [_serialize_shop(s) for s in all_shops],
+                    'branches': [_serialize_branch(b) for b in branches],
+                },
+                status=status.HTTP_200_OK,
             )
 
         memberships = list(
@@ -237,16 +338,19 @@ class PrintShopMeView(APIView):
                 status=status.HTTP_401_UNAUTHORIZED,
             )
 
+        is_super = bool(getattr(request, 'is_printshop_super_admin', False) or getattr(request.user, 'is_superuser', False))
         branches = PrintBranch.objects.filter(shop=membership.shop).order_by('name')
-        return Response(
-            {
-                'user': _serialize_user(request.user),
-                'membership': _serialize_membership(membership),
-                'shop': _serialize_shop(membership.shop),
-                'branches': [_serialize_branch(b) for b in branches],
-            },
-            status=status.HTTP_200_OK,
-        )
+        payload = {
+            'is_super_admin': is_super,
+            'user': _serialize_user(request.user),
+            'membership': _serialize_membership(membership),
+            'shop': _serialize_shop(membership.shop),
+            'branches': [_serialize_branch(b) for b in branches],
+        }
+        if is_super:
+            all_shops = PrintShop.objects.filter(is_active=True).order_by('created_at')
+            payload['shops'] = [_serialize_shop(s) for s in all_shops]
+        return Response(payload, status=status.HTTP_200_OK)
 
 
 class PrintShopLogoutView(APIView):

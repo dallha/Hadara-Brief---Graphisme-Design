@@ -392,7 +392,9 @@
       "copied": "Lënk bi duppi na !",
       "openOrderPage": "Ubbi xët wi",
       "printQr": "Móol kàrtu QR bi",
-      "slugLabel": "Màndarga : {{slug}}"
+      "slugLabel": "Màndarga : {{slug}}",
+      "printPoster": "Móol affiche A4",
+      "downloadPosterPdf": "Yebbi PDF"
     },
     "team": {
       "title": "Saytu liggéeykat yi",

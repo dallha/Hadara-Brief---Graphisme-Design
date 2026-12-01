@@ -392,7 +392,9 @@
       "copied": "تم نسخ الرابط!",
       "openOrderPage": "فتح الصفحة",
       "printQr": "طباعة بطاقة QR",
-      "slugLabel": "المعرف: {{slug}}"
+      "slugLabel": "المعرف: {{slug}}",
+      "printPoster": "طباعة ملصق A4",
+      "downloadPosterPdf": "تحميل PDF"
     },
     "team": {
       "title": "إدارة الفريق",

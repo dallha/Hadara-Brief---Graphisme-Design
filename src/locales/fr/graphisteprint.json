@@ -392,7 +392,9 @@
       "copied": "Lien copié !",
       "openOrderPage": "Ouvrir la page",
       "printQr": "Imprimer la fiche QR",
-      "slugLabel": "Identifiant : {{slug}}"
+      "slugLabel": "Identifiant : {{slug}}",
+      "printPoster": "Imprimer affiche A4",
+      "downloadPosterPdf": "Télécharger PDF"
     },
     "team": {
       "title": "Gestion de l'équipe",

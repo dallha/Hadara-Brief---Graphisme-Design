@@ -392,7 +392,10 @@ export const GraphistePrintDashboard: React.FC = () => {
 
   const fillDemoAccount = (demoUsername: string) => {
     setUsername(demoUsername);
-    setPassword('GraphistePrint2026!');
+    const envDemoPass = (import.meta as unknown as { env?: Record<string, string> }).env?.VITE_GP_DEMO_PASSWORD;
+    if (envDemoPass) {
+      setPassword(envDemoPass);
+    }
     setAuthError(null);
   };
 

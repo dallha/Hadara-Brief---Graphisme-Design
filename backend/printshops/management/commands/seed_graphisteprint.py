@@ -1,3 +1,6 @@
+import os
+import secrets
+
 from django.contrib.auth import get_user_model
 from django.core.management.base import BaseCommand
 from django.db import transaction
@@ -119,6 +122,8 @@ class Command(BaseCommand):
             },
         ]
 
+        demo_password = os.environ.get('GRAPHISTEPRINT_DEMO_PASSWORD') or secrets.token_urlsafe(16)
+
         for spec in users_spec:
             user, user_created = User.objects.get_or_create(
                 username=spec['username'],
@@ -131,7 +136,7 @@ class Command(BaseCommand):
             user.email = spec['email']
             user.is_staff = spec['is_staff']
             user.is_active = True
-            user.set_password('GraphistePrint2026!')
+            user.set_password(demo_password)
             user.save()
 
             membership, mem_created = PrintShopMembership.objects.update_or_create(

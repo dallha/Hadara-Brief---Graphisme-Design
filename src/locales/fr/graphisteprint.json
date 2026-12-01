@@ -1,0 +1,417 @@
+{
+  "shared": {
+    "brandName": "GraphistePrint",
+    "poweredBy": "Propulsé par Hadara Design",
+    "colorModes": {
+      "bw": "Noir & Blanc",
+      "color": "Couleur"
+    },
+    "sides": {
+      "single": "Recto",
+      "double": "Recto-Verso"
+    },
+    "status": {
+      "new": "Nouvelle",
+      "reviewing": "En cours d'analyse",
+      "quoted": "Devis envoyé",
+      "approved": "Approuvée",
+      "printing": "En impression",
+      "ready": "Prête",
+      "completed": "Livrée / Retirée",
+      "cancelled": "Annulée"
+    },
+    "statuses": {
+      "new": "Nouvelle",
+      "to_verify": "À vérifier",
+      "awaiting_quote": "En attente de devis",
+      "quote_sent": "Devis envoyé",
+      "awaiting_validation": "En attente de validation",
+      "awaiting_payment": "En attente de paiement",
+      "validated": "Validée",
+      "in_production": "En production",
+      "quality_check": "Contrôle qualité",
+      "completed": "Terminée",
+      "ready_for_pickup": "Prête au retrait",
+      "delivered": "Livrée",
+      "cancelled": "Annulée"
+    },
+    "quoteStatuses": {
+      "draft": "Brouillon",
+      "sent": "Envoyé",
+      "accepted": "Accepté",
+      "rejected": "Refusé"
+    },
+    "roles": {
+      "owner": "Propriétaire",
+      "manager": "Gérant",
+      "operator": "Opérateur"
+    },
+    "units": {
+      "mb": "Mo",
+      "kb": "Ko",
+      "bytes": "octets",
+      "copies": "ex."
+    },
+    "defaults": {
+      "docTypes": [
+        "Flyer",
+        "Carte de visite",
+        "Affiche",
+        "Brochure / Catalogue",
+        "Rapport / Mémoire",
+        "Autocollant / Étiquette",
+        "Autre"
+      ],
+      "formats": [
+        "A0",
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A6",
+        "85x55mm",
+        "10x15cm",
+        "Personnalisé"
+      ],
+      "paperTypes": [
+        "80g standard",
+        "135g couché brillant",
+        "170g couché mat",
+        "300g cartonné",
+        "350g pelliculé"
+      ],
+      "finishings": [
+        "Pelliculage mat",
+        "Pelliculage brillant",
+        "Reliure spirale",
+        "Agrafage livret",
+        "Pliage",
+        "Découpe massicot"
+      ]
+    }
+  },
+  "publicOrder": {
+    "pageTitle": "Commander votre impression",
+    "subtitle": "Déposez vos fichiers, précisez vos options et recevez votre référence de suivi sans créer de compte.",
+    "noAccountBadge": "Sans inscription",
+    "branch": {
+      "address": "Adresse",
+      "phone": "Téléphone",
+      "openingHours": "Horaires",
+      "loading": "Chargement de l'agence d'impression...",
+      "notFoundTitle": "Agence introuvable",
+      "notFoundDescription": "Ce lien QR ne correspond à aucune agence active. Vérifiez le code ou contactez l'imprimerie.",
+      "retry": "Réessayer"
+    },
+    "files": {
+      "sectionTitle": "1. Vos fichiers à imprimer",
+      "sectionHint": "Ajoutez un ou plusieurs fichiers prêts pour l'impression.",
+      "dropzoneTitle": "Glissez vos fichiers ici ou cliquez pour parcourir",
+      "dropzoneSubtitle": "Sélection multiple autorisée",
+      "browseButton": "Choisir des fichiers",
+      "acceptedInfo": "Formats acceptés : {{formats}} · Taille max : {{maxSize}} Mo par fichier",
+      "removeFile": "Retirer le fichier",
+      "uploadProgress": "Envoi des fichiers : {{percent}}%",
+      "emptyFiles": "Aucun fichier sélectionné pour le moment (optionnel si vous apportez vos fichiers sur place).",
+      "errors": {
+        "invalidFormat": "Format non accepté pour « {{name}} ». Formats autorisés : {{formats}}.",
+        "fileTooLarge": "Le fichier « {{name}} » dépasse la taille maximale de {{maxSize}} Mo.",
+        "duplicate": "Le fichier « {{name}} » est déjà dans la liste."
+      }
+    },
+    "items": {
+      "sectionTitle": "2. Spécifications d'impression",
+      "sectionHint": "Configurez un ou plusieurs articles d'impression selon les options de l'agence.",
+      "itemTitle": "Article #{{index}}",
+      "addItem": "Ajouter un article",
+      "removeItem": "Supprimer cet article",
+      "documentType": "Type de document",
+      "documentTypePlaceholder": "Choisir un type",
+      "format": "Format",
+      "formatPlaceholder": "Choisir un format",
+      "customFormat": "Format personnalisé",
+      "customFormatPlaceholder": "Ex : 21x21 cm, 120x80 cm...",
+      "customFormatKey": "Personnalisé",
+      "colorMode": "Mode couleur",
+      "sides": "Impression",
+      "paperType": "Type de papier",
+      "paperTypePlaceholder": "Choisir un papier",
+      "finishings": "Finitions",
+      "finishingsHint": "Sélection multiple possible",
+      "quantity": "Quantité",
+      "instructions": "Instructions pour cet article",
+      "instructionsPlaceholder": "Ex : marges, reliure côté gauche, pages à imprimer...",
+      "noOptions": "Aucune option configurée"
+    },
+    "customer": {
+      "sectionTitle": "3. Vos coordonnées",
+      "sectionHint": "Pour vous prévenir dès que votre devis ou votre commande est prêt(e).",
+      "name": "Nom complet",
+      "namePlaceholder": "Ex : Aminata Diallo",
+      "phone": "Téléphone / WhatsApp",
+      "phonePlaceholder": "Ex : +221 77 000 00 00",
+      "email": "Email (optionnel)",
+      "emailPlaceholder": "Ex : client@exemple.com",
+      "globalInstructions": "Remarques générales (optionnel)",
+      "globalInstructionsPlaceholder": "Précisions sur le délai souhaité, le retrait ou la livraison..."
+    },
+    "submit": {
+      "button": "Envoyer la commande",
+      "submitting": "Envoi en cours...",
+      "uploading": "Téléversement en cours ({{percent}}%)..."
+    },
+    "validation": {
+      "fixErrors": "Veuillez corriger les champs indiqués avant d'envoyer.",
+      "customerNameRequired": "Le nom complet est obligatoire.",
+      "customerPhoneRequired": "Le numéro de téléphone est obligatoire.",
+      "customerEmailInvalid": "L'adresse email semble invalide.",
+      "atLeastOneItem": "Ajoutez au moins un article d'impression.",
+      "itemDocTypeRequired": "Sélectionnez un type de document.",
+      "itemFormatRequired": "Sélectionnez un format.",
+      "itemCustomFormatRequired": "Précisez le format personnalisé.",
+      "itemQuantityInvalid": "La quantité doit être au moins 1.",
+      "uploadFailed": "Impossible d'envoyer la commande. Veuillez réessayer.",
+      "networkError": "Erreur réseau lors de l'envoi. Vérifiez votre connexion."
+    },
+    "confirmation": {
+      "badge": "Commande enregistrée",
+      "title": "Merci ! Votre commande est bien reçue.",
+      "subtitle": "Conservez votre référence et votre jeton de suivi pour suivre l'avancement et valider votre devis.",
+      "referenceLabel": "Référence de commande",
+      "tokenLabel": "Jeton de suivi",
+      "copyReference": "Copier la référence",
+      "copyToken": "Copier le jeton",
+      "copied": "Copié !",
+      "filesSummary": "{{count}} fichier(s) joint(s)",
+      "itemsSummary": "{{count}} article(s) configuré(s)",
+      "trackButton": "Suivre ma commande",
+      "newOrderButton": "Passer une autre commande",
+      "saveNote": "Astuce : faites une capture d'écran ou ouvrez directement la page de suivi ci-dessous."
+    }
+  },
+  "tracking": {
+    "header": {
+      "title": "Suivi de commande"
+    },
+    "lookup": {
+      "title": "Suivre votre commande d'impression",
+      "subtitle": "Saisissez votre référence de commande et votre jeton de suivi pour consulter l'avancement et répondre à votre devis.",
+      "referenceLabel": "Référence de commande",
+      "referencePlaceholder": "Ex : GP-2026-0001",
+      "tokenLabel": "Jeton de suivi",
+      "tokenPlaceholder": "Ex : abc123xyz...",
+      "submit": "Consulter le suivi",
+      "changeOrder": "Suivre une autre commande"
+    },
+    "errors": {
+      "title": "Impossible de charger la commande",
+      "notFound": "Commande introuvable ou jeton invalide. Vérifiez vos identifiants."
+    },
+    "order": {
+      "referenceLabel": "Référence",
+      "totalAmount": "Montant total",
+      "branchLabel": "Agence",
+      "customerLabel": "Client",
+      "createdAtLabel": "Créée le",
+      "updatedAtLabel": "Mise à jour"
+    },
+    "quote": {
+      "title": "Devis détaillé",
+      "validUntil": "Valable jusqu'au {{date}}",
+      "columns": {
+        "designation": "Désignation",
+        "quantity": "Qté",
+        "unitPrice": "Prix unit.",
+        "lineTotal": "Total"
+      },
+      "notesLabel": "Notes du devis",
+      "discount": "Remise",
+      "extraFees": "Frais supplémentaires",
+      "total": "Total TTC",
+      "acceptButton": "Accepter le devis",
+      "rejectButton": "Refuser le devis",
+      "acceptedSuccess": "Devis accepté ! Votre commande passe en validation.",
+      "rejectedSuccess": "Devis refusé. L'imprimerie a été informée.",
+      "responseError": "Impossible d'enregistrer votre réponse. Veuillez réessayer."
+    },
+    "timeline": {
+      "title": "Historique d'avancement",
+      "empty": "Aucun changement de statut enregistré pour le moment."
+    },
+    "items": {
+      "title": "Articles demandés",
+      "empty": "Aucun article enregistré.",
+      "quantityLabel": "{{count}} ex."
+    },
+    "files": {
+      "title": "Fichiers joints",
+      "empty": "Aucun fichier joint.",
+      "sizeBytes": "{{size}} octets",
+      "sizeKb": "{{size}} Ko",
+      "sizeMb": "{{size}} Mo"
+    }
+  },
+  "dashboard": {
+    "header": {
+      "title": "Espace Imprimeur GraphistePrint",
+      "subtitle": "Pilotage des commandes, devis, agences QR et équipes d'impression",
+      "logout": "Déconnexion",
+      "refresh": "Actualiser",
+      "demoBadge": "Démonstration multi-rôles"
+    },
+    "auth": {
+      "title": "Connexion Imprimerie",
+      "subtitle": "Connectez-vous avec votre compte Propriétaire, Gérant ou Opérateur pour gérer les commandes.",
+      "usernameLabel": "Nom d'utilisateur",
+      "usernamePlaceholder": "Ex : gp_owner",
+      "passwordLabel": "Mot de passe",
+      "passwordPlaceholder": "••••••••",
+      "submit": "Se connecter",
+      "submitting": "Connexion...",
+      "invalidCredentials": "Identifiants invalides. Vérifiez votre nom d'utilisateur et mot de passe.",
+      "networkError": "Impossible de joindre le serveur d'imprimerie.",
+      "demoTitle": "Comptes de démonstration rapide",
+      "demoHint": "Cliquez sur un rôle pour pré-remplir les identifiants :",
+      "roles": {
+        "owner": "Propriétaire (gp_owner)",
+        "manager": "Gérant (gp_manager)",
+        "operator": "Opérateur (gp_operator)"
+      },
+      "sessionChecking": "Vérification de votre session..."
+    },
+    "tabs": {
+      "orders": "Commandes",
+      "quotes": "Devis & Factures",
+      "branches": "Agences & QR Codes",
+      "team": "Équipe"
+    },
+    "stats": {
+      "totalOrders": "Total commandes",
+      "pendingOrders": "À traiter / Devis",
+      "inProduction": "En production",
+      "readyOrders": "Prêtes / Livrées"
+    },
+    "orders": {
+      "title": "File des commandes",
+      "searchPlaceholder": "Rechercher par référence, client ou téléphone...",
+      "allStatuses": "Tous les statuts",
+      "allBranches": "Toutes les agences",
+      "empty": "Aucune commande ne correspond aux filtres.",
+      "loading": "Chargement des commandes...",
+      "columns": {
+        "reference": "Référence",
+        "customer": "Client",
+        "branch": "Agence",
+        "status": "Statut",
+        "total": "Montant",
+        "date": "Date",
+        "actions": "Actions"
+      },
+      "viewDetails": "Détails",
+      "detailTitle": "Détail de la commande",
+      "closeDetail": "Fermer",
+      "customerInfo": "Coordonnées client",
+      "phone": "Téléphone",
+      "email": "Email",
+      "notes": "Remarques client",
+      "itemsTitle": "Spécifications d'impression",
+      "filesTitle": "Fichiers reçus",
+      "noFiles": "Aucun fichier joint.",
+      "downloadFile": "Télécharger",
+      "downloadingFile": "Génération du lien...",
+      "fileError": "Impossible de récupérer le lien de téléchargement.",
+      "transitionTitle": "Changer le statut",
+      "nextStatusLabel": "Nouveau statut",
+      "transitionNoteLabel": "Note interne / client (optionnelle)",
+      "transitionNotePlaceholder": "Ex : Fichier vérifié, prêt pour impression...",
+      "applyTransition": "Mettre à jour le statut",
+      "transitionSuccess": "Statut mis à jour avec succès.",
+      "transitionError": "Impossible de changer le statut.",
+      "whatsappButton": "Notifier sur WhatsApp",
+      "whatsappError": "Impossible de générer le lien WhatsApp.",
+      "quotesTitle": "Devis associés",
+      "noQuotes": "Aucun devis créé pour cette commande.",
+      "createQuoteForOrder": "Créer un devis"
+    },
+    "quotes": {
+      "title": "Devis & Facturation",
+      "subtitle": "Établissez des devis détaillés et convertissez les devis acceptés en factures.",
+      "selectOrderLabel": "Commande concernée",
+      "selectOrderPlaceholder": "Choisir une commande...",
+      "noOrderSelected": "Sélectionnez une commande pour consulter ses devis ou en créer un nouveau.",
+      "orderQuotesTitle": "Devis de la commande",
+      "createTitle": "Nouveau devis",
+      "designation": "Désignation",
+      "designationPlaceholder": "Ex : 500 Flyers A5 135g R/V",
+      "quantity": "Qté",
+      "unitPrice": "Prix unit.",
+      "addLine": "Ajouter une ligne",
+      "removeLine": "Supprimer",
+      "discount": "Remise",
+      "extraFees": "Frais supplémentaires",
+      "validUntil": "Valable jusqu'au",
+      "notes": "Notes du devis",
+      "notesPlaceholder": "Délai de fabrication, acompte requis...",
+      "subtotal": "Sous-total",
+      "total": "Total net",
+      "submitQuote": "Créer et envoyer le devis",
+      "submitting": "Création du devis...",
+      "quoteCreated": "Devis créé et envoyé au client.",
+      "quoteError": "Erreur lors de la création du devis.",
+      "convertToInvoice": "Convertir en facture",
+      "converting": "Conversion...",
+      "convertedSuccess": "Facture générée avec succès.",
+      "convertError": "Impossible de convertir le devis en facture.",
+      "invoiceBadge": "Facture générée",
+      "invoiceNumber": "N° {{number}}"
+    },
+    "branches": {
+      "title": "Agences & QR Codes Comptoir",
+      "subtitle": "Générez et imprimez les QR codes de commande directe pour chaque agence.",
+      "createTitle": "Ajouter une agence",
+      "nameLabel": "Nom de l'agence",
+      "namePlaceholder": "Ex : Agence Plateau",
+      "addressLabel": "Adresse",
+      "addressPlaceholder": "Ex : Avenue Lamine Guèye, Dakar",
+      "phoneLabel": "Téléphone",
+      "phonePlaceholder": "Ex : +221 77 123 45 67",
+      "hoursLabel": "Horaires d'ouverture",
+      "hoursPlaceholder": "Ex : Lun-Sam 08h30 - 19h00",
+      "createButton": "Créer l'agence",
+      "creating": "Création...",
+      "createdSuccess": "Agence créée avec son QR code.",
+      "createError": "Impossible de créer l'agence.",
+      "empty": "Aucune agence configurée.",
+      "qrTitle": "QR Code de commande",
+      "qrSubtitle": "Scannez pour commander sans compte",
+      "copyLink": "Copier le lien",
+      "copied": "Lien copié !",
+      "openOrderPage": "Ouvrir la page",
+      "printQr": "Imprimer la fiche QR",
+      "slugLabel": "Identifiant : {{slug}}"
+    },
+    "team": {
+      "title": "Gestion de l'équipe",
+      "subtitle": "Ajoutez des gérants et opérateurs et assignez-leur une agence.",
+      "ownerOnly": "Section réservée au propriétaire.",
+      "addTitle": "Ajouter un membre",
+      "usernameLabel": "Nom d'utilisateur",
+      "usernamePlaceholder": "Ex : operateur_dakar",
+      "emailLabel": "Email",
+      "emailPlaceholder": "Ex : membre@imprimerie.sn",
+      "passwordLabel": "Mot de passe initial",
+      "passwordPlaceholder": "Minimum 8 caractères",
+      "roleLabel": "Rôle",
+      "branchLabel": "Agence assignée",
+      "allBranchesOption": "Toutes les agences",
+      "addButton": "Ajouter le membre",
+      "adding": "Ajout en cours...",
+      "addedSuccess": "Membre ajouté à l'équipe.",
+      "addError": "Impossible d'ajouter le membre.",
+      "empty": "Aucun membre dans l'équipe.",
+      "activeBadge": "Actif",
+      "inactiveBadge": "Inactif"
+    }
+  }
+}

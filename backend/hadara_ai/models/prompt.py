@@ -1,4 +1,5 @@
 from django.db import models
+from django.utils.translation import gettext_lazy as _l
 
 
 class PromptTemplate(models.Model):
@@ -21,8 +22,8 @@ class PromptTemplate(models.Model):
 
     class Meta:
         ordering = ['name']
-        verbose_name = "Template de Prompt"
-        verbose_name_plural = "Templates de Prompts"
+        verbose_name = _l("Template de Prompt")
+        verbose_name_plural = _l("Templates de Prompts")
 
 
 class PromptVersion(models.Model):
@@ -52,5 +53,5 @@ class PromptVersion(models.Model):
     class Meta:
         unique_together = ['template', 'version']
         ordering = ['-version']
-        verbose_name = "Version de Prompt"
-        verbose_name_plural = "Versions de Prompts"
+        verbose_name = _l("Version de Prompt")
+        verbose_name_plural = _l("Versions de Prompts")

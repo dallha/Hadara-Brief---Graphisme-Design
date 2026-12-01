@@ -1,4 +1,5 @@
-import React, { useState, useCallback, useEffect } from 'react';
+import React, { useState, useCallback } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   Brain, RefreshCw, AlertTriangle, CheckCircle2, XCircle, Clock,
   MessageCircle, Copy, Check, ShieldAlert, TrendingUp, User, FileText,
@@ -9,6 +10,7 @@ import {
   BriefAnalystDecision,
 } from '../../types';
 import API_BASE from '../../config';
+import { formatCurrency, formatDate } from '../../i18n';
 
 // ─── Config ──────────────────────────────────────────────────────────────────
 
@@ -99,6 +101,7 @@ export const BriefAnalysisPanel: React.FC<BriefAnalysisPanelProps> = ({
   result,
   onResultSaved,
 }) => {
+  const { t } = useTranslation('billing');
   const [status, setStatus] = useState<BriefAnalystStatus>(result ? 'success' : 'idle');
   const [error, setError] = useState<string | null>(null);
   const [copiedWhatsApp, setCopiedWhatsApp] = useState(false);
@@ -132,7 +135,7 @@ export const BriefAnalysisPanel: React.FC<BriefAnalysisPanelProps> = ({
 
     const token = sessionStorage.getItem('hadara_admin_token');
     if (!token) {
-      setError('Token admin manquant');
+      setError(t('ai.missingAdminToken'));
       setStatus('error');
       return;
     }
@@ -148,7 +151,7 @@ export const BriefAnalysisPanel: React.FC<BriefAnalysisPanelProps> = ({
 
       if (!res.ok) {
         const body = await res.json().catch(() => ({}));
-        throw new Error(body.error || `Erreur ${res.status}`);
+        throw new Error(body.error || t('ai.httpError', { status: res.status }));
       }
 
       const resultData: BriefAnalystResult = await res.json();
@@ -156,10 +159,10 @@ export const BriefAnalysisPanel: React.FC<BriefAnalysisPanelProps> = ({
       setStatus(resultData.score_completude === 50 && resultData.raison_decision.includes('indisponible') ? 'fallback' : 'success');
       onResultSaved(resultData);
     } catch (err: any) {
-      setError(err.message || 'Erreur inconnue');
+      setError(err.message || t('ai.unknownError'));
       setStatus('error');
     }
-  }, [briefId, onResultSaved]);
+  }, [briefId, onResultSaved, t]);
 
   const handleCopyWhatsApp = () => {
     if (!data?.brouillon_whatsapp) return;
@@ -179,9 +182,9 @@ export const BriefAnalysisPanel: React.FC<BriefAnalysisPanelProps> = ({
               <Brain className="w-5 h-5 text-indigo-400" />
             </div>
             <div>
-              <h4 className="font-bold text-sm text-slate-100">Hadara AI — Brief Analyst</h4>
+              <h4 className="font-bold text-sm text-slate-100">{t('ai.briefAnalyst.title')}</h4>
               <p className="text-[11px] text-slate-400 mt-0.5">
-                Analyse complète du brief avec scoring, risques et recommandations
+                {t('ai.briefAnalyst.subtitle')}
               </p>
             </div>
           </div>
@@ -190,7 +193,7 @@ export const BriefAnalysisPanel: React.FC<BriefAnalysisPanelProps> = ({
             className="px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-500 to-purple-500 text-white font-bold text-xs shadow-lg hover:brightness-110 flex items-center space-x-2 transition-all"
           >
             <Sparkles className="w-3.5 h-3.5" />
-            <span>Analyser avec Hadara AI</span>
+            <span>{t('ai.briefAnalyst.analyzeBtn')}</span>
           </button>
         </div>
       </div>
@@ -207,9 +210,9 @@ export const BriefAnalysisPanel: React.FC<BriefAnalysisPanelProps> = ({
             <RefreshCw className="w-5 h-5 text-indigo-400 animate-spin" />
           </div>
           <div>
-            <h4 className="font-bold text-sm text-slate-100">Hadara AI analyse le brief...</h4>
+            <h4 className="font-bold text-sm text-slate-100">{t('ai.briefAnalyst.loadingTitle')}</h4>
             <p className="text-[11px] text-slate-400 mt-0.5">
-              Collecte des données, analyse IA, vérification Pricing Engine
+              {t('ai.briefAnalyst.loadingSubtitle')}
             </p>
           </div>
         </div>
@@ -233,7 +236,7 @@ export const BriefAnalysisPanel: React.FC<BriefAnalysisPanelProps> = ({
               <XCircle className="w-5 h-5 text-red-400" />
             </div>
             <div>
-              <h4 className="font-bold text-sm text-slate-100">Analyse échouée</h4>
+              <h4 className="font-bold text-sm text-slate-100">{t('ai.briefAnalyst.errorTitle')}</h4>
               <p className="text-[11px] text-red-400 mt-0.5">{error}</p>
             </div>
           </div>
@@ -242,7 +245,7 @@ export const BriefAnalysisPanel: React.FC<BriefAnalysisPanelProps> = ({
             className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs flex items-center space-x-2 transition-all"
           >
             <RefreshCw className="w-3.5 h-3.5" />
-            <span>Réessayer</span>
+            <span>{t('ai.retry')}</span>
           </button>
         </div>
       </div>
@@ -254,6 +257,7 @@ export const BriefAnalysisPanel: React.FC<BriefAnalysisPanelProps> = ({
   if (!data) return null;
 
   const statutCfg = STATUT_CONFIG[data.statut_brief] || STATUT_CONFIG.exploitable_sous_reserve;
+  const statutLabel = STATUT_CONFIG[data.statut_brief] ? t(`ai.briefAnalyst.statuts.${data.statut_brief}`) : t('ai.briefAnalyst.statuts.exploitable_sous_reserve');
   const decisionCfg = DECISION_CONFIG[data.decision_recommandee] || DECISION_CONFIG['ACCEPTER SOUS RÉSERVE'];
 
   return (
@@ -269,17 +273,17 @@ export const BriefAnalysisPanel: React.FC<BriefAnalysisPanelProps> = ({
           </div>
           <div>
             <div className="flex items-center space-x-2">
-              <h4 className="font-bold text-sm text-slate-100">Hadara AI — Brief Analyst</h4>
+              <h4 className="font-bold text-sm text-slate-100">{t('ai.briefAnalyst.title')}</h4>
               {status === 'fallback' && (
                 <span className="px-2 py-0.5 rounded-full bg-amber-900/50 text-amber-400 text-[10px] font-bold border border-amber-800/50">
-                  Fallback
+                  {t('ai.briefAnalyst.fallback')}
                 </span>
               )}
             </div>
             <div className="flex items-center space-x-3 mt-1">
               <span className={`flex items-center space-x-1 text-xs font-bold ${statutCfg.color}`}>
                 {statutCfg.icon}
-                <span>{statutCfg.label}</span>
+                <span>{statutLabel}</span>
               </span>
               <span className="text-slate-600">·</span>
               <span className={`text-xs font-bold ${decisionCfg.color}`}>
@@ -326,19 +330,19 @@ export const BriefAnalysisPanel: React.FC<BriefAnalysisPanelProps> = ({
           {/* Metrics Row */}
           <div className="grid grid-cols-3 gap-3">
             <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 text-center">
-              <p className="text-[10px] text-slate-500 uppercase tracking-wider mb-1">Complexité</p>
+              <p className="text-[10px] text-slate-500 uppercase tracking-wider mb-1">{t('ai.briefAnalyst.complexity')}</p>
               <p className={`text-lg font-bold ${data.complexite_percue >= 7 ? 'text-orange-400' : data.complexite_percue >= 4 ? 'text-amber-400' : 'text-emerald-400'}`}>
                 {data.complexite_percue}<span className="text-xs text-slate-500">/10</span>
               </p>
             </div>
             <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 text-center">
-              <p className="text-[10px] text-slate-500 uppercase tracking-wider mb-1">Complétude</p>
+              <p className="text-[10px] text-slate-500 uppercase tracking-wider mb-1">{t('ai.briefAnalyst.completeness')}</p>
               <p className={`text-lg font-bold ${getScoreColor(data.score_completude)}`}>
                 {data.score_completude}<span className="text-xs text-slate-500">%</span>
               </p>
             </div>
             <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 text-center">
-              <p className="text-[10px] text-slate-500 uppercase tracking-wider mb-1">Priorité</p>
+              <p className="text-[10px] text-slate-500 uppercase tracking-wider mb-1">{t('ai.briefAnalyst.priority')}</p>
               <p className={`text-lg font-bold ${data.niveau_priorite === 'Urgent' ? 'text-red-400' : 'text-slate-300'}`}>
                 {data.niveau_priorite === 'Urgent' ? '🔥' : '📋'}
               </p>
@@ -350,19 +354,19 @@ export const BriefAnalysisPanel: React.FC<BriefAnalysisPanelProps> = ({
             <div className="flex items-center justify-between mb-2">
               <span className="text-[10px] text-slate-500 uppercase tracking-wider flex items-center space-x-1">
                 <TrendingUp className="w-3 h-3" />
-                <span>Estimation Prix</span>
+                <span>{t('ai.briefAnalyst.priceEstimate')}</span>
               </span>
               <span className="px-2 py-0.5 rounded-full bg-indigo-900/40 text-indigo-400 text-[10px] font-bold border border-indigo-800/50">
-                🟢 Pricing Engine
+                {t('ai.pricingEngineBadge')}
               </span>
             </div>
             <div className="flex items-baseline space-x-2">
               <span className="text-lg font-bold text-slate-100">
-                {data.pricing.prix_min_fcfa.toLocaleString('fr-FR')} — {data.pricing.prix_max_fcfa.toLocaleString('fr-FR')} FCFA
+                {formatCurrency(data.pricing.prix_min_fcfa)} — {formatCurrency(data.pricing.prix_max_fcfa)}
               </span>
             </div>
             <p className="text-[10px] text-slate-500 mt-1">
-              {data.pricing.heures_min}—{data.pricing.heures_max}h estimées · Source : Pricing Engine (souverain)
+              {t('ai.briefAnalyst.hoursEstimate', { min: data.pricing.heures_min, max: data.pricing.heures_max })}
             </p>
           </div>
 
@@ -371,7 +375,7 @@ export const BriefAnalysisPanel: React.FC<BriefAnalysisPanelProps> = ({
             <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-800">
               <div className="flex items-center space-x-2 mb-2">
                 <User className="w-3.5 h-3.5 text-slate-400" />
-                <span className="text-[10px] text-slate-500 uppercase tracking-wider">Contexte Client</span>
+                <span className="text-[10px] text-slate-500 uppercase tracking-wider">{t('ai.briefAnalyst.clientContext')}</span>
               </div>
               <div className="flex items-center space-x-4 text-xs">
                 <span className={`px-2 py-0.5 rounded-full font-bold text-[10px] ${
@@ -381,16 +385,16 @@ export const BriefAnalysisPanel: React.FC<BriefAnalysisPanelProps> = ({
                     ? 'bg-blue-900/50 text-blue-400 border border-blue-800/50'
                     : 'bg-slate-800 text-slate-400 border border-slate-700'
                 }`}>
-                  {data.contexte_client['fidélité'] === 'ancien' ? '⭐ Client fidèle' :
-                   data.contexte_client['fidélité'] === 'régulier' ? '🔄 Régulier' :
-                   '🆕 Nouveau client'}
+                  {data.contexte_client['fidélité'] === 'ancien' ? t('ai.briefAnalyst.loyalty.ancien') :
+                   data.contexte_client['fidélité'] === 'régulier' ? t('ai.briefAnalyst.loyalty.regul') :
+                   t('ai.briefAnalyst.loyalty.nouveau')}
                 </span>
                 <span className="text-slate-400">
-                  {data.contexte_client.nb_projets_precedents} projet(s) précédent(s)
+                  {t('ai.briefAnalyst.previousProjects', { count: data.contexte_client.nb_projets_precedents })}
                 </span>
                 {data.contexte_client.solde_du_fcfa > 0 && (
                   <span className="text-amber-400 font-bold">
-                    Solde dû : {data.contexte_client.solde_du_fcfa.toLocaleString('fr-FR')} FCFA
+                    {t('ai.briefAnalyst.balanceDue', { amount: formatCurrency(data.contexte_client.solde_du_fcfa) })}
                   </span>
                 )}
               </div>
@@ -404,7 +408,7 @@ export const BriefAnalysisPanel: React.FC<BriefAnalysisPanelProps> = ({
                 <div className="p-3.5 rounded-xl bg-orange-950/30 border border-orange-900/40">
                   <p className="text-[10px] text-orange-400 uppercase tracking-wider font-bold mb-2 flex items-center space-x-1">
                     <FileText className="w-3 h-3" />
-                    <span>Informations Manquantes</span>
+                    <span>{t('ai.briefAnalyst.missingInfo')}</span>
                   </p>
                   <ul className="space-y-1">
                     {data.informations_manquantes.map((item, i) => (
@@ -420,7 +424,7 @@ export const BriefAnalysisPanel: React.FC<BriefAnalysisPanelProps> = ({
                 <div className="p-3.5 rounded-xl bg-blue-950/30 border border-blue-900/40">
                   <p className="text-[10px] text-blue-400 uppercase tracking-wider font-bold mb-2 flex items-center space-x-1">
                     <MessageCircle className="w-3 h-3" />
-                    <span>Questions au Client</span>
+                    <span>{t('ai.briefAnalyst.clientQuestions')}</span>
                   </p>
                   <ul className="space-y-1">
                     {data.questions_client.map((item, i) => (
@@ -440,7 +444,7 @@ export const BriefAnalysisPanel: React.FC<BriefAnalysisPanelProps> = ({
             <div className="p-3.5 rounded-xl bg-red-950/20 border border-red-900/30">
               <p className="text-[10px] text-red-400 uppercase tracking-wider font-bold mb-2 flex items-center space-x-1">
                 <ShieldAlert className="w-3 h-3" />
-                <span>Risques Identifiés</span>
+                <span>{t('ai.briefAnalyst.identifiedRisks')}</span>
               </p>
               <ul className="space-y-1">
                 {data.risques.map((item, i) => (
@@ -459,14 +463,14 @@ export const BriefAnalysisPanel: React.FC<BriefAnalysisPanelProps> = ({
               <div className="flex items-center justify-between mb-2">
                 <span className="text-[10px] text-emerald-400 uppercase tracking-wider font-bold flex items-center space-x-1">
                   <MessageCircle className="w-3 h-3" />
-                  <span>Brouillon WhatsApp</span>
+                  <span>{t('ai.briefAnalyst.whatsappDraft')}</span>
                 </span>
                 <button
                   onClick={handleCopyWhatsApp}
                   className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[10px] font-bold flex items-center space-x-1 transition-all"
                 >
                   {copiedWhatsApp ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
-                  <span>{copiedWhatsApp ? 'Copié !' : 'Copier'}</span>
+                  <span>{copiedWhatsApp ? t('ai.briefAnalyst.copiedBang') : t('common:actions.copy')}</span>
                 </button>
               </div>
               <p className="font-mono text-[11px] text-slate-300 whitespace-pre-wrap leading-relaxed">
@@ -485,7 +489,7 @@ export const BriefAnalysisPanel: React.FC<BriefAnalysisPanelProps> = ({
               className="flex items-center space-x-2 text-[11px] text-slate-400 hover:text-slate-200 transition-colors"
             >
               <History className="w-3.5 h-3.5" />
-              <span>Historique des analyses ({history.length})</span>
+              <span>{t('ai.briefAnalyst.historyTitle', { count: history.length })}</span>
               {showHistory ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
             </button>
 
@@ -498,7 +502,7 @@ export const BriefAnalysisPanel: React.FC<BriefAnalysisPanelProps> = ({
                     ))}
                   </div>
                 ) : history.length === 0 ? (
-                  <p className="text-[11px] text-slate-500 italic">Aucune analyse précédente</p>
+                  <p className="text-[11px] text-slate-500 italic">{t('ai.briefAnalyst.noHistory')}</p>
                 ) : (
                   history.map((h) => (
                     <div
@@ -518,7 +522,7 @@ export const BriefAnalysisPanel: React.FC<BriefAnalysisPanelProps> = ({
                             </span>
                           </p>
                           <p className="text-[10px] text-slate-500">
-                            {h.model} · {new Date(h.created_at).toLocaleDateString('fr-FR', {
+                            {h.model} · {formatDate(h.created_at, {
                               day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit',
                             })}
                           </p>
@@ -545,7 +549,7 @@ export const BriefAnalysisPanel: React.FC<BriefAnalysisPanelProps> = ({
               className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs flex items-center space-x-2 transition-all"
             >
               <RefreshCw className="w-3.5 h-3.5" />
-              <span>Relancer l'analyse</span>
+              <span>{t('ai.briefAnalyst.relaunch')}</span>
             </button>
           </div>
         </div>

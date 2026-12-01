@@ -1,7 +1,9 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FolderKanban, Home, PlusCircle, UserCheck, Sun, Moon, Laptop, ChevronDown, Check, Sparkles, User, Rocket, ShoppingBag, Wand2 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+import { FolderKanban, Home, PlusCircle, UserCheck, Sun, Moon, Laptop, Check, Sparkles, User, ShoppingBag, Wand2 } from 'lucide-react';
 import { HadaraLogo } from './HadaraLogo';
+import { LanguageSwitcher } from './LanguageSwitcher';
 import { cn } from '../utils/cn';
 
 interface NavbarProps {
@@ -13,13 +15,8 @@ interface NavbarProps {
 
 type ThemeMode = 'dark' | 'light' | 'system';
 
-const THEME_OPTIONS: { id: ThemeMode; label: string; desc: string; icon: React.ReactNode }[] = [
-  { id: 'system', label: 'Système', desc: 'Auto', icon: <Laptop className="w-4 h-4" /> },
-  { id: 'dark', label: 'Sombre', desc: 'Nuit', icon: <Moon className="w-4 h-4" /> },
-  { id: 'light', label: 'Clair', desc: 'Jour', icon: <Sun className="w-4 h-4" /> },
-];
-
 export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab }) => {
+  const { t } = useTranslation('app');
   const [themeMode, setThemeMode] = useState<ThemeMode>(() => {
     const saved = localStorage.getItem('hadara_theme') as ThemeMode;
     return saved || 'dark';
@@ -27,6 +24,12 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab }) => {
   const [themeMenuOpen, setThemeMenuOpen] = useState(false);
   const themeMenuRef = useRef<HTMLDivElement>(null);
   const [scrolled, setScrolled] = useState(false);
+
+  const THEME_OPTIONS: { id: ThemeMode; label: string; desc: string; icon: React.ReactNode }[] = [
+    { id: 'system', label: t('nav.theme.system'), desc: t('nav.theme.systemDesc'), icon: <Laptop className="w-4 h-4" /> },
+    { id: 'dark', label: t('nav.theme.dark'), desc: t('nav.theme.darkDesc'), icon: <Moon className="w-4 h-4" /> },
+    { id: 'light', label: t('nav.theme.light'), desc: t('nav.theme.lightDesc'), icon: <Sun className="w-4 h-4" /> },
+  ];
 
   useEffect(() => {
     const handleScroll = () => {
@@ -74,16 +77,24 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab }) => {
     setActiveTab(tab);
   };
   const navItems = [
-    { id: 'home', label: 'Accueil', icon: Home },
-    { id: 'portfolio', label: 'Prestations', icon: FolderKanban },
-    { id: 'store', label: 'Boutique', icon: ShoppingBag },
-    { id: 'tools', label: 'Outils', icon: Wand2 },
-    { id: 'cv', label: 'CV', icon: UserCheck },
-    { id: 'client', label: 'Suivi', icon: User },
+    { id: 'home', label: t('nav.home'), icon: Home },
+    { id: 'portfolio', label: t('nav.portfolio'), icon: FolderKanban },
+    { id: 'store', label: t('nav.store'), icon: ShoppingBag },
+    { id: 'tools', label: t('nav.tools'), icon: Wand2 },
+    { id: 'cv', label: t('nav.cv'), icon: UserCheck },
+    { id: 'client', label: t('nav.client'), icon: User },
   ];
 
   return (
     <>
+      {/* MOBILE TOP-END LANGUAGE SWITCHER */}
+      <div className="md:hidden fixed top-3 end-3 z-[90] print:hidden">
+        <LanguageSwitcher
+          compact
+          className="bg-slate-900/85 backdrop-blur-md border-slate-700/60 text-slate-200 shadow-lg rounded-full px-2.5 py-1.5"
+        />
+      </div>
+
       {/* DESKTOP FLOATING NAVBAR */}
       <header className="hidden md:flex fixed bottom-6 inset-x-0 z-50 justify-center px-4 pointer-events-none">
         <motion.div 
@@ -100,7 +111,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab }) => {
           {/* Logo */}
           <div
             onClick={() => handleTabChange('home')}
-            className="flex items-center space-x-3 cursor-pointer group shrink-0"
+            className="flex items-center gap-3 cursor-pointer group shrink-0"
           >
             <HadaraLogo size="sm" className="w-10 h-10" />
             <div className={cn("flex flex-col transition-opacity duration-300", scrolled ? "opacity-0 w-0 overflow-hidden" : "opacity-100")}>
@@ -112,7 +123,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab }) => {
 
           {/* Links */}
           <nav className={cn(
-            "flex items-center space-x-1 px-2 py-1.5 rounded-full transition-all duration-300",
+            "flex items-center gap-1 px-2 py-1.5 rounded-full transition-all duration-300",
             !scrolled && "bg-slate-900/60 backdrop-blur-md border border-slate-700/50"
           )}>
             {navItems.map(({ id, label }) => (
@@ -132,14 +143,19 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab }) => {
                   "relative z-10 transition-colors duration-200 font-sans",
                   activeTab === id ? "text-amber-400 font-semibold" : "text-slate-300 hover:text-slate-100"
                 )}>
-                  {label === 'Suivi' ? 'Suivi Client' : label}
+                  {id === 'client' ? t('nav.clientFull') : label}
                 </span>
               </button>
             ))}
           </nav>
 
           {/* Actions */}
-          <div className="flex items-center space-x-3 shrink-0">
+          <div className="flex items-center gap-3 shrink-0">
+            <LanguageSwitcher
+              compact
+              className="bg-slate-900/60 backdrop-blur-md border-slate-700/50 text-slate-200 hover:border-amber-400/50 rounded-full px-3 py-2"
+            />
+
             {/* Theme Toggle */}
             <div className="relative" ref={themeMenuRef}>
               <button
@@ -158,14 +174,14 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab }) => {
                     initial={{ opacity: 0, y: 10, scale: 0.95 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 10, scale: 0.95 }}
-                    className="absolute right-0 bottom-full mb-3 w-48 z-50 rounded-2xl bg-slate-900 border border-slate-700/50 shadow-xl overflow-hidden p-1.5"
+                    className="absolute end-0 bottom-full mb-3 w-48 z-50 rounded-2xl bg-slate-900 border border-slate-700/50 shadow-xl overflow-hidden p-1.5"
                   >
                     {THEME_OPTIONS.map(option => (
                       <button
                         key={option.id}
                         onClick={() => { setThemeMode(option.id); setThemeMenuOpen(false); }}
                         className={cn(
-                          "w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left transition-all",
+                          "w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-start transition-all",
                           themeMode === option.id ? "bg-amber-400/10 text-amber-400" : "hover:bg-slate-800 text-slate-300"
                         )}
                       >
@@ -183,14 +199,14 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab }) => {
             <button
               onClick={() => handleTabChange('brief')}
               className={cn(
-                "px-5 py-2.5 rounded-full font-sans font-bold text-sm transition-all flex items-center space-x-2 shadow-lg hover:scale-105 active:scale-95",
+                "px-5 py-2.5 rounded-full font-sans font-bold text-sm transition-all flex items-center gap-2 shadow-lg hover:scale-105 active:scale-95",
                 activeTab === 'brief'
                   ? "bg-slate-800 text-amber-400 border border-slate-700"
                   : "bg-amber-400 hover:bg-amber-300 text-slate-950 shadow-amber-400/20"
               )}
             >
               <Sparkles className="w-4 h-4 shrink-0" />
-              <span>Nouveau Brief</span>
+              <span>{t('nav.newBrief')}</span>
             </button>
           </div>
         </motion.div>
@@ -208,7 +224,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab }) => {
             )}
           >
             <Home className={cn("w-5 h-5 mb-0.5 shrink-0 transition-transform", activeTab === 'home' && "scale-110")} />
-            <span>Accueil</span>
+            <span>{t('nav.home')}</span>
           </button>
 
           <button
@@ -219,7 +235,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab }) => {
             )}
           >
             <FolderKanban className={cn("w-5 h-5 mb-0.5 shrink-0 transition-transform", activeTab === 'portfolio' && "scale-110")} />
-            <span>Prestations</span>
+            <span>{t('nav.portfolio')}</span>
           </button>
 
           {/* Center Primary Action: Brief (Elevated Floating Button) */}
@@ -232,11 +248,11 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab }) => {
                   ? "bg-slate-800 text-amber-400 scale-105 border-amber-400/50"
                   : "bg-gradient-to-r from-amber-400 to-amber-300 text-slate-950 hover:scale-105 shadow-amber-400/40"
               )}
-              aria-label="Nouveau Brief"
+              aria-label={t('nav.newBrief')}
             >
               <PlusCircle className="w-7 h-7" />
             </button>
-            <span>Nouveau</span>
+            <span>{t('nav.newShort')}</span>
           </div>
 
           {/* Right items: Outils, Boutique & Suivi Client */}
@@ -248,7 +264,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab }) => {
             )}
           >
             <Wand2 className={cn("w-5 h-5 mb-0.5 shrink-0 transition-transform", activeTab === 'tools' && "scale-110")} />
-            <span>Outils</span>
+            <span>{t('nav.tools')}</span>
           </button>
 
           <button
@@ -259,7 +275,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab }) => {
             )}
           >
             <ShoppingBag className={cn("w-5 h-5 mb-0.5 shrink-0 transition-transform", activeTab === 'store' && "scale-110")} />
-            <span>Boutique</span>
+            <span>{t('nav.store')}</span>
           </button>
 
           <button
@@ -270,7 +286,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab }) => {
             )}
           >
             <User className={cn("w-5 h-5 mb-0.5 shrink-0 transition-transform", activeTab === 'client' && "scale-110")} />
-            <span>Suivi</span>
+            <span>{t('nav.client')}</span>
           </button>
         </div>
       </nav>

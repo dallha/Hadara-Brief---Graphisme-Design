@@ -2,8 +2,10 @@ import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { MessageSquare, X, Send, Bot, Phone, RefreshCw, ExternalLink } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import ReactMarkdown from 'react-markdown';
+import { useTranslation } from 'react-i18next';
 import { cn } from '../utils/cn';
 import API_BASE from '../config';
+import { formatDate, getLanguageHeaders } from '../i18n';
 
 type Message = {
   id: string;
@@ -19,7 +21,7 @@ const REQUEST_TIMEOUT = 30000;
 
 const generateId = () => `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
 
-const loadMessages = (): Message[] => {
+const loadMessages = (welcomeText: string): Message[] => {
   try {
     const stored = localStorage.getItem(STORAGE_KEY);
     if (stored) {
@@ -30,7 +32,7 @@ const loadMessages = (): Message[] => {
   return [{
     id: generateId(),
     role: 'assistant',
-    content: "Bonjour ! 👋 Je suis Mme Niass Madina, l'assistante IA du Studio Hadara. Comment puis-je vous aider pour votre projet ?",
+    content: welcomeText,
     timestamp: Date.now(),
   }];
 };
@@ -43,8 +45,9 @@ const saveMessages = (msgs: Message[]) => {
 };
 
 export const AIChatWidget: React.FC = () => {
+  const { t } = useTranslation('app');
   const [isOpen, setIsOpen] = useState(false);
-  const [messages, setMessages] = useState<Message[]>(loadMessages);
+  const [messages, setMessages] = useState<Message[]>(() => loadMessages(t('chat.welcome')));
   const [inputValue, setInputValue] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [lastError, setLastError] = useState<string | null>(null);
@@ -110,7 +113,10 @@ export const AIChatWidget: React.FC = () => {
     try {
       const response = await fetch(`${API_BASE}/api/chat/`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          ...getLanguageHeaders(),
+        },
         body: JSON.stringify({ messages: payload }),
         signal: controller.signal,
       });
@@ -119,29 +125,29 @@ export const AIChatWidget: React.FC = () => {
 
       if (!response.ok) {
         const errorData = await response.json().catch(() => null);
-        const errorMsg = errorData?.reply || errorData?.error || `Erreur ${response.status}`;
+        const errorMsg = errorData?.reply || errorData?.error || t('chat.serverError', { status: response.status });
         throw new Error(errorMsg);
       }
 
       const data = await response.json();
       if (!data.reply || typeof data.reply !== 'string') {
-        throw new Error('Réponse invalide du serveur');
+        throw new Error(t('chat.invalidResponse'));
       }
 
       return data.reply;
     } catch (error: any) {
       clearTimeout(timeoutId);
       if (error.name === 'AbortError') {
-        throw new Error('Le serveur met trop de temps à répondre. Réessayez.');
+        throw new Error(t('chat.timeoutError'));
       }
       if (!navigator.onLine) {
-        throw new Error('Vous êtes hors ligne. Vérifiez votre connexion internet.');
+        throw new Error(t('chat.offlineError'));
       }
       throw error;
     } finally {
       abortControllerRef.current = null;
     }
-  }, []);
+  }, [t]);
 
   const handleSend = useCallback(async (e?: React.FormEvent) => {
     e?.preventDefault();
@@ -169,7 +175,7 @@ export const AIChatWidget: React.FC = () => {
         timestamp: Date.now(),
       }]);
     } catch (error: any) {
-      const errorContent = error.message || "Oups, une erreur s'est produite.";
+      const errorContent = error.message || t('chat.genericError');
       setLastError(errorContent);
       setMessages(prev => [...prev, {
         id: generateId(),
@@ -181,7 +187,7 @@ export const AIChatWidget: React.FC = () => {
     } finally {
       setIsLoading(false);
     }
-  }, [inputValue, isLoading, messages, sendMessage]);
+  }, [inputValue, isLoading, messages, sendMessage, t]);
 
   const handleRetry = useCallback(async () => {
     if (isLoading || messages.length < 2) return;
@@ -225,9 +231,9 @@ export const AIChatWidget: React.FC = () => {
   }, [isLoading, messages, sendMessage]);
 
   const handleWhatsApp = useCallback(() => {
-    const text = encodeURIComponent("Bonjour MrNiass, je vous contacte depuis le site web.");
+    const text = encodeURIComponent(t('chat.whatsappMessage'));
     window.open(`https://wa.me/221776232741?text=${text}`, '_blank');
-  }, []);
+  }, [t]);
 
   const handleBrief = useCallback(() => {
     window.open('/brief', '_blank');
@@ -239,12 +245,12 @@ export const AIChatWidget: React.FC = () => {
   }, []);
 
   const formatTime = (ts: number) => {
-    return new Date(ts).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+    return formatDate(new Date(ts), { hour: '2-digit', minute: '2-digit' });
   };
 
   return (
     <div
-      className="fixed right-4 sm:right-6 z-[100] flex flex-col items-end"
+      className="fixed end-4 sm:end-6 z-[100] flex flex-col items-end"
       style={{ bottom: 'var(--chat-bottom, 96px)' }}
     >
       <AnimatePresence>
@@ -263,16 +269,16 @@ export const AIChatWidget: React.FC = () => {
                   <Bot className="w-6 h-6 text-slate-900" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-slate-100">Mme Niass Madina</h3>
+                  <h3 className="font-bold text-slate-100">{t('chat.assistantName')}</h3>
                   <p className={cn("text-xs", isOnline ? "text-green-400" : "text-slate-500")}>
-                    {isOnline ? "En ligne" : "Hors ligne"}
+                    {isOnline ? t('chat.online') : t('chat.offline')}
                   </p>
                 </div>
               </div>
               <button
                 onClick={() => setIsOpen(false)}
                 className="p-2 rounded-full hover:bg-slate-700 text-slate-400 hover:text-slate-200 transition-colors"
-                aria-label="Fermer le chat"
+                aria-label={t('chat.closeChat')}
               >
                 <X className="w-5 h-5" />
               </button>
@@ -282,7 +288,7 @@ export const AIChatWidget: React.FC = () => {
             <div
               className="flex-1 overflow-y-auto p-4 space-y-4 bg-slate-900/50"
               role="log"
-              aria-label="Conversation"
+              aria-label={t('chat.conversationLabel')}
               aria-live="polite"
             >
               {messages.map((msg) => (
@@ -290,10 +296,10 @@ export const AIChatWidget: React.FC = () => {
                   <div className={cn(
                     "max-w-[85%] rounded-2xl px-4 py-2.5 text-sm",
                     msg.role === 'user'
-                      ? "bg-amber-400 text-slate-950 rounded-tr-sm"
+                      ? "bg-amber-400 text-slate-950 rounded-te-sm"
                       : msg.isError
-                        ? "bg-red-900/30 text-red-200 border border-red-700/50 rounded-tl-sm"
-                        : "bg-slate-800 text-slate-200 border border-slate-700/50 rounded-tl-sm"
+                        ? "bg-red-900/30 text-red-200 border border-red-700/50 rounded-ts-sm"
+                        : "bg-slate-800 text-slate-200 border border-slate-700/50 rounded-ts-sm"
                   )}>
                     {msg.role === 'assistant' ? (
                       <div className="prose prose-invert prose-sm max-w-none prose-p:my-1 prose-a:text-amber-400 prose-strong:text-slate-100">
@@ -313,7 +319,7 @@ export const AIChatWidget: React.FC = () => {
               ))}
               {isLoading && (
                 <div className="flex justify-start">
-                  <div className="bg-slate-800 text-slate-400 border border-slate-700/50 rounded-2xl rounded-tl-sm px-4 py-3 flex gap-1 items-center">
+                  <div className="bg-slate-800 text-slate-400 border border-slate-700/50 rounded-2xl rounded-ts-sm px-4 py-3 flex gap-1 items-center">
                     <span className="w-2 h-2 bg-slate-500 rounded-full animate-bounce"></span>
                     <span className="w-2 h-2 bg-slate-500 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }}></span>
                     <span className="w-2 h-2 bg-slate-500 rounded-full animate-bounce" style={{ animationDelay: '0.4s' }}></span>
@@ -331,14 +337,14 @@ export const AIChatWidget: React.FC = () => {
                   className="flex items-center gap-1.5 px-3 py-1.5 bg-amber-400 text-slate-900 text-xs font-medium rounded-full hover:bg-amber-300 transition-colors"
                 >
                   <RefreshCw className="w-3 h-3" />
-                  Réessayer
+                  {t('chat.retry')}
                 </button>
                 <button
                   onClick={handleWhatsApp}
                   className="flex items-center gap-1.5 px-3 py-1.5 bg-green-600 text-white text-xs font-medium rounded-full hover:bg-green-500 transition-colors"
                 >
                   <Phone className="w-3 h-3" />
-                  WhatsApp
+                  {t('chat.whatsappButton')}
                 </button>
               </div>
             )}
@@ -351,19 +357,19 @@ export const AIChatWidget: React.FC = () => {
                   type="text"
                   value={inputValue}
                   onChange={(e) => setInputValue(e.target.value)}
-                  placeholder={isOnline ? "Tapez votre question..." : "Hors ligne..."}
+                  placeholder={isOnline ? t('chat.placeholderOnline') : t('chat.placeholderOffline')}
                   disabled={!isOnline}
                   enterKeyHint="send"
                   inputMode="text"
-                  className="w-full bg-slate-900 border border-slate-700 rounded-full pl-4 pr-12 py-3 text-sm text-slate-200 focus:outline-none focus:border-amber-400/50 transition-colors disabled:opacity-50"
-                  aria-label="Message"
+                  className="w-full bg-slate-900 border border-slate-700 rounded-full ps-4 pe-12 py-3 text-sm text-slate-200 focus:outline-none focus:border-amber-400/50 transition-colors disabled:opacity-50"
+                  aria-label={t('chat.inputLabel')}
                 />
                 {isLoading ? (
                   <button
                     type="button"
                     onClick={handleCancel}
-                    className="absolute right-2 p-2 rounded-full bg-red-500 text-white hover:bg-red-400 transition-colors"
-                    aria-label="Annuler"
+                    className="absolute end-2 p-2 rounded-full bg-red-500 text-white hover:bg-red-400 transition-colors"
+                    aria-label={t('chat.cancel')}
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -371,10 +377,10 @@ export const AIChatWidget: React.FC = () => {
                   <button
                     type="submit"
                     disabled={!inputValue.trim() || !isOnline}
-                    className="absolute right-2 p-2 rounded-full bg-amber-400 text-slate-900 hover:bg-amber-300 disabled:opacity-50 disabled:hover:bg-amber-400 transition-colors"
-                    aria-label="Envoyer"
+                    className="absolute end-2 p-2 rounded-full bg-amber-400 text-slate-900 hover:bg-amber-300 disabled:opacity-50 disabled:hover:bg-amber-400 transition-colors"
+                    aria-label={t('chat.send')}
                   >
-                    <Send className="w-4 h-4" />
+                    <Send className="w-4 h-4 rtl-flip" />
                   </button>
                 )}
               </form>
@@ -384,8 +390,8 @@ export const AIChatWidget: React.FC = () => {
                   onClick={handleBrief}
                   className="flex-1 py-2 bg-slate-900/50 hover:bg-slate-700 text-slate-300 text-xs font-medium rounded-full transition-colors flex items-center justify-center gap-1.5 border border-slate-700/30"
                 >
-                  <ExternalLink className="w-3 h-3" />
-                  Brief
+                  <ExternalLink className="w-3 h-3 rtl-flip" />
+                  {t('chat.briefButton')}
                 </button>
                 <button
                   type="button"
@@ -393,7 +399,7 @@ export const AIChatWidget: React.FC = () => {
                   className="flex-1 py-2 bg-slate-900/50 hover:bg-slate-700 text-slate-300 text-xs font-medium rounded-full transition-colors flex items-center justify-center gap-1.5 border border-slate-700/30"
                 >
                   <Phone className="w-3 h-3 text-green-400" />
-                  WhatsApp
+                  {t('chat.whatsappButton')}
                 </button>
               </div>
             </div>
@@ -407,7 +413,7 @@ export const AIChatWidget: React.FC = () => {
           "w-14 h-14 rounded-full flex items-center justify-center shadow-2xl transition-transform hover:scale-110 active:scale-95",
           isOpen ? "bg-slate-800 text-slate-200 border border-slate-700" : "bg-amber-400 text-slate-950"
         )}
-        aria-label={isOpen ? "Fermer le chat" : "Ouvrir le chat"}
+        aria-label={isOpen ? t('chat.closeChat') : t('chat.openChat')}
         aria-expanded={isOpen}
       >
         {isOpen ? <X className="w-6 h-6" /> : <MessageSquare className="w-6 h-6" />}

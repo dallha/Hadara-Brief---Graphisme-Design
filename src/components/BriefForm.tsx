@@ -1,9 +1,10 @@
 import React, { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, CheckCircle2, ArrowRight, ArrowLeft, AlertCircle } from 'lucide-react';
-import { BriefData, ProjectType, StylePreference, TechnicalFormat, BudgetRange, FileAttachment } from '../types';
+import { useTranslation } from 'react-i18next';
+import { BriefData } from '../types';
 
-import { STEP_DEFINITIONS } from './brief-form/constants';
+import { getStepDefinitions } from './brief-form/constants';
 import { Step1Contact } from './brief-form/Step1Contact';
 import { Step2Project } from './brief-form/Step2Project';
 import { Step3Message } from './brief-form/Step3Message';
@@ -27,6 +28,9 @@ export const BriefForm: React.FC<BriefFormProps> = ({
   isSubmitting,
   onCancel,
 }) => {
+  const { t } = useTranslation(['brief', 'common']);
+  const stepDefinitions = getStepDefinitions(t);
+
   const [currentSection, setCurrentSection] = useState<number>(1);
   const [direction, setDirection] = useState(0);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -38,18 +42,18 @@ export const BriefForm: React.FC<BriefFormProps> = ({
     organization: '',
     whatsapp: '',
     email: '',
-    cityCountry: 'Dakar, Sénégal',
+    cityCountry: t('brief:form.defaults.cityCountry'),
     projectType: 'affiche',
     projectTypeCustom: '',
     contextDescription: '',
-    primaryObjective: 'Valoriser la Hadara, réunir la communauté et transmettre les informations claires.',
+    primaryObjective: t('brief:form.defaults.primaryObjective'),
     targetAudience: '',
     targetAudienceChips: ['Disciples & Talibés', 'Familles'],
     mainTitle: '',
     fullTextContent: '',
     stylePreferences: ['spirituel', 'luxueux'],
-    preferredColors: 'Vert émeraude, Doré, Blanc',
-    avoidColors: 'Rouge néon',
+    preferredColors: t('brief:form.defaults.preferredColors'),
+    avoidColors: t('brief:form.defaults.avoidColors'),
     technicalFormat: 'A3_A4',
     customDimensions: '',
     usageType: 'both',
@@ -65,21 +69,21 @@ export const BriefForm: React.FC<BriefFormProps> = ({
   const validateCurrentSection = (targetStep?: number): boolean => {
     setErrorMessage(null);
     if (currentSection === 1 || (targetStep && targetStep > 1)) {
-      if (!formData.clientName?.trim()) { setErrorMessage('Veuillez saisir votre Nom complet.'); return false; }
-      if (!formData.whatsapp?.trim()) { setErrorMessage('Veuillez saisir votre numéro WhatsApp.'); return false; }
+      if (!formData.clientName?.trim()) { setErrorMessage(t('brief:form.errors.clientNameRequired')); return false; }
+      if (!formData.whatsapp?.trim()) { setErrorMessage(t('brief:form.errors.whatsappRequired')); return false; }
     }
     if (currentSection === 2 || (targetStep && targetStep > 2)) {
       if (formData.projectType === 'autre' && !formData.projectTypeCustom?.trim()) {
-        setErrorMessage('Veuillez préciser votre projet.'); return false;
+        setErrorMessage(t('brief:form.errors.customProjectRequired')); return false;
       }
     }
     if (currentSection === 3 || (targetStep && targetStep > 3)) {
-      if (!formData.mainTitle?.trim()) { setErrorMessage('Veuillez saisir le titre principal.'); return false; }
+      if (!formData.mainTitle?.trim()) { setErrorMessage(t('brief:form.errors.mainTitleRequired')); return false; }
     }
     if (currentSection === 5 || (targetStep && targetStep === 5)) {
       if (currentSection === 5) {
         if (!formData.acceptProcess || !formData.acceptDeadlines) {
-          setErrorMessage('Veuillez cocher les conditions pour soumettre.'); return false;
+          setErrorMessage(t('brief:form.errors.acceptTermsRequired')); return false;
         }
       }
     }
@@ -104,7 +108,7 @@ export const BriefForm: React.FC<BriefFormProps> = ({
     try {
       await onSubmitBrief(formData as Omit<BriefData, 'id' | 'createdAt' | 'status'>);
     } catch (err: any) {
-      setErrorMessage("Une erreur est survenue lors de l'envoi du brief.");
+      setErrorMessage(t('brief:form.errors.submitFailed'));
     }
   };
 
@@ -125,9 +129,9 @@ export const BriefForm: React.FC<BriefFormProps> = ({
               {currentSection}/5
             </div>
             <div>
-              <span className="text-xs font-bold uppercase tracking-widest text-amber-500">Briefing Créatif</span>
+              <span className="text-xs font-bold uppercase tracking-widest text-amber-500">{t('brief:form.eyebrow')}</span>
               <h2 className="text-xl sm:text-2xl font-serif font-bold text-slate-100">
-                {STEP_DEFINITIONS[currentSection - 1].label}
+                {stepDefinitions[currentSection - 1].label}
               </h2>
             </div>
           </div>
@@ -137,7 +141,7 @@ export const BriefForm: React.FC<BriefFormProps> = ({
               type="button"
               onClick={onCancel}
               className="w-10 h-10 flex items-center justify-center rounded-full bg-slate-800/50 hover:bg-slate-800 text-slate-400 hover:text-slate-200 transition-colors border border-slate-700/50"
-              title="Fermer"
+              title={t('common:actions.close')}
             >
               <X className="w-5 h-5" />
             </button>
@@ -146,7 +150,7 @@ export const BriefForm: React.FC<BriefFormProps> = ({
 
         {/* 5-Step Interactive Navigation Pills */}
         <div className="flex sm:grid sm:grid-cols-5 gap-2 relative z-10 overflow-x-auto pb-2 scrollbar-hide">
-          {STEP_DEFINITIONS.map((s) => {
+          {stepDefinitions.map((s) => {
             const IconComp = s.icon;
             const isDone = s.step < currentSection;
             const isCurrent = s.step === currentSection;
@@ -215,7 +219,7 @@ export const BriefForm: React.FC<BriefFormProps> = ({
             }`}
           >
             <ArrowLeft className="w-4 h-4" />
-            <span>Précédent</span>
+            <span>{t('brief:form.prevStep')}</span>
           </button>
 
           {currentSection < 5 ? (
@@ -224,7 +228,7 @@ export const BriefForm: React.FC<BriefFormProps> = ({
               onClick={handleNextSection}
               className="w-full sm:w-auto px-6 py-3 rounded-xl font-bold text-xs bg-amber-400 hover:bg-amber-300 text-slate-950 transition-all flex items-center justify-center gap-2 shadow-lg shadow-amber-500/20 active:scale-95"
             >
-              <span>Étape Suivante</span>
+              <span>{t('brief:form.nextStep')}</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           ) : (
@@ -243,7 +247,7 @@ export const BriefForm: React.FC<BriefFormProps> = ({
               ) : (
                 <CheckCircle2 className="w-4 h-4" />
               )}
-              <span>{isSubmitting ? 'Envoi en cours...' : 'Envoyer mon Brief'}</span>
+              <span>{isSubmitting ? t('brief:form.submitting') : t('brief:form.submitBrief')}</span>
             </button>
           )}
         </div>

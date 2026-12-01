@@ -1,0 +1,1100 @@
+{
+  "constants": {
+    "projectTypes": {
+      "affiche": { "label": "Affiche événementielle", "desc": "Ziarra, Gamou, Conférence, Causerie" },
+      "bache": { "label": "Bâche / Banderole", "desc": "Grand format pour scène ou façade" },
+      "flyer": { "label": "Flyer (A5 / A6)", "desc": "Programme, horaires, tract impression" },
+      "identite_visuelle": { "label": "Identité Visuelle / Logo", "desc": "Logo Dahira, charte & marque" },
+      "site_web": { "label": "Site Web Vitrine", "desc": "Présentation de votre entreprise" },
+      "reseaux_sociaux": { "label": "Réseaux Sociaux", "desc": "Community management, visibilité" },
+      "pack_starter": { "label": "Pack \"Starter\"", "desc": "Affiche + Visuel Réseaux Sociaux" },
+      "pack_event": { "label": "Pack \"Event Global\"", "desc": "Affiche + Bâche + Flyer + Story IG" },
+      "pack_hajj_oumrah": { "label": "Pack \"Voyage / Pèlerinage\"", "desc": "Badges, Écharpes, Sacoches, etc." },
+      "broderie": { "label": "Broderie (Bientôt)", "desc": "Génération de fichiers Inkstitch (.pes)" },
+      "autre": { "label": "Autre projet sur mesure", "desc": "Besoin spécifique" }
+    },
+    "styles": {
+      "spirituel": { "label": "Spirituel & Religieux", "desc": "Motifs orientaux, dorures, arabesques fines, solennel" },
+      "luxueux": { "label": "Luxueux & Premium", "desc": "Orfèvrerie, contrastes sombres, typographie royale" },
+      "moderne": { "label": "Moderne & Dynamique", "desc": "Lignes épurées, couleurs vives, mise en page actuelle" },
+      "traditionnel": { "label": "Traditionnel Local", "desc": "Références culturelles, tonalités chaleureuses" },
+      "classique": { "label": "Classique Sobriété", "desc": "Structure académique, grande clarté de lecture" },
+      "minimaliste": { "label": "Minimaliste & Épuré", "desc": "Moins d’éléments, focus absolu sur le message" }
+    },
+    "formats": {
+      "A3_A4": { "label": "Affiche A3 / A4 HD", "desc": "Standard impression & numérique" },
+      "bache_3x1": { "label": "Bâche Grand Format (ex: 3m x 1.5m)", "desc": "Optimisé œillets & grand tirage" },
+      "flyer_A5": { "label": "Flyer A5 Recto / Verso", "desc": "Format poche distribution" },
+      "post_RS": { "label": "Post Réseaux Sociaux (1:1 / 4:5)", "desc": "Instagram, WhatsApp, Facebook" },
+      "story_vertical": { "label": "Story & Reels (9:16 Vertical)", "desc": "Plein écran smartphone" },
+      "sur_mesure": { "label": "Dimensions personnalisées", "desc": "Préciser les mesures exactes" }
+    },
+    "budgets": {
+      "sur_devis": { "label": "Demander un devis au graphiste", "desc": "Analyse gratuite de votre brief et envoi d’un devis personnalisé" },
+      "30k-50k": { "label": "Budget : 30 000 – 50 000 FCFA", "desc": "Pour affiche simple, flyer ou visuel unique" },
+      "50k-80k": { "label": "Budget : 50 000 – 80 000 FCFA", "desc": "Pour bâche grand format ou Pack Starter" },
+      "80k-120k": { "label": "Budget : 80 000 – 120 000 FCFA", "desc": "Pour Pack Event complet ou Identité Visuelle" }
+    },
+    "steps": {
+      "1": { "label": "1. Contact", "short": "Contact" },
+      "2": { "label": "2. Choix du Projet", "short": "Projet" },
+      "3": { "label": "3. Titre & Contenu", "short": "Message" },
+      "4": { "label": "4. Style & Fichiers", "short": "Style" },
+      "5": { "label": "5. Validation", "short": "Validation" }
+    }
+  },
+  "form": {
+    "eyebrow": "Briefing Créatif",
+    "closeTitle": "Fermer",
+    "prevStep": "Précédent",
+    "nextStep": "Étape Suivante",
+    "submitting": "Envoi en cours...",
+    "submitBrief": "Envoyer mon Brief",
+    "defaults": {
+      "cityCountry": "Dakar, Sénégal",
+      "primaryObjective": "Valoriser la Hadara, réunir la communauté et transmettre les informations claires.",
+      "preferredColors": "Vert émeraude, Doré, Blanc",
+      "avoidColors": "Rouge néon"
+    },
+    "errors": {
+      "clientNameRequired": "Veuillez saisir votre Nom complet.",
+      "whatsappRequired": "Veuillez saisir votre numéro WhatsApp.",
+      "customProjectRequired": "Veuillez préciser votre projet.",
+      "mainTitleRequired": "Veuillez saisir le titre principal.",
+      "acceptTermsRequired": "Veuillez cocher les conditions pour soumettre.",
+      "submitFailed": "Une erreur est survenue lors de l'envoi du brief."
+    }
+  },
+  "step1": {
+    "title": "1. Informations & Coordonnées Client",
+    "subtitle": "Sélectionnez un client existant ou créez-en un nouveau.",
+    "selectedClient": "Client sélectionné :"
+  },
+  "step2": {
+    "title": "2. Choix du Support Visuel & Contexte",
+    "subtitle": "Choisissez le livrable principal que vous désirez commander.",
+    "customLabel": "Précisez votre besoin spécifique *",
+    "customPlaceholder": "Ex: Badge événementiel, Roll-up, Kakemono...",
+    "contextLabel": "Contexte & Objectif de l'événement (Optionnel)",
+    "contextPlaceholder": "Ex: C'est la 12ème édition de notre Ziarra annuelle. Objectif : Réunir les fidèles et communiquer le programme..."
+  },
+  "step3": {
+    "title": "3. Titre Principal & Textes de l'Affiche",
+    "subtitle": "Indiquez le titre majeur en grandes lettres et l'ensemble des textes à imprimer.",
+    "mainTitleLabel": "Titre principal / Slogan (Grandes Lettres) *",
+    "required": "Obligatoire",
+    "mainTitlePlaceholder": "Titre principal de votre événement, marque ou projet",
+    "fullTextLabel": "Texte complet à afficher (Thème, Présidents, Conférenciers, Dates, Lieu, Contacts)",
+    "fullTextPlaceholder": "Saisissez ou collez l'intégralité du texte à figurer sur le visuel :\n• Thème principal\n• Intervenants / Personnalités\n• Date & Heure exactes\n• Lieu & Adresse\n• Contacts WhatsApp / Téléphone",
+    "audienceLabel": "Public visé / Cibles privilégiées :",
+    "chips": {
+      "disciples": "Disciples & Talibés",
+      "dignitaires": "Dignitaires Religieux",
+      "jeunes": "Jeunes & Étudiants",
+      "entrepreneurs": "Entrepreneurs & Partenaires",
+      "familles": "Familles",
+      "femmes": "Femmes & Dahira Féminin",
+      "grandPublic": "Grand Public"
+    }
+  },
+  "step4": {
+    "title": "4. Direction Artistique & Pièces Jointes",
+    "subtitle": "Définissez l'ambiance graphique désirée et joignez vos visuels (Logos, Photos, Fichiers).",
+    "styleLabel": "Style graphique souhaité :",
+    "preferredColorsLabel": "Couleurs préférées",
+    "preferredColorsPlaceholder": "Ex: Vert émeraude, Doré, Blanc",
+    "avoidColorsLabel": "Couleurs à éviter",
+    "avoidColorsPlaceholder": "Ex: Rouge vif, Rose",
+    "attachmentsLabel": "Joindre vos logos, photos ou documentations (Word, PDF, PNG)",
+    "dropzoneTitle": "Sélectionnez vos fichiers (Logo Dahira, Photo Conférenciers, etc.)",
+    "dropzoneHint": "Format PNG, JPG, PDF, Word. Max 10Mo par fichier.",
+    "browseFiles": "Parcourir mes fichiers",
+    "filesAttached": "{{count}} fichier(s) joint(s) :",
+    "fileSizeLimitAlert": "Le fichier \"{{name}}\" dépasse la limite maximale de 5 Mo."
+  },
+  "step5": {
+    "title": "5. Format Technique, Devis & Validation Finale",
+    "subtitle": "Finalisez le format technique, la demande de devis et validez les conditions de soumission.",
+    "formatLabel": "Format technique désiré :",
+    "budgetLabel": "Demande de devis & Estimation budgétaire :",
+    "budgetHint": "Par défaut, le graphiste analysera votre brief et vous transmettra un devis sur mesure par WhatsApp. Vous pouvez également indiquer une tranche indicative si vous avez un budget précis.",
+    "aiEstimate": {
+      "title": "Estimation Automatique IA — Studio Hadara",
+      "fromPrice": "À partir de {{price}}",
+      "estimatedDelay": "Délai estimé :",
+      "daysValue": "{{days}} jours",
+      "complexity": "Complexité :",
+      "disclaimer": "« Chaque projet est unique. Notre système analyse automatiquement votre brief afin de proposer une estimation adaptée à vos besoins. Le devis final définitif sera confirmé par l'équipe après étude. »",
+      "complexityLabels": {
+        "standard": "⭐⭐⭐☆☆ (Standard)",
+        "advanced": "⭐⭐⭐⭐☆ (Avancée)",
+        "high": "⭐⭐⭐⭐⭐ (Haute Complexité)",
+        "largeFormat": "⭐⭐⭐☆☆ (Grand Format)",
+        "webComplex": "⭐⭐⭐⭐⭐ (Projet Web Complexe)",
+        "fast": "⭐⭐☆☆☆ (Rapide)"
+      }
+    },
+    "deliveryDateLabel": "Date souhaitée de livraison *",
+    "criticalDeadlineLabel": "Date limite critique (Optionnel)",
+    "criticalDeadlinePlaceholder": "Ex: Avant envoi imprimerie le 12",
+    "acceptProcessTitle": "Processus de création :",
+    "acceptProcessText": "Je confirme l'exactitude des informations fournies et comprends que la réception de ce brief ne constitue pas une validation finale de commande avant signature du devis.",
+    "acceptDeadlinesTitle": "Délais :",
+    "acceptDeadlinesText": "J'accepte que les délais de création (3 à 7 jours) débutent uniquement après la réception de l'avance (50%) et la fourniture de tous les fichiers requis (Logos HD, textes validés)."
+  },
+  "confirmation": {
+    "badge": "Brief enregistré avec succès",
+    "thankYou": "Merci, {{name}} !",
+    "savedUnderRef": "Votre dossier a été enregistré sous la référence",
+    "analysisTime": "Nous analyserons votre brief sous",
+    "hours24": "24 heures",
+    "confirmWhatsApp": "Confirmer par WhatsApp",
+    "whatsAppHint": "Ouvre WhatsApp avec votre brief pré-rempli pour un contact direct.",
+    "summaryEyebrow": "Fiche de synthèse",
+    "summaryTitle": "Récapitulatif du dossier",
+    "individual": "Particulier",
+    "noEmail": "Email non renseigné",
+    "formatPrefix": "Format : {{format}}",
+    "criticalDeadlinePrefix": "Délai critique : {{deadline}}",
+    "fields": {
+      "client": "Client",
+      "whatsapp": "WhatsApp",
+      "projectType": "Type de projet",
+      "budget": "Budget",
+      "delivery": "Livraison",
+      "titleAndContent": "Intitulé & contenu"
+    },
+    "copyBrief": "Copier le brief",
+    "copied": "Copié !",
+    "printPdf": "Imprimer PDF",
+    "newBrief": "Nouveau Brief",
+    "nextStepsTitle": "Prochaines étapes",
+    "workflow": {
+      "01": { "title": "Analyse du brief", "desc": "Le Graphiste de la Hadara examine votre dossier et vos fichiers joints." },
+      "02": { "title": "Envoi du devis", "desc": "Vous recevez par WhatsApp un devis détaillé avec le tarif exact en FCFA." },
+      "03": { "title": "Démarrage création", "desc": "Après versement de l'acompte (50%), la création graphique démarre immédiatement." },
+      "04": { "title": "Livraison des fichiers", "desc": "Une fois le visuel validé et le solde réglé, vous recevez vos fichiers HD prêts pour l'imprimeur." }
+    },
+    "whatsappMessage": "ASSALAMOU 'ALAYKOUM,\n\nJe vous informe avoir soumis un nouveau brief créatif sur votre plateforme. Vous trouverez ci-dessous les informations relatives à ma demande :\n\n• N° de dossier : {{id}}\n• Client : {{clientName}} ({{org}})\n• Type de projet : {{projectType}}\n• Intitulé : « {{mainTitle}} »\n• Formats souhaités : {{technicalFormat}}\n• Date de livraison souhaitée : {{deliveryDate}}\n\nJe vous serais reconnaissant de bien vouloir prendre en charge cette demande et de me transmettre votre devis dans les meilleurs délais.\n\nJe reste disponible pour toute information complémentaire.\n\nCordialement,",
+    "copyTemplate": "--- BRIEF DE CONCEPTION — GRAPHISTE DE LA HADARA ---\nN° de Dossier  : {{id}}\nClient         : {{clientName}} ({{org}})\nWhatsApp       : {{whatsapp}}\nEmail          : {{email}}\nProjet         : {{projectType}}\nIntitulé       : {{mainTitle}}\nContexte       : {{context}}\nTexte visuel   : {{fullText}}\nStyles         : {{styles}}\nFormat         : {{format}} {{dimensions}}\nBudget         : {{budget}}\nLivraison      : {{delivery}}"
+  },
+  "printable": {
+    "controlTitle": "Fiche de Brief Imprimable",
+    "controlSubtitle": "Prêt pour l'impression ou la sauvegarde PDF",
+    "printClassic": "Imprimer (Classique)",
+    "generating": "Génération...",
+    "downloadPdf": "Télécharger en PDF",
+    "pdfError": "Erreur lors de la génération du PDF.",
+    "studioEyebrow": "STUDIO DE DESIGN GRAPHIQUE HADARA",
+    "docTitle": "GRAPHISTE DE LA HADARA — DOSSIER DE BRIEF",
+    "docSubtitle": "Affiches, Bâches, Banderoles, Flyers & Identités Visuelles",
+    "dateLabel": "Date : {{date}}",
+    "section1": "1. Informations Client",
+    "orgLabel": "Organisation : {{org}}",
+    "whatsappLabel": "WhatsApp : {{whatsapp}}",
+    "emailLabel": "Email : {{email}}",
+    "cityLabel": "Ville : {{city}}",
+    "section2": "2. Livrable & Format Technique",
+    "formatLabel": "Format : {{format}}",
+    "dimensionsLabel": "Dimensions : {{dimensions}}",
+    "standard": "Standard",
+    "usageLabel": "Usage : {{usage}}",
+    "budgetLabel": "Budget prévu : {{budget}}",
+    "section3": "3. Contexte & Objectif",
+    "primaryObjectiveLabel": "Objectif principal : {{objective}}",
+    "section4": "4. Cible & Public Visé",
+    "audienceLabel": "Public : {{chips}}",
+    "section5": "5. Titre & Texte Brut à Figer sur le Visuel",
+    "section6": "6. Style & Direction Graphique",
+    "stylesLabel": "Styles : {{styles}}",
+    "preferredColorsLabel": "Couleurs préférées : {{colors}}",
+    "avoidColorsLabel": "Couleurs à éviter : {{colors}}",
+    "section7": "7. Échéances & Validation",
+    "desiredDeliveryLabel": "Livraison souhaitée : {{date}}",
+    "criticalDeadlineLabel": "Impression : {{deadline}}",
+    "depositAccepted": "Processus d'acompte (50%) accepté : Oui",
+    "footerLine1": "GRAPHISTE DE LA HADARA — EL HADJI ABDOULAYE NIASS — DESIGN GRAPHIQUE HD",
+    "footerLine2": "Identités Visuelles, Affiches, Flyers, Bâches Grand Format, Packages Booster & Sites Web",
+    "footerLine3": "Dakar, Sénégal • WhatsApp : +221 77 623 27 41 | +221 76 375 63 63 • Behance : behance.net/mrniasse"
+  },
+  "clientPortal": {
+    "workflow": {
+      "nouveau": { "label": "Brief Reçu", "desc": "Commande enregistrée par le studio" },
+      "devis_envoye": { "label": "Devis Transmis", "desc": "Tarif officiel validé" },
+      "acompte_recu": { "label": "Acompte Validé (50%)", "desc": "Paiement de démarrage reçu" },
+      "en_creation": { "label": "En Création", "desc": "Direction artistique & maquette" },
+      "validation": { "label": "Révision Client", "desc": "Ajustements & retours" },
+      "termine": { "label": "Livraison HD", "desc": "Fichiers HD imprimables téléchargeables" }
+    },
+    "login": {
+      "badge": "HADARA SUITE PORTAL",
+      "title": "Suivi Client & Maquettes",
+      "subtitle": "Accédez au suivi en temps réel de vos commandes et téléchargez vos visuels HD.",
+      "phonePlaceholder": "Numéro WhatsApp",
+      "loggingIn": "Connexion en cours...",
+      "submit": "Accéder à mon espace",
+      "backToSite": "← Retour au site principal",
+      "notFoundError": "Numéro non trouvé. Vérifiez votre numéro WhatsApp.",
+      "networkError": "Erreur de connexion. Vérifiez votre connexion internet."
+    },
+    "header": {
+      "badge": "Espace Client Sécurisé",
+      "region": "Sénégal & International",
+      "title": "Portail de Suivi Client — Hadara Studio",
+      "whatsappStudio": "WhatsApp Studio",
+      "logout": "Déconnexion ({{phone}})",
+      "whatsappGreeting": "Bonjour Hadara Studio, je suis connecté sur mon espace client pour le projet {{id}}"
+    },
+    "empty": {
+      "title": "Aucun projet trouvé",
+      "description": "Aucune commande n'est associée au numéro {{phone}}. Assurez-vous d'utiliser le numéro WhatsApp indiqué lors de votre brief."
+    },
+    "ordersList": {
+      "title": "Vos Projets en Cours ({{count}})",
+      "deliveredBadge": "Livré HD"
+    },
+    "orderDetail": {
+      "idLabel": "ID : {{id}}",
+      "officialQuoteLabel": "Tarif Officiel Devisé",
+      "quotePending": "Sur devis (en étude)",
+      "downloadQuotePdf": "Télécharger le Devis PDF",
+      "progressTitle": "Avancement du Projet",
+      "quoteBanner": {
+        "badge": "💰 Devis Officiel Disponible",
+        "title": "Votre devis pour {{projectType}} est prêt !",
+        "depositLabel": "Acompte 50% : {{amount}}",
+        "acceptBtn": "✓ Valider & Accepter le Devis",
+        "adjustBtn": "✕ Demander un Ajustement Devis",
+        "adjustPrompt": "Détaillez votre remarque sur le devis :"
+      },
+      "specs": {
+        "type": "Type de Visuel",
+        "format": "Format Technique",
+        "delivery": "Date de Livraison",
+        "toBeAgreed": "À convenir",
+        "usage": "Usage Prévu"
+      }
+    },
+    "deliverables": {
+      "title": "Maquettes & Fichiers HD à Valider",
+      "count": "{{count}} version(s)",
+      "empty": "Le graphiste prépare actuellement votre première maquette. Elle apparaîtra ici dès sa publication !",
+      "versionTitle": "🎨 Maquette V{{num}} — Prévisualisation",
+      "publishedOn": "Publié le {{date}}",
+      "statusApproved": "🟢 Version Validée",
+      "statusPending": "🟡 En attente validation client",
+      "zoomPreview": "🔍 Agrandir l'Aperçu",
+      "downloadHd": "📥 Télécharger HD",
+      "zoomBtn": "🔍 Agrandir / Aperçu",
+      "approveBtn": "✓ Valider cette version",
+      "unlockedBadge": "📦 Livraison HD Débloquée",
+      "revisionLabel": "Demander des retours ou ajustements au graphiste :",
+      "revisionPlaceholder": "Détaillez vos ajustements (ex: modifier la couleur du titre)...",
+      "sendRevision": "Envoyer",
+      "downloadHdImage": "Télécharger l'image HD"
+    },
+    "payment": {
+      "title": "Règlement & Factures",
+      "totalAmount": "Montant Total",
+      "deposit50": "Acompte Devisé (50%)",
+      "remainingBalance": "Solde Restant à la livraison",
+      "methodsTitle": "Modes de règlement acceptés par Hadara Studio :",
+      "waveOm": "📲 Wave Sénégal & 🍊 Orange Money :",
+      "waveOnly": "📲 Wave Sénégal uniquement :"
+    },
+    "csat": {
+      "title": "Votre Avis sur cette Collaboration",
+      "subtitle": "Projet livré HD avec succès ! Votre retour est essentiel pour nous aider à améliorer Hadara Studio.",
+      "ratingLabel": "Note globale de satisfaction (/10) :",
+      "ratingAlert": "Merci ! Note enregistrée : {{score}}/10",
+      "likedPlaceholder": "Qu'avez-vous le plus apprécié ?",
+      "improvePlaceholder": "Qu'aurait-on pu simplifier ?",
+      "submitBtn": "Transmettre mon avis au Studio Hadara",
+      "submitAlert": "Merci infiniment pour vos retours précieux !"
+    },
+    "alerts": {
+      "versionApproved": "Merci ! La version a été officiellement approuvée.",
+      "revisionSent": "Votre demande de modification a bien été envoyée au graphiste.",
+      "quoteAccepted": "Merci ! Devis officiel accepté avec succès. Le studio démarre votre création."
+    },
+    "logs": {
+      "versionApproved": "Version livrable approuvée par le client ! ✅",
+      "revisionComment": "Demande de modification : {{note}}",
+      "revisionLog": "Demande de modification envoyée par le client : \"{{note}}\"",
+      "quoteAccepted": "Devis officiel accepté par le client ! Acompte en cours. 💳"
+    }
+  },
+  "store": {
+    "categories": {
+      "all": "Tous les produits",
+      "Accessoires": "Accessoires",
+      "Impression": "Impression",
+      "Graphisme": "Graphisme",
+      "Électronique": "Électronique"
+    },
+    "stock": {
+      "in_stock": "En stock",
+      "available_24_48h": "Dispo 24–48h",
+      "on_order": "Sur commande",
+      "unavailable": "Indisponible",
+      "text_in_stock": "En Stock",
+      "text_available_24_48h": "Disponible sous 24–48h",
+      "text_on_order": "Sur Commande",
+      "text_unavailable": "Indisponible"
+    },
+    "badge": "Hadara Store — Équipements Créatifs & Tech",
+    "titlePrefix": "Équipements &",
+    "titleHighlight": "Accessoires Pro",
+    "subtitle": "Des accessoires et équipements sélectionnés avec soin pour accompagner votre activité numérique et créative au quotidien.",
+    "guarantees": {
+      "warranty": "Garantie fournisseur",
+      "new": "Produits neufs",
+      "checked": "Vérifié avant livraison",
+      "checkedShort": "Contrôlé avant envoi"
+    },
+    "searchPlaceholder": "Rechercher un produit ou marque (Logitech, Kingston, SSD...)",
+    "emptyTitle": "Aucun produit trouvé",
+    "emptySubtitle": "Essayez de modifier votre recherche ou de changer de catégorie.",
+    "hadaraSelection": "Sélection Hadara",
+    "priceLabel": "Tarif :",
+    "priceOnRequest": "Prix sur demande",
+    "orderWhatsApp": "Commander sur WhatsApp",
+    "detailsTitle": "Détails du produit",
+    "modal": {
+      "selectionTitle": "Sélection Hadara Studio",
+      "selectionDesc": "équipement validé par notre équipe créative.",
+      "descriptionLabel": "Description & Spécifications :",
+      "pricingLabel": "Tarification :",
+      "whatsappInfoBtn": "Obtenir les informations sur WhatsApp"
+    },
+    "whatsappMessage": "Bonjour El Hadji Abdoulaye Niass,\n\nJe souhaite obtenir des informations concernant :\n🛍️ *Produit* : {{name}}{{brand}}\n🏷️ *Catégorie* : {{category}}\n📦 *Statut* : {{status}}\n\nMerci de me communiquer :\n• Le prix actuel\n• La disponibilité exacte\n• Les modalités de livraison\n\nMerci."
+  },
+  "portfolio": {
+    "badge": "Studio Hadara — El Hadji Abdoulaye Niass",
+    "titlePrefix": "Nos Prestations &",
+    "titleHighlight": "Solutions Studio",
+    "subtitle": "Chaque projet est unique. Notre système analyse automatiquement votre brief afin de vous proposer une estimation personnalisée adaptée à vos besoins.",
+    "behanceLink": "Portfolio Behance Officiel",
+    "filters": {
+      "all": "Tous les services",
+      "pack_hadara": "👑 Packs Signature",
+      "identite": "Identité & Logo",
+      "communication": "Communication & Affiches",
+      "grandformat": "Grand Format (Bâches)",
+      "edition": "Supports Imprimés",
+      "papeterie": "Papeterie & Badges",
+      "audiovisuel": "Montage Vidéo",
+      "web": "Création Web"
+    },
+    "deliverablesIncluded": "Livrables inclus :",
+    "moreDeliverables": "+ {{count}} autres livrables...",
+    "orderBtn": "Commander",
+    "detailsBtn": "Détails",
+    "detailsTitle": "Voir les détails complets",
+    "modal": {
+      "saasTag": "✨ Disponible avec Brief Intelligent & Suivi Espace Client",
+      "aiCalc": "Calcul IA",
+      "objectiveLabel": "Objectif du service :",
+      "descriptionLabel": "Description :",
+      "estimatedDelay": "Délai estimé",
+      "defaultDelay": "2 à 3 jours",
+      "revisionsLabel": "Révisions incluses",
+      "defaultRevisions": "2 révisions incluses",
+      "includedTitle": "Ce qui est inclus dans votre livraison :",
+      "notIncludedTitle": "Non inclus / En option :",
+      "processTitle": "Processus de création en 3 étapes :",
+      "step1Title": "1. Brief Intelligent",
+      "step1Desc": "Remplissez le formulaire guidé en 2 minutes.",
+      "step2Title": "2. Proposition V1",
+      "step2Desc": "Conception et première version transmise.",
+      "step3Title": "3. Validation & HD",
+      "step3Desc": "Ajustements puis livraison de vos fichiers HD.",
+      "ctaBtn": "Obtenir une estimation avec Brief Intelligent ✨"
+    },
+    "models": {
+      "model-pack-hadara": {
+        "title": "Pack Hadara Événement",
+        "subtitle": "Solution 360° intégrale pour vos événements majeurs (Ziarra, Gamou, Magal & Conférences)",
+        "category": "Packages Booster",
+        "description": "Ne commandez plus vos visuels au compte-gouttes. Obtenez une identité événementielle globale et parfaitement harmonisée sur tous vos supports physiques et digitaux.",
+        "problemSolved": "Évite le manque de cohérence visuelle et les retards en confiant la création globale de l’événement à un studio unique.",
+        "badge": "👑 Premium",
+        "priceEstimate": "À partir de 75 000 FCFA",
+        "deliveryTime": "3 à 5 jours",
+        "includedRevisions": "3 révisions incluses",
+        "imageTheme": "Identité Événementielle 360° Signature",
+        "features": [
+          "Logo & Monogramme officiel de l’événement",
+          "Affiche principale A3/A4 HD (300 DPI)",
+          "Bâche Grand Format XXL (3x2m ou 5x2m)",
+          "Flyer A5 recto/verso prêt à imprimer",
+          "Visuel d’annonce Facebook & Instagram (1:1)",
+          "Story verticale WhatsApp (16:9)",
+          "Bannière de couverture Facebook HD",
+          "Badge d’accréditation Organisateur / VIP",
+          "Certificat / Attestation de participation"
+        ],
+        "notIncluded": [
+          "Impression physique (devis imprimeur sur mesure disponible)",
+          "Rédaction de contenus rédactionnels"
+        ]
+      },
+      "model-logo-master": {
+        "title": "Identité Visuelle Hadara Master",
+        "subtitle": "Création de marque institutionnelle ou commerciale d’excellence",
+        "category": "Identité & Logo",
+        "description": "Conception sur-mesure de votre logo et charte graphique. Une image de marque forte et mémorable qui inspire confiance à vos clients dès le premier regard.",
+        "problemSolved": "Donne à votre entreprise ou organisation une crédibilité haut de gamme et un ancrage visuel mémorable.",
+        "badge": "👑 Premium",
+        "priceEstimate": "À partir de 80 000 FCFA",
+        "deliveryTime": "4 à 6 jours",
+        "includedRevisions": "3 révisions incluses",
+        "imageTheme": "Logo Master Vectoriel & Charte Graphique",
+        "features": [
+          "Logo principal (Concept original)",
+          "Logo secondaire / version compacte",
+          "Version monochrome (Noir & Blanc pure)",
+          "Favicon optimisé pour site web & applications",
+          "Palette de couleurs officielles (HEX, CMJN, RVB)",
+          "Typographies de marque recommandées",
+          "Guide d’utilisation officiel de la charte",
+          "Export vectoriel (AI, SVG, PDF, PNG HD 300DPI)"
+        ],
+        "notIncluded": ["Dépôt de marque officiel auprès de l’OAPI"]
+      },
+      "model-branding-pro": {
+        "title": "Pack Branding Professionnel",
+        "subtitle": "Identité complète avec supports de papeterie d’entreprise",
+        "category": "Identité & Logo",
+        "description": "Tout le nécessaire pour lancer ou moderniser votre entreprise avec professionnalisme : logo master, cartes de visite et papier en-tête.",
+        "problemSolved": "Équipe vos équipes commerciales de supports physiques et digitaux prêts à prospecter.",
+        "badge": "⭐ Recommandé",
+        "priceEstimate": "À partir de 95 000 FCFA",
+        "deliveryTime": "5 à 7 jours",
+        "includedRevisions": "3 révisions incluses",
+        "imageTheme": "Logo + Cartes de Visite + Papier En-tête",
+        "features": [
+          "Logo Master Vectoriel complet",
+          "Carte de visite recto/verso personnalisée",
+          "Papier en-tête officiel (Formats Word & PDF)",
+          "Signature d’e-mail professionnelle HTML / Image",
+          "Fichiers prêts pour imprimerie & utilisation web"
+        ]
+      },
+      "model-affiche-event": {
+        "title": "Affiche d’Événement & Cérémonie",
+        "subtitle": "Conception graphique solennelle & d’impact (Ziarra, Gamou, Magal, Conférences)",
+        "category": "Communication Visuelle",
+        "description": "Affiches captivantes alliant la richesse de la typographie traditionnelle et la rigueur de la mise en page moderne.",
+        "problemSolved": "Assure une visibilité maximale et une haute qualité esthétique pour remplir vos salles et lieux de rassemblement.",
+        "badge": "🟢 Populaire",
+        "priceEstimate": "À partir de 35 000 FCFA",
+        "deliveryTime": "2 à 3 jours",
+        "includedRevisions": "2 révisions incluses",
+        "imageTheme": "Affiche Solennelle, Spirituelle & Corporate",
+        "features": [
+          "Fichier HD Haute Résolution (300 DPI)",
+          "PDF haute qualité prêt pour imprimerie",
+          "Version Réseaux Sociaux optimisée (Square 1:1)",
+          "Déclinaison Story WhatsApp & Instagram (16:9)",
+          "2 Révisions incluses"
+        ]
+      },
+      "model-social-media": {
+        "title": "Pack Visuels Réseaux Sociaux & Stories",
+        "subtitle": "Série de visuels captivants et harmonieux pour votre communication digitale",
+        "category": "Communication Visuelle",
+        "description": "Déclinez votre message sur toutes vos plateformes grâce à des créations au format exact de chaque réseau.",
+        "problemSolved": "Maintient l’engagement de vos abonnés sur WhatsApp, Facebook et Instagram sans visuels amateurs.",
+        "badge": "🟢 Populaire",
+        "priceEstimate": "À partir de 30 000 FCFA",
+        "deliveryTime": "2 à 3 jours",
+        "includedRevisions": "2 révisions incluses",
+        "imageTheme": "Pack de 5 Visuels Web & Story",
+        "features": [
+          "5 Visuels Carrés (Facebook & Instagram 1:1)",
+          "5 Stories Verticales (WhatsApp & Instagram 16:9)",
+          "Direction artistique et couleurs cohérentes",
+          "Exportation rapide PNG HD"
+        ]
+      },
+      "model-bache-xxl": {
+        "title": "Bâche Événementielle Grand Format XXL",
+        "subtitle": "Signalétique grand format & décors de scène (3x2m, 5x2m, etc.)",
+        "category": "Grand Format (Bâches)",
+        "description": "Création graphique sur-mesure conçue spécialement pour l’impression grand format sans pixellisation.",
+        "problemSolved": "Garantit une impression géante parfaitement nette sans flou ni déformation.",
+        "badge": "💼 Professionnel",
+        "priceEstimate": "À partir de 50 000 FCFA",
+        "deliveryTime": "2 à 4 jours",
+        "includedRevisions": "2 révisions incluses",
+        "imageTheme": "Bâche Grand Format & Podium",
+        "features": [
+          "Format vectoriel grand format sans limite de taille",
+          "Contrôle des marges de sécurité et fonds perdus",
+          "Emplacements repérés pour œillets d’accroche",
+          "Export PDF Imprimeur CMJN HD"
+        ]
+      },
+      "model-rollup": {
+        "title": "Roll-up & Kakémono de Présentation",
+        "subtitle": "Stand d’exposition & accueil institutionnel (85x200cm)",
+        "category": "Grand Format (Bâches)",
+        "description": "Visuel vertical élégant et impactant pour vos salons, forums, conférences et halls d’accueil.",
+        "problemSolved": "Capte l’attention des visiteurs à distance sur vos lieux d’exposition.",
+        "badge": "💼 Professionnel",
+        "priceEstimate": "À partir de 25 000 FCFA",
+        "deliveryTime": "2 jours",
+        "includedRevisions": "2 révisions incluses",
+        "imageTheme": "Roll-Up Stand & Signalétique Verticale",
+        "features": [
+          "Gabarit 85x200cm ou 120x200cm prêt",
+          "Structuration hiérarchisée lisible de loin",
+          "Fichier PDF CMJN prêt pour impression"
+        ]
+      },
+      "model-web-vitrine": {
+        "title": "Site Web Vitrine Professionnel",
+        "subtitle": "Conçu avec les technologies d’intelligence artificielle",
+        "category": "Création Web",
+        "description": "Site web ultra-moderne, rapide et optimisé pour smartphone. Présentez vos activités et recevez vos briefs clients en ligne.",
+        "problemSolved": "Passez d’une simple présence sur réseaux sociaux à une plateforme professionnelle d’acquisition client.",
+        "badge": "🚀 Nouveau",
+        "priceEstimate": "À partir de 150 000 FCFA",
+        "deliveryTime": "5 à 10 jours",
+        "includedRevisions": "3 révisions incluses",
+        "imageTheme": "Site Web Responsive & UI Premium",
+        "features": [
+          "Design Responsive (Mobile, Tablette, PC)",
+          "Formulaire interactif de demande de devis",
+          "Bouton d’action WhatsApp direct",
+          "Optimisation SEO de base pour Google",
+          "Hébergement & Nom de Domaine inclus (1 an)"
+        ]
+      },
+      "model-edition": {
+        "title": "Brochure, Dépliant & Catalogue",
+        "subtitle": "Mise en page éditoriale professionnelle",
+        "category": "Supports Imprimés",
+        "description": "Mise en valeur de vos produits et prestations à travers des dépliants 2 ou 3 volets, brochures ou magazines institutionnels.",
+        "problemSolved": "Présente vos offres de manière claire et structurée lors de vos rendez-vous d’affaires.",
+        "badge": "💼 Professionnel",
+        "priceEstimate": "À partir de 40 000 FCFA",
+        "deliveryTime": "3 à 5 jours",
+        "includedRevisions": "2 révisions incluses",
+        "imageTheme": "Dépliant 3 volets, Brochure & Catalogue",
+        "features": [
+          "Dépliant 2 ou 3 volets / Brochure",
+          "Mise en page typographique soignée",
+          "Export PDF Imprimeur CMJN avec fond perdu"
+        ]
+      },
+      "model-papeterie": {
+        "title": "Carte de Visite, Badge & Certificat",
+        "subtitle": "Supports de papeterie et d’accréditation",
+        "category": "Papeterie & Badges",
+        "description": "Supports officiels pour vos collaborateurs, invités VIP et participants d’événements.",
+        "problemSolved": "Uniformise la présentation des cartes et badges d’accréditation.",
+        "badge": "🟢 Populaire",
+        "priceEstimate": "À partir de 20 000 FCFA",
+        "deliveryTime": "1 à 2 jours",
+        "includedRevisions": "2 révisions incluses",
+        "imageTheme": "Carte de visite, Badge VIP & Certificat",
+        "features": [
+          "Cartes de visite recto/verso personnalisées",
+          "Badges d’accréditation de conférences / VIP",
+          "Certificats & Diplômes de participation",
+          "Fichiers imprimables HD"
+        ]
+      },
+      "model-audiovisuel": {
+        "title": "Montage Vidéo & Capsule Promotionnelle",
+        "subtitle": "Montage dynamique avec habillage graphique",
+        "category": "Audiovisuel & Montage",
+        "description": "Transformez vos rushs vidéo bruts en séquences dynamiques prêtes à diffuser sur Reels, TikTok et YouTube.",
+        "problemSolved": "Rend vos vidéos professionnelles grâce au rythme de montage et au sous-titrage moderne.",
+        "badge": "🚀 Nouveau",
+        "priceEstimate": "À partir de 45 000 FCFA",
+        "deliveryTime": "2 à 4 jours",
+        "includedRevisions": "2 révisions incluses",
+        "imageTheme": "Montage Vidéo & Habillage Graphique",
+        "features": [
+          "Montage dynamique sur Adobe Premiere Pro",
+          "Sous-titrage stylisé & animations de texte",
+          "Habillage graphique & sonorisation libre de droits",
+          "Export MP4 HD optimisé Réseaux"
+        ]
+      }
+    }
+  },
+  "roadmap": {
+    "badge": "Feuille de Route & Évolution Produit",
+    "titlePrefix": "La Vision & la",
+    "titleHighlight": "Roadmap Hadara",
+    "subtitle": "Découvrez la trajectoire de Hadara Suite v2.0.0. Nous privilégions la finition extrême, la simplicité d'utilisation et la fiabilité technique pour notre communauté de clients et partenaires.",
+    "milestonesLabel": "Jalons & Fonctionnalités clés :",
+    "ctaTitle": "Prêt à lancer votre projet avec Hadara ?",
+    "ctaSubtitle": "Bénéficiez immédiatement du Brief Intelligent et d’un suivi dédié sur votre Espace Client sécurisé.",
+    "ctaBtn": "Créer votre Brief Intelligent",
+    "phases": [
+      {
+        "version": "Version 1.0 — Février 2026",
+        "status": "Livrée & Opérationnelle",
+        "title": "Socle SaaS & Formulaire Brief Intelligent",
+        "description": "Lancement du moteur de brief guidé en 5 étapes, système de tarification dynamique et portail client synchronisé.",
+        "milestones": [
+          "Formulaire de brief interactif à 5 étapes avec validation en direct",
+          "Calculateur d’estimation budgétaire automatique par IA",
+          "Portail Client avec suivi de projet à 6 étapes",
+          "Administration sécurisée par jeton d’accès & protection anti-bruteforce"
+        ]
+      },
+      {
+        "version": "Version 2.0 — Mars 2026",
+        "status": "En Déploiement Actif",
+        "title": "Gestion des Fichiers HD & Studio 360°",
+        "description": "Module de téléversement direct pour les designers, visionneuse HD Lightbox et synchronisation automatique des révisions.",
+        "milestones": [
+          "Téléversement direct d’images (.png, .jpg, .webp, .pdf) sans hébergeur externe",
+          "Visionneuse HD Lightbox avec zoom pour le client sur mobile et PC",
+          "Modèles de services prédéfinis avec fiches détaillées et livrables explicites",
+          "Intégration du profil d’artiste & de la landing page d’accueil signature"
+        ]
+      },
+      {
+        "version": "Version 3.0 — Q3/Q4 2026",
+        "status": "En Développement & Futur",
+        "title": "Internationalisation & Automatisation",
+        "description": "Passage au multilingue intégral, intégration directe des API de paiement Wave/Orange Money et notifications WhatsApp automatiques.",
+        "milestones": [
+          "Support multilingue natif (Français 🇫🇷, العربية 🇸🇦, Wolof 🇸🇳)",
+          "Génération automatique des devis et factures au format PDF téléchargeable",
+          "Intégration directe des SDK de paiements mobiles (Wave & Orange Money)",
+          "Notifications instantanées par WhatsApp Business API pour le statut de livraison"
+        ]
+      }
+    ]
+  },
+  "cv": {
+    "toolbarTitle": "CV & Profil Professionnel — El Hadji Abdoulaye Mouhamed Lamine Niass",
+    "toolbarSubtitle": "Le Graphiste de la Hadara | Design Graphique, Adobe CC, Montage Vidéo & Web IA",
+    "interactiveBtn": "Mini-Site CV Interactif",
+    "atsBtn": "Format Classique ATS / Imprimable",
+    "verseTranslation": "« Ma réussite ne dépend que d’Allah. » (Sourate Hûd, verset 88)",
+    "availableBadge": "Disponible",
+    "brandBadge": "Le Graphiste de la Hadara",
+    "fullName": "El Hadji Abdoulaye Mouhamed Lamine Niass",
+    "headline": "Graphiste | Créateur d’identités visuelles | Monteur vidéo | Créateur de sites web assisté par l’IA",
+    "bioShort": "Graphiste créatif spécialisé dans la conception d’identités visuelles, la communication événementielle (affiches & bâches grand format) et les supports publicitaires. J'accompagne les entreprises, associations et institutions avec la suite Adobe et l'intelligence artificielle.",
+    "location": "Dakar, Sénégal",
+    "downloadAtsBtn": "Télécharger / Imprimer CV (ATS)",
+    "whatsappDirect": "WhatsApp Direct",
+    "whatsappGreetingUrl": "https://wa.me/221776232741?text=Bonjour%20El%20Hadji%20Abdoulaye%20Niass,%20je%20souhaite%20discuter%20d'un%20projet.",
+    "discoverPortfolio": "Découvrir le Portfolio",
+    "aboutTitle": "À Propos & Résumé du Profil",
+    "aboutText": "Graphiste créatif spécialisé dans la conception d’identités visuelles, la communication événementielle et les supports publicitaires. J’accompagne les entreprises, associations, institutions et organisateurs d’événements dans la création de visuels élégants, stratégiques et adaptés à leurs objectifs. Je réalise également des montages vidéo et conçois des sites web vitrines avec l’assistance de l’IA.",
+    "objectiveTitle": "Objectif Professionnel",
+    "objectiveText": "« Mettre mes compétences en design graphique, communication visuelle et création de contenus au service de projets ambitieux, tout en contribuant à valoriser les marques, les institutions et les événements grâce à des créations modernes, élégantes et porteuses de sens. »",
+    "tabs": {
+      "expertise": "Domaines d’Expertise & Logiciels",
+      "experience": "Expériences Professionnelles",
+      "education": "Formations & Certifications",
+      "qualities": "Langues, Qualités & Intérêts"
+    },
+    "expertiseSectionTitle": "6 Domaines d’Expertise Globale",
+    "adobeTitle": "Adobe Creative Cloud",
+    "aiTitle": "Intelligence Artificielle & Digital",
+    "aiIntro": "Utilisation professionnelle et éthique de l’IA pour optimiser les flux de création, accélérer la production et proposer des fonctionnalités innovantes :",
+    "aiHybridTitle": "Processus Hybride Gagnant :",
+    "aiHybridDesc": "L'IA génère les idées et prototypes rapides, tandis que ma maîtrise d'Adobe Photoshop et Illustrator garantit une finition professionnelle de qualité impression HD.",
+    "experienceSectionTitle": "Expériences Professionnelles",
+    "educationSectionTitle": "Formations & Diplômes",
+    "certificationsSectionTitle": "Certifications Professionnelles (Adobe & Udemy)",
+    "verifiedCertPrefix": "Certificat officiel vérifié ({{file}})",
+    "languagesTitle": "Langues Parlées",
+    "qualitiesTitle": "Qualités & Soft Skills",
+    "interestsTitle": "Centres d’Intérêt",
+    "ats": {
+      "banner": "Format classique ATS épuré — Cliquez sur Imprimer pour sauvegarder en PDF",
+      "printBtn": "Imprimer / Exporter PDF",
+      "profileHeading": "PROFIL",
+      "profileText": "Graphiste créatif spécialisé dans la conception d’identités visuelles, la communication événementielle et les supports publicitaires. J’accompagne les entreprises, associations, institutions et organisateurs d’événements dans la création de visuels élégants, stratégiques et adaptés à leurs objectifs. Je réalise également des montages vidéo et conçois des sites web vitrines avec l’assistance des technologies d’intelligence artificielle afin de proposer des solutions modernes, rapides et efficaces.",
+      "expertiseHeading": "DOMAINES D’EXPERTISE",
+      "expertiseItems": [
+        { "label": "Identité visuelle:", "text": "Logos, Branding, Charte graphique, Identité de marque" },
+        { "label": "Communication événementielle:", "text": "Affiches, Flyers, Dépliants, Brochures, Magazines, Invitations, Certificats" },
+        { "label": "Supports publicitaires:", "text": "Bâches grand format, Roll-up, Kakémonos, Panneaux, Signalétique" },
+        { "label": "Communication digitale:", "text": "Publications Facebook, Instagram, LinkedIn, Stories, Bannières, Miniatures YouTube" },
+        { "label": "Création audiovisuelle:", "text": "Montage vidéo, Sous-titrage, Habillage graphique, Formats réseaux sociaux" },
+        { "label": "Création de sites web:", "text": "Sites vitrines, Pages de présentation, Interfaces modernes, Conception assistée par l’IA" }
+      ],
+      "skillsHeading": "COMPÉTENCES TECHNIQUES",
+      "adobeLineLabel": "Adobe Creative Cloud:",
+      "adobeLineText": "Photoshop (Expert), Illustrator (Expert), InDesign (Avancé), Premiere Pro (Avancé), Lightroom (Bonne maîtrise), Acrobat Pro (Avancé), After Effects (Notions)",
+      "aiLineLabel": "Intelligence Artificielle:",
+      "aiLineText": "Création graphique, génération d’images (Midjourney, DALL-E, Firefly), rédaction de contenus, conception de sites web, automatisation",
+      "experienceHeading": "EXPÉRIENCE PROFESSIONNELLE",
+      "exp1Title": "Graphiste Freelance — Le Graphiste de la Hadara",
+      "exp1Period": "2020 – Présent",
+      "exp1Bullets": [
+        "Création d’identités visuelles professionnelles et chartes graphiques sur-mesure.",
+        "Conception d’affiches et de bâches grand format (Gamou, Magal, Ziarra, événements).",
+        "Réalisation de supports publicitaires imprimés (flyers, brochures, kakémonos, diplômes).",
+        "Communication visuelle pour événements religieux, institutionnels et culturels.",
+        "Création de contenus pour les réseaux sociaux & préparation des fichiers HD d'impression.",
+        "Accompagnement des clients de la conception jusqu’à la livraison finale."
+      ],
+      "exp2Title": "Gérant Multiservices — Sénégal",
+      "exp2Period": "2014 – 2017",
+      "exp2Bullets": [
+        "Gestion d’un point multiservices, paiement de factures, transferts d’argent.",
+        "Relation clientèle, gestion administrative et financière."
+      ],
+      "educationHeading": "FORMATIONS",
+      "eduList": [
+        { "label": "Diplôme d’Imam:", "text": "Institut Mohammed VI (2020)" },
+        { "label": "Informatique & Bureautique:", "text": "Formation (2013)" },
+        { "label": "Baccalauréat:", "text": "École Al-Azhar, Le Caire (2013)" },
+        { "label": "BFEM:", "text": "Al-Azhar, Le Caire (2008)" },
+        { "label": "CFEE:", "text": "Institut islamique franco-arabe (2005)" }
+      ],
+      "certificationsHeading": "CERTIFICATIONS PROFESSIONNELLES",
+      "certList": [
+        { "label": "Khayal Academy:", "text": "Interactive Files in InDesign (2021), Photoshop 2021 (2022), Graphs in Illustrator (2022), Script in Illustrator (2024)" },
+        { "label": "Udemy:", "text": "Adobe After Effects CC 2022, American English Language & Accent (13,5h)" }
+      ],
+      "languagesHeading": "LANGUES",
+      "languagesSummary": "Wolof (Maternelle - 100%) • Arabe (Secondaire - 90%) • Français (Principale - 80%) • Anglais (Débutant - 25%)",
+      "qualitiesHeading": "QUALITÉS & INTÉRÊTS",
+      "qualitiesSummary": "Créativité, Sens du détail, Organisation, Autonomie • Étude du Coran, Design, IA, Montage vidéo, Football",
+      "footer": "CV Officiel de El Hadji Abdoulaye Mouhamed Lamine Niass — Le Graphiste de la Hadara • Dakar, Sénégal"
+    },
+    "expertiseDomains": [
+      {
+        "category": "Identité Visuelle & Branding",
+        "items": ["Création de logos", "Branding & Identité de marque", "Charte graphique complète", "Régénération d’identité"]
+      },
+      {
+        "category": "Communication Événementielle",
+        "items": ["Affiches d’impact", "Flyers & Dépliants", "Brochures & Magazines", "Programmes & Invitations", "Certificats & Diplômes"]
+      },
+      {
+        "category": "Supports Publicitaires Grand Format",
+        "items": ["Bâches grand format (Ziarra, Gamou, Magal)", "Roll-up & Kakémonos", "Panneaux & Enseignes", "Signalétique événementielle"]
+      },
+      {
+        "category": "Communication Digitale & Social Media",
+        "items": ["Visuels Facebook, Instagram, LinkedIn", "Stories dynamiques", "Bannières de couverture", "Miniatures YouTube d’impact"]
+      },
+      {
+        "category": "Création Audiovisuelle & Montage",
+        "items": ["Montage vidéo (Premiere Pro)", "Sous-titrage dynamique", "Habillage graphique", "Formatage réseaux (Reels, TikTok)"]
+      },
+      {
+        "category": "Création de Sites Web via IA",
+        "items": ["Sites vitrines modernes", "Pages de présentation", "Interfaces épurées", "Conception assistée par l’IA"]
+      }
+    ],
+    "adobeSkills": [
+      { "name": "Adobe Photoshop", "badge": "Expert", "desc": "Retouche photo HD, affiches d’impact, bâches grand format & photomontage" },
+      { "name": "Adobe Illustrator", "badge": "Expert", "desc": "Logos, identité visuelle, illustrations vectorielles & chartes graphiques" },
+      { "name": "Adobe InDesign", "badge": "Maîtrise avancée", "desc": "Brochures, magazines, catalogues, mises en page & documents interactifs" },
+      { "name": "Adobe Premiere Pro", "badge": "Maîtrise avancée", "desc": "Montage vidéo professionnel, formats réseaux sociaux (Reels, TikTok) & sous-titres" },
+      { "name": "Adobe Lightroom", "badge": "Bonne maîtrise", "desc": "Colorimétrie, étalonnage & développement photo" },
+      { "name": "Adobe Acrobat Pro", "badge": "Maîtrise avancée", "desc": "Pré-presse, contrôle PDF imprimeur, vérification HD & BAT" },
+      { "name": "Adobe After Effects", "badge": "Notions", "desc": "Animations simples & motion design de base" }
+    ],
+    "aiSkills": [
+      "Création graphique & génération d’images (Midjourney, DALL-E)",
+      "Conception de sites web vitrines assistée par l’IA",
+      "Rédaction de contenus & prompt engineering (ChatGPT, Gemini)",
+      "Optimisation du processus créatif & automatisation des briefs"
+    ],
+    "experiences": [
+      {
+        "role": "Graphiste & Designer Visuel",
+        "company": "Institut AlMouyassar Litahfizil Alqur",
+        "period": "Poste Actuel / Employé",
+        "location": "Dakar, Sénégal",
+        "highlights": [
+          "Conception des identités visuelles, affiches, diplômes, certificats et supports de communication de l’institut.",
+          "Mise en page des publications institutionnelles et des supports pédagogiques coraniques.",
+          "Supervision de la charte graphique et de la présence digitale de l’institut."
+        ]
+      },
+      {
+        "role": "Graphiste Freelance",
+        "company": "Le Graphiste de la Hadara",
+        "period": "2020 – Présent",
+        "location": "Dakar, Sénégal / International",
+        "highlights": [
+          "Création d’identités visuelles professionnelles et chartes graphiques sur-mesure.",
+          "Conception d’affiches d’impact et bâches grand format (Ziarra, Gamou, Magal, événements institutionnels).",
+          "Réalisation de supports publicitaires imprimés (flyers, brochures, kakémonos, diplômes).",
+          "Communication visuelle globale alliant tradition et modernité pour événements religieux, culturels et entreprises.",
+          "Création de contenus captivants pour les réseaux sociaux (visuels & vidéos).",
+          "Préparation rigoureuse des fichiers HD destinés à l’impression professionnelle.",
+          "Accompagnement personnalisé des clients de la conception à la livraison finale."
+        ]
+      },
+      {
+        "role": "Gérant Multiservices",
+        "company": "Point Service & Commerce Digital",
+        "period": "2014 – 2017",
+        "location": "Sénégal",
+        "highlights": [
+          "Gestion complète d’un point multiservices de proximité.",
+          "Paiement de factures et opérations de transferts d’argent.",
+          "Gestion de la relation clientèle, accueil et fidélisation.",
+          "Gestion administrative et suivi financier quotidien."
+        ]
+      }
+    ],
+    "education": [
+      {
+        "title": "Diplôme d’Imam",
+        "institution": "Institut Mohammed VI pour la Formation des Imams, Mourchidines et Mourchidates",
+        "year": "2020",
+        "desc": "Formation académique et religieuse d’excellence."
+      },
+      {
+        "title": "Formation en Informatique, Maintenance & Bureautique",
+        "institution": "Centre de Formation Professionnelle",
+        "year": "2013",
+        "desc": "Bureautique avancée, maintenance système et bases informatiques."
+      },
+      {
+        "title": "Baccalauréat",
+        "institution": "École Al-Azhar (Le Caire, Égypte)",
+        "year": "2013",
+        "desc": "Diplôme de fin d’études secondaires."
+      },
+      {
+        "title": "Brevet de Fin d’Études Moyennes (BFEM)",
+        "institution": "Al-Azhar (Le Caire, Égypte)",
+        "year": "2008",
+        "desc": "Études secondaires de premier cycle."
+      },
+      {
+        "title": "Diplôme de Fin d’Études Élémentaires (CFEE)",
+        "institution": "Institut Islamique Franco-Arabe (Sénégal)",
+        "year": "2005",
+        "desc": "Enseignement primaire franco-arabe."
+      }
+    ],
+    "languages": [
+      { "name": "Wolof", "level": "Langue Maternelle", "score": "100%" },
+      { "name": "Arabe", "level": "Langue Secondaire (Calligraphie & Textes Religieux)", "score": "90%" },
+      { "name": "Français", "level": "Langue Principale (Communication & Rédaction)", "score": "80%" },
+      { "name": "Anglais", "level": "Niveau Très Débutant (Notions de base)", "score": "25%" }
+    ],
+    "qualities": [
+      "Créativité & Innovation",
+      "Sens aigu du détail & esthétique",
+      "Organisation & Rigueur",
+      "Esprit d’analyse & Écoute client",
+      "Gestion du temps & Respect des délais",
+      "Autonomie & Esprit d’équipe",
+      "Capacité d’adaptation rapide",
+      "Apprentissage continu (Autoformation)"
+    ],
+    "interests": [
+      "Lecture et étude du Saint Coran",
+      "Design graphique & Typographie",
+      "Communication visuelle & Branding",
+      "Technologies numériques & Innovation",
+      "Intelligence artificielle créative",
+      "Montage vidéo & Cinéma",
+      "Football"
+    ]
+  },
+  "data": {
+    "portfolio": {
+      "p1": {
+        "title": "Identité Visuelle & Logo",
+        "category": "Identité Visuelle",
+        "description": "La fondation de votre marque. Inclut : 3 propositions de logo initiales, jusqu’à 3 cycles de modifications, et livraison en formats PNG, JPG, SVG, PDF pour tous vos supports.",
+        "badge": "Pack Logo & Branding",
+        "priceEstimate": "À partir de 60 000 FCFA",
+        "imageTheme": "Or & Vert Émeraude",
+        "features": ["3 Concepts de Logo", "Jusqu’à 3 révisions", "Fichiers PNG, JPG, SVG, PDF HD"]
+      },
+      "p2": {
+        "title": "Affiches & Flyers Événementiel",
+        "category": "Communication Visuelle",
+        "description": "Création de designs percutants pour vos événements (Ziarra, Gamou, Conférence, Cérémonie religieuse ou culturelle).",
+        "badge": "Affiche & Flyer Simple",
+        "priceEstimate": "30 000 FCFA",
+        "imageTheme": "Prestige & Solennité",
+        "features": ["Design percutant HD", "Format A3/A4 Print & Web", "Export PDF Imprimeur + JPG"]
+      },
+      "p3": {
+        "title": "Affiches & Flyers Business",
+        "category": "Communication Visuelle",
+        "description": "Design plus complexe et orienté marketing pour entreprises, campagnes publicitaires, marques et institutions.",
+        "badge": "Affiche Business Marketing",
+        "priceEstimate": "50 000 FCFA",
+        "imageTheme": "Moderne & Corporate",
+        "features": ["Mise en page marketing avancée", "Mise en valeur produits/services", "Déclinaisons RS incluses"]
+      },
+      "p4": {
+        "title": "Bâches & Bannières Grand Format",
+        "category": "Grand Format",
+        "description": "Conception de supports publicitaires grand format pour scènes, devantures, stands et podiums.",
+        "badge": "Bâche Grand Format",
+        "priceEstimate": "À partir de 45 000 FCFA",
+        "imageTheme": "Haute Précision",
+        "features": ["Format vectoriel grand tirage", "Marges & repères œillets", "Prêt pour l’imprimeur"]
+      },
+      "p5": {
+        "title": "Starter Pack Booster",
+        "category": "Packages Booster",
+        "description": "Offre complète pour démarrer votre communication : Logo + Charte graphique simple (couleurs, typographies) + Carte de visite.",
+        "badge": "Pack Lancement",
+        "priceEstimate": "Sur Devis",
+        "imageTheme": "Branding Complet",
+        "features": ["Logo + Charte Graphique Simple", "Carte de Visite HD", "Guide Couleurs & Typo"]
+      },
+      "p6": {
+        "title": "Event Pack Booster",
+        "category": "Packages Booster",
+        "description": "Ensemble harmonisé pour vos événements d’envergure : Affiche ou flyer + Badge organisateur + Kakemono / Roll-up.",
+        "badge": "Pack Événementiel Complet",
+        "priceEstimate": "Sur Devis",
+        "imageTheme": "Identité Événementielle",
+        "features": ["Affiche/Flyer + Badge + Kakemono", "Cohérence visuelle globale", "Support prioritaire"]
+      },
+      "p7": {
+        "title": "Création de Sites Web par IA",
+        "category": "Digital & Web IA",
+        "description": "Conception de sites vitrines modernes et ergonomiques pour entreprises, institutions, dahiras et particuliers, réalisés grâce aux outils de génération IA.",
+        "badge": "Site Web Vitrine IA",
+        "priceEstimate": "Sur Devis",
+        "imageTheme": "Digital & IA",
+        "features": ["Design Web Responsive Mobile", "Conception guidée par IA", "Intégration WhatsApp & Contact"]
+      },
+      "processSteps": [
+        { "title": "Contact & Briefing", "subtitle": "Discussion du projet", "description": "Nous discutons de votre projet et de vos besoins précis via le formulaire ou WhatsApp." },
+        { "title": "Devis & Acompte", "subtitle": "Acompte de 50% requis", "description": "Envoi d’un devis détaillé. Un acompte de 50% est requis avant de commencer le travail." },
+        { "title": "Création & Révisions", "subtitle": "Propositions & Ajustements", "description": "Travail sur les propositions. Collaboration directe pour arriver au résultat parfait." },
+        { "title": "Validation & Paiement", "subtitle": "Règlement solde & Livraison HD", "description": "Une fois le design validé, vous réglez le solde restant. Envoi de tous les fichiers finaux HD." }
+      ]
+    },
+    "store": {
+      "prod-01": {
+        "name": "Clavier Mécanique Ergonomique Pro",
+        "category": "Accessoires",
+        "description": "Clavier ergonomique silencieux, conçu pour réduire la fatigue lors des longues sessions de création graphique et de mise en page.",
+        "badge": "📦 Sur Commande"
+      },
+      "prod-02": {
+        "name": "Souris Sans Fil MX Master 3S",
+        "category": "Accessoires",
+        "description": "Souris haute précision avec molette électromagnétique, parfaite pour naviguer dans vos maquettes et logiciels Adobe avec fluidité.",
+        "badge": "🎯 Sélection Hadara"
+      },
+      "prod-03": {
+        "name": "Casque Audio Studio Réduction de Bruit Active",
+        "category": "Accessoires",
+        "description": "Casque studio à isolation phonique active, idéal pour vous immerger dans vos créations et vos montages vidéo sans distraction.",
+        "badge": "📦 Sur Commande"
+      },
+      "prod-04": {
+        "name": "SSD Externe Ultra-Rapide 1 To USB-C",
+        "category": "Accessoires",
+        "description": "SSD externe rapide, idéal pour transporter vos projets Photoshop, Illustrator et vos montages vidéo HD en toute sécurité.",
+        "badge": "🎯 Sélection Hadara"
+      },
+      "prod-05": {
+        "name": "Câble Imprimante Blindé USB-A vers USB-B (3m)",
+        "category": "Impression",
+        "description": "Câble haute qualité blindé, garantissant l'envoi rapide et sans erreur de vos visuels lourds vers vos imprimantes et traceurs.",
+        "badge": "📦 Sur Commande"
+      },
+      "prod-06": {
+        "name": "Adaptateur USB 3.0 OTG Aluminium",
+        "category": "Impression",
+        "description": "Adaptateur universel résistant pour connecter directement vos clés USB et périphériques sur vos appareils de création.",
+        "badge": "⚡ Pratique"
+      },
+      "prod-07": {
+        "name": "Clé USB 3.2 Metal 64 Go Métallique",
+        "category": "Impression",
+        "description": "Clé USB métallique antichoc, spécialement recommandée pour livrer vos fichiers HD (PDF 300 DPI, AI, TIFF) à vos imprimeurs.",
+        "badge": "🎯 Sélection Hadara"
+      },
+      "prod-08": {
+        "name": "Tapis de Souris XXL Bureau Signature (90x40cm)",
+        "category": "Graphisme",
+        "description": "Grand tapis de bureau à surface lisse, offrant une glisse parfaite de la souris pour les tracés précis sous Illustrator.",
+        "badge": "🎯 Sélection Hadara"
+      },
+      "prod-09": {
+        "name": "Support Laptop Pliable en Aluminium Ergonomique",
+        "category": "Graphisme",
+        "description": "Support pliable en aluminium pour surélever votre écran à hauteur des yeux et améliorer votre posture de travail au quotidien.",
+        "badge": "📦 Sur Commande"
+      },
+      "prod-10": {
+        "name": "Hub USB-C Multiport 7-en-1 Aluminium 4K",
+        "category": "Graphisme",
+        "description": "Hub multiport aluminium 7-en-1 pour brancher simultanément vos disques, cartes SD, écrans 4K et tablettes graphiques.",
+        "badge": "🚀 Incontournable"
+      },
+      "prod-11": {
+        "name": "Chargeur Rapide GaN 65W Multi-Ports USB-C/A",
+        "category": "Électronique",
+        "description": "Chargeur rapide compact 65W capable d'alimenter votre ordinateur portable et smartphone en même temps lors de vos déplacements.",
+        "badge": "🎯 Sélection Hadara"
+      },
+      "prod-12": {
+        "name": "Câble Tressé Renforcé Type-C vers Type-C (2m)",
+        "category": "Électronique",
+        "description": "Câble tressé ultra-résistant supportant la charge rapide 100W et le transfert de vos gros fichiers créatifs en quelques secondes.",
+        "badge": "📦 Sur Commande"
+      }
+    },
+    "templates": {
+      "TPL-MAGAL-01": {
+        "title": "Affiche & Bâche Grand Magal de Touba",
+        "category": "Magal",
+        "description": "Modèle optimisé pour l’édition annuelle du Magal. Inclut les structures de titres d’hommage, versets et informations de restauration/hébergement du Dahira.",
+        "customDimensions": "3m x 1.5m / A3 Social Media",
+        "defaultMainTitle": "GRAND MAGAL DE TOUBA 1448 H",
+        "defaultFullTextContent": "Célébration du départ en exil de Cheikh Ahmadou Bamba Khadimou Rassoul.\n\n• Accueil & Restauration des Pèlerins (Berndé)\n• Khassaides & Causeries Religieuses\n• Lieu : Résidence Dahira / Touba Dianatoul Mahwa\n• Contacts : +221 77 000 00 00 / +221 78 000 00 00",
+        "preferredColors": "Vert Émeraude, Doré, Blanc Pur",
+        "avoidColors": "Rouge vif, Rose, Couleurs néon"
+      },
+      "TPL-GAMOU-01": {
+        "title": "Visuel & Banner Mawloud / Gamou Annuel",
+        "category": "Gamou",
+        "description": "Conception majestueuse pour la célébration de la naissance du Prophète (PSL). Adapté aux Dahiras Tidjane, Mouride et Layène.",
+        "customDimensions": "A3 Imprimeur + Format Story Instagram/WhatsApp",
+        "defaultMainTitle": "MAWLID AL-NABI — GAMOU ANNUEL DAHIRA",
+        "defaultFullTextContent": "Nuit de Grâce et de Bénédictions dédiée à la vie du Prophète Muhammad (SAW).\n\n• Récitation du Saint Coran & Zikr\n• Causerie par l’Oustaz [Nom du Conférencier]\n• Date : Nuit du 12 Rabia al-Awal\n• Heure : À partir de 21h30",
+        "preferredColors": "Doré Or, Vert Islamique, Bleu Nuit",
+        "avoidColors": "Couleurs ternes ou grises"
+      },
+      "TPL-CONF-01": {
+        "title": "Conférence Religieuse & Ziarra",
+        "category": "Conférences",
+        "description": "Layout épuré pour conférences islamiques, causeries du vendredi et Ziarra annuelle de Dahira.",
+        "customDimensions": "A3 + Post Carré Facebook/WhatsApp",
+        "defaultMainTitle": "GRANDE CONFÉRENCE ISLAMIQUE ANNUELLE",
+        "defaultFullTextContent": "Thème principal : \"Les valeurs du mouridisme et l’éducation de la jeunesse dans le monde moderne\"\n\n• Conférencier principal : Serigne / Oustaz [Nom]\n• Sous la présidence d’honneur de [Parrain]\n• Date & Lieu : Samedi [Date] au Complexe Culturel",
+        "preferredColors": "Blanc, Or, Vert, Bronze",
+        "avoidColors": "Noir intégral"
+      },
+      "TPL-DONS-01": {
+        "title": "Campagne de Levée de Fonds & Appel aux Dons",
+        "category": "Appel aux Dons",
+        "description": "Banderole et visuel réseaux sociaux pour la construction de mosquée, daara ou complexe islamique.",
+        "customDimensions": "Bâche 4m x 1m + Visuel Wave/Orange Money",
+        "defaultMainTitle": "APPEL À LA SADAQA JARIYA — CONSTRUCTION DAARA",
+        "defaultFullTextContent": "Aidez-nous à finaliser les travaux de la Mosquée / Daara de [Quartier/Ville].\n\n• Objectif de la collecte : [Montant] FCFA\n• Numéros Wave / Orange Money : +221 77 000 00 00\n• \"Tout ce que vous dépensez dans le sentier d’Allah, Il vous le rendra\" (Coran)",
+        "preferredColors": "Bleu Institutionnel, Vert Espoir, Blanc",
+        "avoidColors": "Sombre, Fluo"
+      }
+    }
+  }
+}

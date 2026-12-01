@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Search, Plus, Check } from 'lucide-react';
 
 interface Client {
@@ -17,6 +18,7 @@ interface Props {
 }
 
 export const HadaraClientCombobox: React.FC<Props> = ({ value, onChange, onClientData }) => {
+  const { t } = useTranslation('billing');
   const [clients, setClients] = useState<Client[]>([]);
   const [search, setSearch] = useState('');
   const [isOpen, setIsOpen] = useState(false);
@@ -73,8 +75,8 @@ export const HadaraClientCombobox: React.FC<Props> = ({ value, onChange, onClien
         onClick={() => setIsOpen(!isOpen)}
       >
         <div className="flex flex-col">
-          <span className="text-sm text-gray-400">Client</span>
-          <span className="font-medium">{selectedClient ? selectedClient.name : 'Sélectionner un client...'}</span>
+          <span className="text-sm text-gray-400">{t('clientCombobox.label')}</span>
+          <span className="font-medium">{selectedClient ? selectedClient.name : t('clientCombobox.placeholder')}</span>
         </div>
       </div>
 
@@ -87,7 +89,7 @@ export const HadaraClientCombobox: React.FC<Props> = ({ value, onChange, onClien
                 <input 
                   type="text" 
                   className="bg-transparent text-white outline-none w-full"
-                  placeholder="Rechercher (nom, organisation, whatsapp)..."
+                  placeholder={t('clientCombobox.searchPlaceholder')}
                   value={search}
                   onChange={e => setSearch(e.target.value)}
                   autoFocus
@@ -108,27 +110,27 @@ export const HadaraClientCombobox: React.FC<Props> = ({ value, onChange, onClien
                   </div>
                 ))}
                 {filteredClients.length === 0 && (
-                  <div className="p-3 text-gray-400 text-center">Aucun client trouvé.</div>
+                  <div className="p-3 text-gray-400 text-center">{t('clientCombobox.noClients')}</div>
                 )}
               </div>
               <div 
                 className="p-3 border-t border-[#1f2937] text-[#00C9A7] font-medium cursor-pointer hover:bg-[#1f2937] flex items-center justify-center"
                 onClick={() => setIsCreating(true)}
               >
-                <Plus size={16} className="mr-2" /> Créer un nouveau client
+                <Plus size={16} className="mr-2" /> {t('clientCombobox.createNew')}
               </div>
             </>
           ) : (
             <div className="p-4 space-y-3">
-              <h3 className="text-white font-medium mb-2">Nouveau Client</h3>
-              <input type="text" placeholder="Nom *" className="w-full bg-[#070B18] border border-[#335A79] rounded p-2 text-white" value={newClient.name} onChange={e => setNewClient({...newClient, name: e.target.value})} />
-              <input type="text" placeholder="Organisation" className="w-full bg-[#070B18] border border-[#335A79] rounded p-2 text-white" value={newClient.organization} onChange={e => setNewClient({...newClient, organization: e.target.value})} />
-              <input type="text" placeholder="WhatsApp *" className="w-full bg-[#070B18] border border-[#335A79] rounded p-2 text-white" value={newClient.whatsapp} onChange={e => setNewClient({...newClient, whatsapp: e.target.value})} />
-              <input type="email" placeholder="Email" className="w-full bg-[#070B18] border border-[#335A79] rounded p-2 text-white" value={newClient.email} onChange={e => setNewClient({...newClient, email: e.target.value})} />
-              <input type="text" placeholder="Adresse" className="w-full bg-[#070B18] border border-[#335A79] rounded p-2 text-white" value={newClient.address} onChange={e => setNewClient({...newClient, address: e.target.value})} />
+              <h3 className="text-white font-medium mb-2">{t('clientCombobox.newClientTitle')}</h3>
+              <input type="text" placeholder={t('clientCombobox.namePlaceholder')} className="w-full bg-[#070B18] border border-[#335A79] rounded p-2 text-white" value={newClient.name} onChange={e => setNewClient({...newClient, name: e.target.value})} />
+              <input type="text" placeholder={t('clientCombobox.orgPlaceholder')} className="w-full bg-[#070B18] border border-[#335A79] rounded p-2 text-white" value={newClient.organization} onChange={e => setNewClient({...newClient, organization: e.target.value})} />
+              <input type="text" placeholder={t('clientCombobox.whatsappPlaceholder')} className="w-full bg-[#070B18] border border-[#335A79] rounded p-2 text-white" value={newClient.whatsapp} onChange={e => setNewClient({...newClient, whatsapp: e.target.value})} />
+              <input type="email" placeholder={t('clientCombobox.emailPlaceholder')} className="w-full bg-[#070B18] border border-[#335A79] rounded p-2 text-white" value={newClient.email} onChange={e => setNewClient({...newClient, email: e.target.value})} />
+              <input type="text" placeholder={t('clientCombobox.addressPlaceholder')} className="w-full bg-[#070B18] border border-[#335A79] rounded p-2 text-white" value={newClient.address} onChange={e => setNewClient({...newClient, address: e.target.value})} />
               <div className="flex space-x-2 pt-2">
-                <button className="flex-1 p-2 bg-gray-700 text-white rounded" onClick={() => setIsCreating(false)}>Annuler</button>
-                <button className="flex-1 p-2 bg-[#00C9A7] text-[#070B18] font-medium rounded" onClick={handleCreate} disabled={!newClient.name || !newClient.whatsapp}>Créer</button>
+                <button className="flex-1 p-2 bg-gray-700 text-white rounded" onClick={() => setIsCreating(false)}>{t('common:actions.cancel')}</button>
+                <button className="flex-1 p-2 bg-[#00C9A7] text-[#070B18] font-medium rounded" onClick={handleCreate} disabled={!newClient.name || !newClient.whatsapp}>{t('clientCombobox.createBtn')}</button>
               </div>
             </div>
           )}

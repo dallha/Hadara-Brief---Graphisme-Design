@@ -1,8 +1,10 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { CheckCircle2, Calendar, Clock, CheckSquare } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { BriefData } from '../../types';
-import { FORMAT_OPTIONS, BUDGET_OPTIONS } from './constants';
+import { getFormatOptions, getBudgetOptions } from './constants';
+import { formatCurrency } from '../../i18n';
 
 interface Step5ValidationProps {
   formData: Partial<BriefData>;
@@ -12,6 +14,10 @@ interface Step5ValidationProps {
 }
 
 export const Step5Validation: React.FC<Step5ValidationProps> = ({ formData, setFormData, direction, stepVariants }) => {
+  const { t } = useTranslation('brief');
+  const formatOptions = getFormatOptions(t);
+  const budgetOptions = getBudgetOptions(t);
+
   return (
     <motion.div
       key="step-5"
@@ -26,20 +32,20 @@ export const Step5Validation: React.FC<Step5ValidationProps> = ({ formData, setF
       <div className="border-b border-slate-800 pb-3">
         <h3 className="text-lg font-bold text-slate-100 flex items-center space-x-2">
           <CheckCircle2 className="w-5 h-5 text-amber-400" />
-          <span>5. Format Technique, Devis & Validation Finale</span>
+          <span>{t('step5.title')}</span>
         </h3>
         <p className="text-xs text-slate-400 mt-1">
-          Finalisez le format technique, la demande de devis et validez les conditions de soumission.
+          {t('step5.subtitle')}
         </p>
       </div>
 
       {/* Technical Format */}
       <div className="space-y-4">
         <label className="text-xs font-bold text-slate-200 uppercase tracking-wider block">
-          Format technique désiré :
+          {t('step5.formatLabel')}
         </label>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
-          {FORMAT_OPTIONS.map((format) => {
+          {formatOptions.map((format) => {
             const isSelected = formData.technicalFormat === format.id;
             return (
               <div
@@ -61,13 +67,13 @@ export const Step5Validation: React.FC<Step5ValidationProps> = ({ formData, setF
         {/* Budget / Demande de Devis */}
         <div className="pt-2 space-y-2">
           <label className="text-xs font-bold text-slate-200 uppercase tracking-wider block">
-            Demande de devis & Estimation budgétaire :
+            {t('step5.budgetLabel')}
           </label>
           <p className="text-[11px] text-slate-400">
-            Par défaut, le graphiste analysera votre brief et vous transmettra un devis sur mesure par WhatsApp. Vous pouvez également indiquer une tranche indicative si vous avez un budget précis.
+            {t('step5.budgetHint')}
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-            {BUDGET_OPTIONS.map((b) => {
+            {budgetOptions.map((b) => {
               const isSelected = formData.budgetRange === b.id;
               return (
                 <div
@@ -91,29 +97,29 @@ export const Step5Validation: React.FC<Step5ValidationProps> = ({ formData, setF
         {(() => {
           let basePrice = 35000;
           let days = '2 à 3';
-          let stars = '⭐⭐⭐☆☆ (Standard)';
+          let stars = t('step5.aiEstimate.complexityLabels.standard');
 
           const pType = formData.projectType || 'affiche';
           if (pType === 'logo' || pType === 'branding') {
             basePrice = 80000;
             days = '4 à 6';
-            stars = '⭐⭐⭐⭐☆ (Avancée)';
+            stars = t('step5.aiEstimate.complexityLabels.advanced');
           } else if (pType === 'pack_hadara' || pType === 'pack_starter' || pType === 'pack_booster') {
             basePrice = 75000;
             days = '3 à 5';
-            stars = '⭐⭐⭐⭐⭐ (Haute Complexité)';
+            stars = t('step5.aiEstimate.complexityLabels.high');
           } else if (pType === 'bache' || pType === 'grandformat') {
             basePrice = 50000;
             days = '2 à 4';
-            stars = '⭐⭐⭐☆☆ (Grand Format)';
+            stars = t('step5.aiEstimate.complexityLabels.largeFormat');
           } else if (pType === 'web' || pType === 'site') {
             basePrice = 150000;
             days = '5 à 10';
-            stars = '⭐⭐⭐⭐⭐ (Projet Web Complexe)';
+            stars = t('step5.aiEstimate.complexityLabels.webComplex');
           } else if (pType === 'badge' || pType === 'papeterie') {
             basePrice = 20000;
             days = '1 à 2';
-            stars = '⭐⭐☆☆☆ (Rapide)';
+            stars = t('step5.aiEstimate.complexityLabels.fast');
           }
 
           if (formData.criticalDeadline && formData.criticalDeadline.trim()) {
@@ -125,20 +131,20 @@ export const Step5Validation: React.FC<Step5ValidationProps> = ({ formData, setF
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center space-x-2">
                   <span className="text-amber-400">✨</span>
-                  <span className="text-xs font-bold text-amber-300 uppercase tracking-wider">Estimation Automatique IA — Studio Hadara</span>
+                  <span className="text-xs font-bold text-amber-300 uppercase tracking-wider">{t('step5.aiEstimate.title')}</span>
                 </div>
                 <span className="text-sm font-mono font-extrabold text-emerald-400 bg-emerald-950/90 px-3 py-1 rounded-full border border-emerald-700/60 shadow-lg">
-                  À partir de {basePrice.toLocaleString('fr-FR')} FCFA
+                  {t('step5.aiEstimate.fromPrice', { price: formatCurrency(basePrice) })}
                 </span>
               </div>
 
               <div className="flex flex-wrap items-center gap-4 text-xs text-slate-300 font-mono">
-                <span>Délai estimé : <strong className="text-amber-300">{days} jours</strong></span>
-                <span>Complexité : <strong className="text-amber-300">{stars}</strong></span>
+                <span>{t('step5.aiEstimate.estimatedDelay')} <strong className="text-amber-300">{t('step5.aiEstimate.daysValue', { days })}</strong></span>
+                <span>{t('step5.aiEstimate.complexity')} <strong className="text-amber-300">{stars}</strong></span>
               </div>
 
               <p className="text-[11px] text-slate-400 italic leading-relaxed pt-2 border-t border-slate-800">
-                « Chaque projet est unique. Notre système analyse automatiquement votre brief afin de proposer une estimation adaptée à vos besoins. Le devis final définitif sera confirmé par l'équipe après étude. »
+                {t('step5.aiEstimate.disclaimer')}
               </p>
             </div>
           );
@@ -149,7 +155,7 @@ export const Step5Validation: React.FC<Step5ValidationProps> = ({ formData, setF
           <div className="space-y-1.5">
             <label className="text-xs font-bold text-slate-200 uppercase tracking-wider flex items-center space-x-1">
               <Calendar className="w-3.5 h-3.5 text-emerald-400" />
-              <span>Date souhaitée de livraison *</span>
+              <span>{t('step5.deliveryDateLabel')}</span>
             </label>
             <input
               type="date"
@@ -163,11 +169,11 @@ export const Step5Validation: React.FC<Step5ValidationProps> = ({ formData, setF
           <div className="space-y-1.5">
             <label className="text-xs font-bold text-slate-200 uppercase tracking-wider flex items-center space-x-1">
               <Clock className="w-3.5 h-3.5 text-rose-400" />
-              <span>Date limite critique (Optionnel)</span>
+              <span>{t('step5.criticalDeadlineLabel')}</span>
             </label>
             <input
               type="text"
-              placeholder="Ex: Avant envoi imprimerie le 12"
+              placeholder={t('step5.criticalDeadlinePlaceholder')}
               value={formData.criticalDeadline || ''}
               onChange={(e) => setFormData({ ...formData, criticalDeadline: e.target.value })}
               className="w-full p-2.5 rounded-xl bg-slate-950 border border-slate-800 text-slate-100 text-xs focus:border-amber-500 focus:outline-none"
@@ -190,7 +196,7 @@ export const Step5Validation: React.FC<Step5ValidationProps> = ({ formData, setF
               className="hidden"
             />
             <span className="text-[11px] text-slate-300 leading-relaxed group-hover:text-slate-200">
-              <strong>Processus de création :</strong> Je confirme l'exactitude des informations fournies et comprends que la réception de ce brief ne constitue pas une validation finale de commande avant signature du devis.
+              <strong>{t('step5.acceptProcessTitle')}</strong> {t('step5.acceptProcessText')}
             </span>
           </label>
 
@@ -207,7 +213,7 @@ export const Step5Validation: React.FC<Step5ValidationProps> = ({ formData, setF
               className="hidden"
             />
             <span className="text-[11px] text-slate-300 leading-relaxed group-hover:text-slate-200">
-              <strong>Délais :</strong> J'accepte que les délais de création (3 à 7 jours) débutent uniquement après la réception de l'avance (50%) et la fourniture de tous les fichiers requis (Logos HD, textes validés).
+              <strong>{t('step5.acceptDeadlinesTitle')}</strong> {t('step5.acceptDeadlinesText')}
             </span>
           </label>
         </div>

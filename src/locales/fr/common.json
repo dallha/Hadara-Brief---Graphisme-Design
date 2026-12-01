@@ -1,0 +1,38 @@
+{
+  "language": {
+    "switcherLabel": "Langue",
+    "names": {
+      "fr": "Français",
+      "ar": "العربية",
+      "wo": "Wolof"
+    },
+    "short": {
+      "fr": "FR",
+      "ar": "AR",
+      "wo": "WO"
+    }
+  },
+  "actions": {
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "delete": "Supprimer",
+    "edit": "Modifier",
+    "close": "Fermer",
+    "back": "Retour",
+    "next": "Suivant",
+    "submit": "Envoyer",
+    "download": "Télécharger",
+    "copy": "Copier",
+    "copied": "Copié",
+    "search": "Rechercher",
+    "refresh": "Actualiser",
+    "loading": "Chargement...",
+    "confirm": "Confirmer"
+  },
+  "errors": {
+    "generic": "Une erreur est survenue. Veuillez réessayer.",
+    "network": "Erreur de connexion au serveur.",
+    "unauthorized": "Accès non autorisé.",
+    "notFound": "Élément introuvable."
+  }
+}

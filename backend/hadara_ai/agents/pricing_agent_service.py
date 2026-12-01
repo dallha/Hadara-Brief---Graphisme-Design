@@ -4,6 +4,8 @@ import logging
 import uuid
 from typing import Any
 
+from django.utils.translation import gettext as _
+
 from hadara_ai.agents.pricing_agent import (
     PRICING_AGENT_SYSTEM_PROMPT,
     build_pricing_context,
@@ -35,7 +37,7 @@ class PricingAgentService:
         try:
             brief_data = brief_get({"brief_id": brief_id}, context)
         except ValueError:
-            return _get_pricing_fallback(f"Brief introuvable: {brief_id}")
+            return _get_pricing_fallback(_("Brief introuvable: %(brief_id)s") % {"brief_id": brief_id})
 
         try:
             pricing_data = pricing_calculate({"brief_id": brief_id}, context)

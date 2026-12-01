@@ -574,3 +574,20 @@
     color: black !important;
   }
 }
+
+/* GraphistePrint Design Tokens & RTL Support */
+:root {
+  --gp-primary: #172B3A;
+  --gp-secondary: #335A79;
+  --gp-gold: #C8A44D;
+  --gp-ivory: #F6F4EE;
+  --gp-ink: #18232E;
+}
+
+[dir="rtl"] .rtl-flip {
+  transform: scaleX(-1);
+}
+
+[dir="rtl"] body {
+  text-align: right;
+}

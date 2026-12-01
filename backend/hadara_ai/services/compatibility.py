@@ -21,6 +21,8 @@ import logging
 import re
 from typing import Any
 
+from django.utils.translation import gettext as _
+
 from hadara_ai.services.ai_service import (
     get_ai_response,
     analyze_brief_with_ai as _core_analyze_brief,
@@ -118,28 +120,28 @@ def chat(messages: list[dict[str, str]]) -> str:
         logger.error("Erreur compatibility.chat: %s", e)
 
         # Catégoriser l'erreur pour un message plus informatif
-        if "non disponible" in error_msg or "provider" in error_msg:
-            return (
+        if "non disponible" in error_msg or "provider" in error_msg or _("non disponible") in error_msg:
+            return _(
                 "Le service IA n'est pas encore configuré. "
                 "Vous pouvez nous contacter sur WhatsApp au +221 77 623 27 41."
             )
         elif "401" in error_msg or "unauthorized" in error_msg:
-            return (
+            return _(
                 "Problème d'authentification du service IA. "
                 "Contactez-nous sur WhatsApp au +221 77 623 27 41."
             )
         elif "429" in error_msg or "rate" in error_msg:
-            return (
+            return _(
                 "Trop de demandes en cours. Réessayez dans un instant, "
                 "ou contactez-nous sur WhatsApp au +221 77 623 27 41."
             )
         elif "timeout" in error_msg or "timed out" in error_msg:
-            return (
-                "Le service IA响应超时. Réessayez dans un instant, "
+            return _(
+                "Le service IA a expiré. Réessayez dans un instant, "
                 "ou contactez-nous sur WhatsApp au +221 77 623 27 41."
             )
         else:
-            return (
+            return _(
                 "Désolé, je rencontre un problème technique. "
                 "Vous pouvez nous contacter directement sur WhatsApp au +221 77 623 27 41."
             )

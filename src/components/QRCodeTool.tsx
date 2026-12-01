@@ -1,4 +1,5 @@
 import React, { useState, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 import { QRCodeCanvas } from 'qrcode.react';
 import { motion } from 'framer-motion';
 import { QrCode, Download, Link as LinkIcon, Settings2, Sparkles, ArrowRight, PaintBucket } from 'lucide-react';
@@ -9,6 +10,7 @@ interface QRCodeToolProps {
 }
 
 export const QRCodeTool: React.FC<QRCodeToolProps> = ({ onGoToBrief }) => {
+  const { t } = useTranslation('tools');
   const [url, setUrl] = useState('https://hadarastudio.com');
   const [fgColor, setFgColor] = useState('#0f172a'); // slate-900
   const [bgColor, setBgColor] = useState('#ffffff');
@@ -16,10 +18,10 @@ export const QRCodeTool: React.FC<QRCodeToolProps> = ({ onGoToBrief }) => {
   const qrRef = useRef<HTMLDivElement>(null);
 
   const colors = [
-    { name: 'Classique', fg: '#0f172a', bg: '#ffffff' },
-    { name: 'Hadara Or', fg: '#fbbf24', bg: '#020617' }, // amber-400 / slate-950
-    { name: 'Bleu Nuit', fg: '#3b82f6', bg: '#020617' }, // blue-500
-    { name: 'Émeraude', fg: '#10b981', bg: '#ffffff' }, // emerald-500
+    { name: t('qrCode.colors.classic'), fg: '#0f172a', bg: '#ffffff' },
+    { name: t('qrCode.colors.gold'), fg: '#fbbf24', bg: '#020617' }, // amber-400 / slate-950
+    { name: t('qrCode.colors.night'), fg: '#3b82f6', bg: '#020617' }, // blue-500
+    { name: t('qrCode.colors.emerald'), fg: '#10b981', bg: '#ffffff' }, // emerald-500
   ];
 
   const handleDownload = () => {
@@ -47,13 +49,13 @@ export const QRCodeTool: React.FC<QRCodeToolProps> = ({ onGoToBrief }) => {
         <ToolsNav />
         <div className="inline-flex items-center space-x-2 px-4 py-2 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-300 text-xs font-semibold">
           <Sparkles className="w-4 h-4" />
-          <span>Outils Gratuits Hadara Studio</span>
+          <span>{t('common.freeToolsBadge')}</span>
         </div>
         <h1 className="text-3xl sm:text-5xl font-serif font-extrabold text-slate-100">
-          Générateur de <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-amber-600">QR Code</span>
+          {t('qrCode.titlePrefix')} <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-amber-600">{t('qrCode.titleHighlight')}</span>
         </h1>
         <p className="text-slate-400 max-w-2xl mx-auto">
-          Créez des QR Codes professionnels, vectoriels et personnalisables pour vos supports de communication.
+          {t('qrCode.subtitle')}
         </p>
       </motion.div>
 
@@ -71,14 +73,14 @@ export const QRCodeTool: React.FC<QRCodeToolProps> = ({ onGoToBrief }) => {
             <div className="space-y-3">
               <label className="text-sm font-bold text-slate-300 flex items-center gap-2">
                 <LinkIcon className="w-4 h-4 text-amber-400" />
-                Lien web ou texte
+                {t('qrCode.urlLabel')}
               </label>
               <input 
                 type="text" 
                 value={url}
                 onChange={(e) => setUrl(e.target.value)}
                 className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-slate-200 focus:outline-none focus:ring-2 focus:ring-amber-400/50 transition-shadow"
-                placeholder="https://votre-site.com"
+                placeholder={t('qrCode.urlPlaceholder')}
               />
             </div>
 
@@ -86,7 +88,7 @@ export const QRCodeTool: React.FC<QRCodeToolProps> = ({ onGoToBrief }) => {
             <div className="space-y-3">
               <label className="text-sm font-bold text-slate-300 flex items-center gap-2">
                 <PaintBucket className="w-4 h-4 text-amber-400" />
-                Thème de couleurs
+                {t('qrCode.colorTheme')}
               </label>
               <div className="grid grid-cols-2 gap-3">
                 {colors.map((c, i) => (
@@ -114,7 +116,7 @@ export const QRCodeTool: React.FC<QRCodeToolProps> = ({ onGoToBrief }) => {
             <div className="space-y-3">
               <label className="text-sm font-bold text-slate-300 flex items-center gap-2">
                 <Settings2 className="w-4 h-4 text-amber-400" />
-                Options avancées
+                {t('qrCode.advancedOptions')}
               </label>
               <label className="flex items-center gap-3 p-4 rounded-xl border border-slate-800 bg-slate-950/50 cursor-pointer hover:bg-slate-800 transition-colors">
                 <input 
@@ -123,7 +125,7 @@ export const QRCodeTool: React.FC<QRCodeToolProps> = ({ onGoToBrief }) => {
                   onChange={(e) => setIncludeLogo(e.target.checked)}
                   className="w-5 h-5 rounded border-slate-700 text-amber-500 focus:ring-amber-500 bg-slate-900"
                 />
-                <span className="text-sm text-slate-300 font-medium">Inclure le logo Hadara au centre</span>
+                <span className="text-sm text-slate-300 font-medium">{t('qrCode.includeLogo')}</span>
               </label>
             </div>
           </div>
@@ -158,7 +160,7 @@ export const QRCodeTool: React.FC<QRCodeToolProps> = ({ onGoToBrief }) => {
               className="px-8 py-4 bg-amber-400 text-slate-950 font-bold rounded-2xl flex items-center gap-3 hover:bg-amber-300 transition-all shadow-xl shadow-amber-400/20 active:scale-95 w-full justify-center max-w-xs"
             >
               <Download className="w-5 h-5" />
-              <span>Télécharger (PNG)</span>
+              <span>{t('qrCode.downloadPng')}</span>
             </button>
           </div>
 
@@ -173,16 +175,16 @@ export const QRCodeTool: React.FC<QRCodeToolProps> = ({ onGoToBrief }) => {
         className="max-w-3xl mx-auto text-center p-8 sm:p-12 rounded-[2rem] bg-gradient-to-br from-[#335A79] to-[#184260] border border-blue-400/20 shadow-2xl mt-12"
       >
         <h3 className="text-2xl font-serif font-bold text-white mb-4">
-          Besoin d'une carte de visite avec ce QR Code ?
+          {t('qrCode.ctaTitle')}
         </h3>
         <p className="text-blue-100/80 mb-8 text-sm leading-relaxed">
-          Le QR Code c'est bien, mais sur un beau support design c'est encore mieux. Laissez le Studio Hadara créer vos cartes de visite, flyers ou affiches professionnelles.
+          {t('qrCode.ctaSubtitle')}
         </p>
         <button
           onClick={onGoToBrief}
           className="px-8 py-4 bg-amber-400 text-slate-950 font-bold rounded-xl flex items-center gap-2 hover:bg-amber-300 transition-all mx-auto shadow-xl"
         >
-          <span>Démarrer un Projet</span>
+          <span>{t('common.startProject')}</span>
           <ArrowRight className="w-5 h-5" />
         </button>
       </motion.div>

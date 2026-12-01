@@ -1,19 +1,20 @@
 import uuid
 
 from django.db import models
+from django.utils.translation import gettext_lazy as _l
 
 
 class RetentionPolicy(models.TextChoices):
-    FULL = "full", "Full"
-    REDACTED = "redacted", "Redacted"
-    METADATA_ONLY = "metadata_only", "Metadata Only"
+    FULL = "full", _l("Full")
+    REDACTED = "redacted", _l("Redacted")
+    METADATA_ONLY = "metadata_only", _l("Metadata Only")
 
 
 class ExecutionStatus(models.TextChoices):
-    SUCCESS = "success", "Success"
-    ERROR = "error", "Error"
-    TIMEOUT = "timeout", "Timeout"
-    CANCELLED = "cancelled", "Cancelled"
+    SUCCESS = "success", _l("Success")
+    ERROR = "error", _l("Error")
+    TIMEOUT = "timeout", _l("Timeout")
+    CANCELLED = "cancelled", _l("Cancelled")
 
 
 class AIExecution(models.Model):
@@ -87,8 +88,8 @@ class AIExecution(models.Model):
 
     class Meta:
         ordering = ['-created_at']
-        verbose_name = "Exécution IA"
-        verbose_name_plural = "Exécutions IA"
+        verbose_name = _l("Exécution IA")
+        verbose_name_plural = _l("Exécutions IA")
         indexes = [
             models.Index(fields=['trace_id', 'created_at']),
             models.Index(fields=['agent', 'created_at']),
@@ -132,8 +133,8 @@ class ToolExecution(models.Model):
 
     class Meta:
         ordering = ['-created_at']
-        verbose_name = "Exécution d'outil"
-        verbose_name_plural = "Exécutions d'outils"
+        verbose_name = _l("Exécution d'outil")
+        verbose_name_plural = _l("Exécutions d'outils")
         indexes = [
             models.Index(fields=['trace_id', 'created_at']),
             models.Index(fields=['tool_name', 'created_at']),
@@ -167,8 +168,8 @@ class UsageLog(models.Model):
     class Meta:
         ordering = ['-date']
         unique_together = ['date', 'agent_slug', 'provider', 'model']
-        verbose_name = "Log d'utilisation"
-        verbose_name_plural = "Logs d'utilisation"
+        verbose_name = _l("Log d'utilisation")
+        verbose_name_plural = _l("Logs d'utilisation")
 
 
 class CostLog(models.Model):
@@ -196,8 +197,8 @@ class CostLog(models.Model):
 
     class Meta:
         ordering = ['-created_at']
-        verbose_name = "Log de coût"
-        verbose_name_plural = "Logs de coûts"
+        verbose_name = _l("Log de coût")
+        verbose_name_plural = _l("Logs de coûts")
         indexes = [
             models.Index(fields=['agent_slug', 'created_at']),
             models.Index(fields=['brief_id']),

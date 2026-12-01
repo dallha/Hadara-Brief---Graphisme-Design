@@ -1,0 +1,204 @@
+{
+  "meta": {
+    "title": "Le Graphiste de la Hadara — Identité Visuelle, Design & Web IA"
+  },
+  "nav": {
+    "home": "Accueil",
+    "portfolio": "Prestations",
+    "store": "Boutique",
+    "tools": "Outils",
+    "cv": "CV",
+    "client": "Suivi",
+    "clientFull": "Suivi Client",
+    "newBrief": "Nouveau Brief",
+    "newShort": "Nouveau",
+    "theme": {
+      "system": "Système",
+      "systemDesc": "Auto",
+      "dark": "Sombre",
+      "darkDesc": "Nuit",
+      "light": "Clair",
+      "lightDesc": "Jour"
+    }
+  },
+  "splash": {
+    "studioHd": "Studio de Design Graphique HD",
+    "studioShort": "Hadara Studio HD",
+    "location": "Dakar, Sénégal · International",
+    "imageTitle": "Cliquez pour entrer dans le studio",
+    "imageAlt": "Le Graphiste de la Hadara dans son studio de création",
+    "badge": "Le Graphiste de la Hadara",
+    "artistName": "El Hadji Abdoulaye Niass",
+    "tagline": "« Allier l'héritage de la tradition et l'excellence de la modernité digitale »",
+    "verseTranslation": "« Ma réussite ne dépend que d’Allah. » (Sourate Hûd, v. 88)",
+    "description": "Concepteur visuel haut de gamme pour vos événements institutionnels, vos identités de marque sur-mesure et vos supports grand format. Le savoir-faire artisanal combiné à la puissance du digital pour des créations qui captivent et traversent le temps.",
+    "enterButton": "ENTRER DANS LE STUDIO",
+    "portfolioBehance": "Portfolio Behance"
+  },
+  "hero": {
+    "badge": "Studio Créatif Premium",
+    "titlePrefix": "Des designs qui",
+    "typewriter": [
+      "captivent l'attention",
+      "marquent les esprits",
+      "racontent votre histoire",
+      "convertissent vos prospects"
+    ],
+    "subtitlePrefix": "Élevez votre marque avec des identités visuelles mémorables, des affiches percutantes et des expériences web sur mesure signées par",
+    "artistName": "El Hadji Abdoulaye Niass",
+    "ctaStart": "Démarrer un projet",
+    "ctaPortfolio": "Voir le portfolio",
+    "designer": {
+      "title": "L'Art de la Création",
+      "location": "Dakar, Sénégal · International",
+      "quote": "\"Allier l'héritage de la tradition et l'excellence de la modernité digitale.\"",
+      "cvPro": "CV Pro"
+    },
+    "services": {
+      "eyebrow": "Domaines d'Expertise",
+      "title": "Solutions Créatives Sur-Mesure",
+      "subtitle": "Chaque projet est une oeuvre unique. Nous allions stratégie, esthétique et technologie pour élever votre marque à un niveau supérieur.",
+      "branding": {
+        "badge": "Branding & Logos",
+        "title": "Identité Visuelle & Univers de Marque",
+        "desc": "Création de logos d'exception, chartes graphiques complètes, palettes de couleurs harmonieuses et typographies sur-mesure. Une fondation solide et intemporelle pour marquer les esprits et imposer votre leadership.",
+        "priceFrom": "À partir de",
+        "cta": "Démarrer ce projet"
+      },
+      "visual": {
+        "eyebrow": "Supports d'Impact",
+        "title": "Communication Visuelle",
+        "desc": "Affiches événementielles haute définition, brochures, flyers, bâches grand tirage et visuels réseaux sociaux conçus pour captiver et convertir.",
+        "cta": "Commander"
+      },
+      "booster": {
+        "title": "Packages Booster",
+        "desc": "Offres clés en main pour lancements rapides ou événements majeurs (Ziarra, Gamou, Lancement d'entreprise) combinant identité et supports imprimés.",
+        "priceCustom": "Sur Devis Personnalisé",
+        "cta": "Explorer"
+      },
+      "web": {
+        "title": "Plateformes & Sites Web IA",
+        "desc": "Conception de sites vitrines modernes, d'applications SaaS et de plateformes de briefing propulsées par l'IA pour une expérience utilisateur d'excellence.",
+        "cta": "Démarrer un projet Web",
+        "previewTitle": "Design Responsive & IA",
+        "previewSubtitle": "Optimisé pour Mobile, Tablette & Desktop"
+      }
+    },
+    "process": {
+      "eyebrow": "Méthodologie Studio",
+      "title": "Processus de Commande",
+      "subtitle": "Une collaboration fluide, transparente et structurée en 4 étapes claires pour garantir un résultat à la hauteur de vos exigences.",
+      "steps": [
+        {
+          "num": "01",
+          "title": "Contact & Briefing",
+          "desc": "Prise de contact initiale et expression de vos besoins via notre formulaire intelligent."
+        },
+        {
+          "num": "02",
+          "title": "Devis & Validation",
+          "desc": "Proposition commerciale détaillée sous 24h et calendrier prévisionnel du projet."
+        },
+        {
+          "num": "03",
+          "title": "Création & Design",
+          "desc": "Phase de recherche, direction artistique et conception des pistes visuelles."
+        },
+        {
+          "num": "04",
+          "title": "Livraison Finale",
+          "desc": "Validation définitive et remise de tous les fichiers sources prêts à l'impression ou au web."
+        }
+      ]
+    },
+    "ctaSection": {
+      "title": "Prêt à sublimer votre image ?",
+      "subtitle": "Remplissez un brief rapide et obtenez un devis personnalisé sous 24h.",
+      "button": "Démarrer mon projet"
+    }
+  },
+  "whatsapp": {
+    "defaultMessage": "Bonjour El Hadji Abdoulaye Niass, je souhaite discuter d'un projet de création visuelle / site web.",
+    "onlineTitle": "Graphiste En Ligne !",
+    "busyTitle": "En Création / Atelier",
+    "onlineDesc": "Discutez en direct avec le Graphiste de la Hadara sur WhatsApp.",
+    "busyDesc": "Studio actuellement occupé. Laissez votre message, réponse assurée.",
+    "close": "Fermer",
+    "directTitle": "Contact WhatsApp Direct",
+    "onlineStatus": "En ligne • Réponse rapide",
+    "busyStatus": "En studio • Réponse différée",
+    "intro": "Pour vos créations de visuels, logos, bâches grand format ou sites web via IA, contactez le studio :",
+    "primaryLabel": "Appels, WhatsApp & Telegram",
+    "secondaryLabel": "WhatsApp & Telegram",
+    "brand": "Le Graphiste de la Hadara",
+    "badgeOnline": "🟢 En ligne",
+    "badgeBusy": "⚪ Occupé",
+    "ariaLabel": "Contact WhatsApp"
+  },
+  "chat": {
+    "welcome": "Bonjour ! 👋 Je suis Mme Niass Madina, l'assistante IA du Studio Hadara. Comment puis-je vous aider pour votre projet ?",
+    "timeoutError": "Le serveur met trop de temps à répondre. Réessayez.",
+    "offlineError": "Vous êtes hors ligne. Vérifiez votre connexion internet.",
+    "invalidResponse": "Réponse invalide du serveur",
+    "serverError": "Erreur {{status}}",
+    "genericError": "Oups, une erreur s'est produite.",
+    "whatsappMessage": "Bonjour MrNiass, je vous contacte depuis le site web.",
+    "assistantName": "Mme Niass Madina",
+    "online": "En ligne",
+    "offline": "Hors ligne",
+    "closeChat": "Fermer le chat",
+    "openChat": "Ouvrir le chat",
+    "conversationLabel": "Conversation",
+    "retry": "Réessayer",
+    "placeholderOnline": "Tapez votre question...",
+    "placeholderOffline": "Hors ligne...",
+    "inputLabel": "Message",
+    "cancel": "Annuler",
+    "send": "Envoyer",
+    "briefButton": "Brief",
+    "whatsappButton": "WhatsApp"
+  },
+  "pwa": {
+    "offlineTitle": "Application prête !",
+    "updateTitle": "Mise à jour disponible",
+    "offlineDesc": "Hadara Studio fonctionne désormais hors-ligne.",
+    "updateDesc": "Une nouvelle version de l'application est disponible.",
+    "updateButton": "Mettre à jour maintenant"
+  },
+  "errorBoundary": {
+    "title": "Erreur dans {{label}}",
+    "defaultLabel": "le composant",
+    "retry": "Réessayer"
+  },
+  "app": {
+    "loadingInterface": "Chargement de l'interface...",
+    "errors": {
+      "saveProduct": "Impossible d'enregistrer le produit ({{status}}).",
+      "invalidProduct": "La réponse produit est invalide.",
+      "updateProduct": "Impossible de mettre à jour le produit ({{status}}).",
+      "deleteProduct": "Impossible de supprimer le produit ({{status}})."
+    },
+    "adminLock": {
+      "brand": "La Hadara",
+      "subtitle": "Studio Access",
+      "description": "Veuillez vous identifier pour accéder à l'administration sécurisée.",
+      "securityTitle": "Sécurité activée",
+      "tooManyAttempts": "Trop de tentatives. Veuillez patienter :",
+      "usernamePlaceholder": "Email ou nom d'utilisateur",
+      "passwordPlaceholder": "Mot de passe d'administration",
+      "hidePassword": "Masquer",
+      "showPassword": "Afficher",
+      "incorrectPassword": "Mot de passe incorrect. Tentative {{attempts}}/5",
+      "unlockButton": "Déverrouiller le panneau",
+      "backToSite": "Retourner au site public"
+    },
+    "footer": {
+      "title": "Graphiste de la Hadara — El Hadji Abdoulaye Niass",
+      "subtitle": "Identités Visuelles, Logos, Communication, Bâches Grand Format & Création de Sites Web",
+      "location": "Dakar, Sénégal",
+      "copyright": "© {{year}} MrNiass. Tous droits réservés.",
+      "reservedArea": "Espace réservé"
+    }
+  }
+}

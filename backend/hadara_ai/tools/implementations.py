@@ -2,6 +2,8 @@ from __future__ import annotations
 
 from typing import Any
 
+from django.utils.translation import gettext as _
+
 from hadara_ai.tools.context import ToolContext
 
 
@@ -13,7 +15,7 @@ def brief_get(arguments: dict[str, Any], context: ToolContext) -> dict[str, Any]
     try:
         brief = Brief.objects.get(id=brief_id)
     except Brief.DoesNotExist:
-        raise ValueError(f"Brief introuvable: {brief_id}")
+        raise ValueError(_("Brief introuvable: %(brief_id)s") % {"brief_id": brief_id})
 
     return {
         "id": brief.id,
@@ -47,7 +49,7 @@ def client_get(arguments: dict[str, Any], context: ToolContext) -> dict[str, Any
     try:
         client = Client.objects.get(id=client_id)
     except Client.DoesNotExist:
-        raise ValueError(f"Client introuvable: {client_id}")
+        raise ValueError(_("Client introuvable: %(client_id)s") % {"client_id": client_id})
 
     return {
         "id": client.id,
@@ -67,7 +69,7 @@ def client_history(arguments: dict[str, Any], context: ToolContext) -> dict[str,
     try:
         client = Client.objects.get(id=client_id)
     except Client.DoesNotExist:
-        raise ValueError(f"Client introuvable: {client_id}")
+        raise ValueError(_("Client introuvable: %(client_id)s") % {"client_id": client_id})
 
     briefs = list(
         Brief.objects.filter(client=client)
@@ -130,7 +132,7 @@ def pricing_calculate(
     try:
         brief = Brief.objects.get(id=brief_id)
     except Brief.DoesNotExist:
-        raise ValueError(f"Brief introuvable: {brief_id}")
+        raise ValueError(_("Brief introuvable: %(brief_id)s") % {"brief_id": brief_id})
 
     engine = HadaraPricingEngine()
     result = engine.calculate(brief)
@@ -152,7 +154,7 @@ def brief_analyze(
     try:
         brief = Brief.objects.get(id=brief_id)
     except Brief.DoesNotExist:
-        raise ValueError(f"Brief introuvable: {brief_id}")
+        raise ValueError(_("Brief introuvable: %(brief_id)s") % {"brief_id": brief_id})
 
     # Récupérer le pricing existant ou le calculer
     pricing = brief.ai_analysis

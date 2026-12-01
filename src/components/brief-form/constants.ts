@@ -1,49 +1,105 @@
 import { ProjectType, StylePreference, TechnicalFormat, BudgetRange } from '../../types';
 import { User, Layers, MessageSquare, Palette, CheckCircle2 } from 'lucide-react';
+import { TFunction } from 'i18next';
+import i18n from '../../i18n';
 
-export const PROJECT_TYPES: { id: ProjectType; label: string; desc: string; icon: string }[] = [
-  { id: 'affiche', label: 'Affiche événementielle', desc: 'Ziarra, Gamou, Conférence, Causerie', icon: '🖼️' },
-  { id: 'bache', label: 'Bâche / Banderole', desc: 'Grand format pour scène ou façade', icon: '🚩' },
-  { id: 'flyer', label: 'Flyer (A5 / A6)', desc: 'Programme, horaires, tract impression', icon: '📄' },
-  { id: 'identite_visuelle', label: 'Identité Visuelle / Logo', desc: 'Logo Dahira, charte & marque', icon: '✨' },
-  { id: 'site_web', label: 'Site Web Vitrine', desc: 'Présentation de votre entreprise', icon: '🌐' },
-  { id: 'reseaux_sociaux', label: 'Réseaux Sociaux', desc: 'Community management, visibilité', icon: '📱' },
-  { id: 'pack_starter', label: 'Pack "Starter"', desc: 'Affiche + Visuel Réseaux Sociaux', icon: '🚀' },
-  { id: 'pack_event', label: 'Pack "Event Global"', desc: 'Affiche + Bâche + Flyer + Story IG', icon: '👑' },
-  { id: 'pack_hajj_oumrah', label: 'Pack "Voyage / Pèlerinage"', desc: 'Badges, Écharpes, Sacoches, etc.', icon: '🕋' },
-  { id: 'broderie', label: 'Broderie (Bientôt)', desc: 'Génération de fichiers Inkstitch (.pes)', icon: '🧵' },
-  { id: 'autre', label: 'Autre projet sur mesure', desc: 'Besoin spécifique', icon: '⚙️' },
+const PROJECT_TYPE_META: { id: ProjectType; icon: string }[] = [
+  { id: 'affiche', icon: '🖼️' },
+  { id: 'bache', icon: '🚩' },
+  { id: 'flyer', icon: '📄' },
+  { id: 'identite_visuelle', icon: '✨' },
+  { id: 'site_web', icon: '🌐' },
+  { id: 'reseaux_sociaux', icon: '📱' },
+  { id: 'pack_starter', icon: '🚀' },
+  { id: 'pack_event', icon: '👑' },
+  { id: 'pack_hajj_oumrah', icon: '🕋' },
+  { id: 'broderie', icon: '🧵' },
+  { id: 'autre', icon: '⚙️' },
 ];
 
-export const STYLE_OPTIONS: { id: StylePreference; label: string; desc: string }[] = [
-  { id: 'spirituel', label: 'Spirituel & Religieux', desc: 'Motifs orientaux, dorures, arabesques fines, solennel' },
-  { id: 'luxueux', label: 'Luxueux & Premium', desc: 'Orfèvrerie, contrastes sombres, typographie royale' },
-  { id: 'moderne', label: 'Moderne & Dynamique', desc: 'Lignes épurées, couleurs vives, mise en page actuelle' },
-  { id: 'traditionnel', label: 'Traditionnel Local', desc: 'Références culturelles, tonalités chaleureuses' },
-  { id: 'classique', label: 'Classique Sobriété', desc: 'Structure académique, grande clarté de lecture' },
-  { id: 'minimaliste', label: 'Minimaliste & Épuré', desc: 'Moins d’éléments, focus absolu sur le message' },
+export function getProjectTypes(t: TFunction): { id: ProjectType; label: string; desc: string; icon: string }[] {
+  return PROJECT_TYPE_META.map((item) => ({
+    ...item,
+    label: t(`brief:constants.projectTypes.${item.id}.label`),
+    desc: t(`brief:constants.projectTypes.${item.id}.desc`),
+  }));
+}
+
+export const PROJECT_TYPES: { id: ProjectType; label: string; desc: string; icon: string }[] =
+  getProjectTypes(i18n.t.bind(i18n));
+
+const STYLE_IDS: StylePreference[] = [
+  'spirituel',
+  'luxueux',
+  'moderne',
+  'traditionnel',
+  'classique',
+  'minimaliste',
 ];
 
-export const FORMAT_OPTIONS: { id: TechnicalFormat; label: string; desc: string }[] = [
-  { id: 'A3_A4', label: 'Affiche A3 / A4 HD', desc: 'Standard impression & numérique' },
-  { id: 'bache_3x1', label: 'Bâche Grand Format (ex: 3m x 1.5m)', desc: 'Optimisé œillets & grand tirage' },
-  { id: 'flyer_A5', label: 'Flyer A5 Recto / Verso', desc: 'Format poche distribution' },
-  { id: 'post_RS', label: 'Post Réseaux Sociaux (1:1 / 4:5)', desc: 'Instagram, WhatsApp, Facebook' },
-  { id: 'story_vertical', label: 'Story & Reels (9:16 Vertical)', desc: 'Plein écran smartphone' },
-  { id: 'sur_mesure', label: 'Dimensions personnalisées', desc: 'Préciser les mesures exactes' },
+export function getStyleOptions(t: TFunction): { id: StylePreference; label: string; desc: string }[] {
+  return STYLE_IDS.map((id) => ({
+    id,
+    label: t(`brief:constants.styles.${id}.label`),
+    desc: t(`brief:constants.styles.${id}.desc`),
+  }));
+}
+
+export const STYLE_OPTIONS: { id: StylePreference; label: string; desc: string }[] =
+  getStyleOptions(i18n.t.bind(i18n));
+
+const FORMAT_IDS: TechnicalFormat[] = [
+  'A3_A4',
+  'bache_3x1',
+  'flyer_A5',
+  'post_RS',
+  'story_vertical',
+  'sur_mesure',
 ];
 
-export const BUDGET_OPTIONS: { id: BudgetRange; label: string; desc: string }[] = [
-  { id: 'sur_devis', label: 'Demander un devis au graphiste', desc: 'Analyse gratuite de votre brief et envoi d’un devis personnalisé' },
-  { id: '30k-50k', label: 'Budget : 30 000 – 50 000 FCFA', desc: 'Pour affiche simple, flyer ou visuel unique' },
-  { id: '50k-80k', label: 'Budget : 50 000 – 80 000 FCFA', desc: 'Pour bâche grand format ou Pack Starter' },
-  { id: '80k-120k', label: 'Budget : 80 000 – 120 000 FCFA', desc: 'Pour Pack Event complet ou Identité Visuelle' },
+export function getFormatOptions(t: TFunction): { id: TechnicalFormat; label: string; desc: string }[] {
+  return FORMAT_IDS.map((id) => ({
+    id,
+    label: t(`brief:constants.formats.${id}.label`),
+    desc: t(`brief:constants.formats.${id}.desc`),
+  }));
+}
+
+export const FORMAT_OPTIONS: { id: TechnicalFormat; label: string; desc: string }[] =
+  getFormatOptions(i18n.t.bind(i18n));
+
+const BUDGET_IDS: BudgetRange[] = [
+  'sur_devis',
+  '30k-50k',
+  '50k-80k',
+  '80k-120k',
 ];
 
-export const STEP_DEFINITIONS = [
-  { step: 1, label: '1. Contact', short: 'Contact', icon: User },
-  { step: 2, label: '2. Choix du Projet', short: 'Projet', icon: Layers },
-  { step: 3, label: '3. Titre & Contenu', short: 'Message', icon: MessageSquare },
-  { step: 4, label: '4. Style & Fichiers', short: 'Style', icon: Palette },
-  { step: 5, label: '5. Validation', short: 'Validation', icon: CheckCircle2 },
+export function getBudgetOptions(t: TFunction): { id: BudgetRange; label: string; desc: string }[] {
+  return BUDGET_IDS.map((id) => ({
+    id,
+    label: t(`brief:constants.budgets.${id}.label`),
+    desc: t(`brief:constants.budgets.${id}.desc`),
+  }));
+}
+
+export const BUDGET_OPTIONS: { id: BudgetRange; label: string; desc: string }[] =
+  getBudgetOptions(i18n.t.bind(i18n));
+
+const STEP_META = [
+  { step: 1, icon: User },
+  { step: 2, icon: Layers },
+  { step: 3, icon: MessageSquare },
+  { step: 4, icon: Palette },
+  { step: 5, icon: CheckCircle2 },
 ];
+
+export function getStepDefinitions(t: TFunction) {
+  return STEP_META.map((item) => ({
+    ...item,
+    label: t(`brief:constants.steps.${item.step}.label`),
+    short: t(`brief:constants.steps.${item.step}.short`),
+  }));
+}
+
+export const STEP_DEFINITIONS = getStepDefinitions(i18n.t.bind(i18n));

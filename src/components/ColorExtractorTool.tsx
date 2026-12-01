@@ -1,4 +1,5 @@
-import React, { useState, useRef, useCallback } from 'react';
+import React, { useState, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { Upload, Copy, Check, Palette, Sparkles, ArrowRight } from 'lucide-react';
 import { ToolsNav } from './ToolsNav';
@@ -8,6 +9,7 @@ interface ColorExtractorToolProps {
 }
 
 export const ColorExtractorTool: React.FC<ColorExtractorToolProps> = ({ onGoToBrief }) => {
+  const { t } = useTranslation('tools');
   const [image, setImage] = useState<string | null>(null);
   const [colors, setColors] = useState<string[]>([]);
   const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
@@ -80,13 +82,13 @@ export const ColorExtractorTool: React.FC<ColorExtractorToolProps> = ({ onGoToBr
         <ToolsNav />
         <div className="inline-flex items-center space-x-2 px-4 py-2 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-300 text-xs font-semibold">
           <Sparkles className="w-4 h-4" />
-          <span>Outils Gratuits Hadara Studio</span>
+          <span>{t('common.freeToolsBadge')}</span>
         </div>
         <h1 className="text-2xl sm:text-5xl font-serif font-extrabold text-slate-100">
-          Extracteur de <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-amber-600">Couleurs Palette</span>
+          {t('colorExtractor.titlePrefix')} <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-amber-600">{t('colorExtractor.titleHighlight')}</span>
         </h1>
         <p className="text-slate-400 text-sm max-w-2xl mx-auto">
-          Importez un logo, une image ou une maquette pour en extraire instantanément la palette de couleurs dominantes.
+          {t('colorExtractor.subtitle')}
         </p>
       </motion.div>
 
@@ -98,20 +100,20 @@ export const ColorExtractorTool: React.FC<ColorExtractorToolProps> = ({ onGoToBr
           className="border-2 border-dashed border-slate-700 hover:border-amber-500/50 rounded-2xl p-12 text-center cursor-pointer transition-colors flex flex-col items-center justify-center min-h-[280px] bg-slate-900/50"
         >
           <Upload className="w-12 h-12 text-slate-500 mb-4" />
-          <h3 className="text-lg font-bold text-slate-200 mb-2">Glissez une image ou cliquez pour choisir</h3>
-          <p className="text-sm text-slate-400">JPG, PNG, WebP, SVG</p>
+          <h3 className="text-lg font-bold text-slate-200 mb-2">{t('colorExtractor.dropzoneTitle')}</h3>
+          <p className="text-sm text-slate-400">{t('colorExtractor.dropzoneFormats')}</p>
         </div>
       ) : (
         <div className="space-y-8">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
             <div className="rounded-2xl overflow-hidden border border-slate-800 bg-slate-950 flex items-center justify-center p-4">
-              <img src={image} alt="Aperçu" className="max-w-full max-h-[300px] object-contain rounded-xl" />
+              <img src={image} alt={t('colorExtractor.previewAlt')} className="max-w-full max-h-[300px] object-contain rounded-xl" />
             </div>
 
             <div className="space-y-4">
               <h3 className="text-lg font-bold text-slate-200 flex items-center gap-2">
                 <Palette className="w-5 h-5 text-amber-400" />
-                Palette extraite ({colors.length} couleurs)
+                {t('colorExtractor.extractedPalette', { count: colors.length })}
               </h3>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                 {colors.map((hex, index) => (
@@ -136,7 +138,7 @@ export const ColorExtractorTool: React.FC<ColorExtractorToolProps> = ({ onGoToBr
                 onClick={() => { setImage(null); setColors([]); }}
                 className="text-xs text-slate-400 hover:text-slate-200 underline pt-2"
               >
-                Changer d'image
+                {t('colorExtractor.changeImage')}
               </button>
             </div>
           </div>
@@ -146,11 +148,11 @@ export const ColorExtractorTool: React.FC<ColorExtractorToolProps> = ({ onGoToBr
       <input ref={fileInputRef} type="file" className="hidden" accept="image/*" onChange={(e) => e.target.files?.[0] && handleFile(e.target.files[0])} />
 
       <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="max-w-3xl mx-auto text-center p-6 sm:p-12 rounded-[2rem] bg-gradient-to-br from-[#335A79] to-[#184260] border border-blue-400/20 shadow-2xl">
-        <h3 className="text-xl sm:text-2xl font-serif font-bold text-white mb-3">Besoin d'une charte graphique professionnelle ?</h3>
-        <p className="text-blue-100/80 mb-6 text-sm">Harmonie des couleurs, typographies, règles de marque — confiez votre charte au Studio Hadara.</p>
+        <h3 className="text-xl sm:text-2xl font-serif font-bold text-white mb-3">{t('colorExtractor.ctaTitle')}</h3>
+        <p className="text-blue-100/80 mb-6 text-sm">{t('colorExtractor.ctaSubtitle')}</p>
         <button onClick={onGoToBrief} className="w-full sm:w-auto px-8 py-4 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold rounded-2xl flex items-center justify-center gap-3 mx-auto transition-all active:scale-95">
           <Sparkles className="w-5 h-5" />
-          <span>Créer mon Brief</span>
+          <span>{t('common.createBrief')}</span>
         </button>
       </motion.div>
     </div>

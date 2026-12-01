@@ -3,6 +3,7 @@ import json
 from django.core.mail import EmailMultiAlternatives
 from django.template.loader import render_to_string
 from django.utils.html import strip_tags
+from django.utils.translation import gettext as _
 from django.http import HttpResponse
 from rest_framework import viewsets, status
 from rest_framework.decorators import api_view, action, permission_classes
@@ -37,35 +38,41 @@ def send_status_email(brief, old_status, new_status):
     if old_status == new_status or not brief.email:
         return
         
-    subject = f"[Hadara Studio] Mise à jour de votre projet : {brief.main_title}"
+    subject = _("[Hadara Studio] Mise à jour de votre projet : %(title)s") % {"title": brief.main_title}
     
     # Text message based on status
     status_msg = ""
     if new_status == 'devis_envoye':
-        status_msg = "Votre devis a été généré et est disponible sur votre espace client."
+        status_msg = _("Votre devis a été généré et est disponible sur votre espace client.")
     elif new_status == 'acompte_recu':
-        status_msg = "Nous avons bien reçu votre acompte de démarrage. L'équipe commence la création."
+        status_msg = _("Nous avons bien reçu votre acompte de démarrage. L'équipe commence la création.")
     elif new_status == 'en_creation':
-        status_msg = "Votre projet est actuellement en cours de création par notre équipe."
+        status_msg = _("Votre projet est actuellement en cours de création par notre équipe.")
     elif new_status == 'validation':
-        status_msg = "Une première version de votre projet est prête. Veuillez vous connecter pour la valider."
+        status_msg = _("Une première version de votre projet est prête. Veuillez vous connecter pour la valider.")
     elif new_status == 'termine':
-        status_msg = "Félicitations, votre projet est terminé et vos fichiers finaux (HD) sont disponibles au téléchargement."
+        status_msg = _("Félicitations, votre projet est terminé et vos fichiers finaux (HD) sont disponibles au téléchargement.")
     
     if not status_msg:
         return
         
+    greeting = _("Bonjour %(name)s,") % {"name": brief.client_name}
+    current_status_label = _("Statut actuel :")
+    details_prompt = _("Consultez votre espace client pour plus de détails et pour télécharger votre devis PDF :")
+    cta_label = _("Accéder à mon espace")
+    team_signature = _("L'équipe Hadara Studio.")
+
     html_content = f"""
     <html>
         <body style="font-family: Arial, sans-serif; color: #333;">
-            <h2 style="color: #FBBF24;">Bonjour {brief.client_name},</h2>
+            <h2 style="color: #FBBF24;">{greeting}</h2>
             <p>{status_msg}</p>
-            <p><strong>Statut actuel :</strong> {new_status.replace('_', ' ').title()}</p>
+            <p><strong>{current_status_label}</strong> {new_status.replace('_', ' ').title()}</p>
             <br/>
-            <p>Consultez votre espace client pour plus de détails et pour télécharger votre devis PDF :</p>
-            <p><a href="{os.getenv('FRONTEND_URL', 'https://hadara-design.com')}" style="padding: 10px 20px; background-color: #FBBF24; color: #000; text-decoration: none; border-radius: 5px; font-weight: bold;">Accéder à mon espace</a></p>
+            <p>{details_prompt}</p>
+            <p><a href="{os.getenv('FRONTEND_URL', 'https://hadara-design.com')}" style="padding: 10px 20px; background-color: #FBBF24; color: #000; text-decoration: none; border-radius: 5px; font-weight: bold;">{cta_label}</a></p>
             <br/><br/>
-            <p>L'équipe Hadara Studio.</p>
+            <p>{team_signature}</p>
         </body>
     </html>
     """
@@ -103,7 +110,7 @@ class BriefViewSet(viewsets.ModelViewSet):
 
     def update(self, request, *args, **kwargs):
         if not verify_admin_token(request):
-            return Response({"error": "Non autorisé"}, status=status.HTTP_401_UNAUTHORIZED)
+            return Response({"error": _("Non autorisé")}, status=status.HTTP_401_UNAUTHORIZED)
         instance = self.get_object()
         old_status = instance.status
         kwargs['partial'] = True
@@ -115,7 +122,7 @@ class BriefViewSet(viewsets.ModelViewSet):
 
     def partial_update(self, request, *args, **kwargs):
         if not verify_admin_token(request):
-            return Response({"error": "Non autorisé"}, status=status.HTTP_401_UNAUTHORIZED)
+            return Response({"error": _("Non autorisé")}, status=status.HTTP_401_UNAUTHORIZED)
         instance = self.get_object()
         old_status = instance.status
         response = super().partial_update(request, *args, **kwargs)
@@ -134,7 +141,7 @@ class BriefViewSet(viewsets.ModelViewSet):
 
     def destroy(self, request, *args, **kwargs):
         if not verify_admin_token(request):
-            return Response({"error": "Non autorisé"}, status=status.HTTP_401_UNAUTHORIZED)
+            return Response({"error": _("Non autorisé")}, status=status.HTTP_401_UNAUTHORIZED)
         return super().destroy(request, *args, **kwargs)
 
     def create(self, request, *args, **kwargs):
@@ -175,31 +182,31 @@ class BriefViewSet(viewsets.ModelViewSet):
                         # Extraction des données
                         dossier = data.get('id', 'N/A')
                         client = data.get('clientName', 'N/A')
-                        orga = data.get('organization') or 'Particulier'
+                        orga = data.get('organization') or _('Particulier')
                         wa_num = data.get('whatsapp', 'N/A')
                         projet = data.get('projectType', 'N/A')
                         format_tech = data.get('technicalFormat', '')
                         evenement = data.get('contextDescription', 'N/A')[:50] + "..."
                         livraison = data.get('desiredDeliveryDate', 'N/A')
                         budget = data.get('budgetRange', 'N/A')
-                        urgence = "Haute" if data.get('criticalDeadline') else "Normale"
+                        urgence = _("Haute") if data.get('criticalDeadline') else _("Normale")
                         
                         # Message propre sans markdown ni emojis cassés
                         titre = data.get('mainTitle', 'N/A')
-                        msg  = f"NOUVEAU BRIEF RECU\n"
+                        msg  = f"{_('NOUVEAU BRIEF RECU')}\n"
                         msg += f"{'─' * 30}\n"
-                        msg += f"N° Dossier      : {dossier}\n"
-                        msg += f"Client          : {client} ({orga})\n"
-                        msg += f"WhatsApp        : {wa_num}\n"
-                        msg += f"Type de projet  : {projet.capitalize()}\n"
-                        msg += f"Intitule        : {titre}\n"
-                        msg += f"Format          : {format_tech}\n"
-                        msg += f"Budget          : {budget}\n"
-                        msg += f"Livraison       : {livraison}\n"
-                        msg += f"Urgence         : {urgence}\n"
+                        msg += f"{_('N° Dossier')}      : {dossier}\n"
+                        msg += f"{_('Client')}          : {client} ({orga})\n"
+                        msg += f"{_('WhatsApp')}        : {wa_num}\n"
+                        msg += f"{_('Type de projet')}  : {projet.capitalize()}\n"
+                        msg += f"{_('Intitule')}        : {titre}\n"
+                        msg += f"{_('Format')}          : {format_tech}\n"
+                        msg += f"{_('Budget')}          : {budget}\n"
+                        msg += f"{_('Livraison')}       : {livraison}\n"
+                        msg += f"{_('Urgence')}         : {urgence}\n"
                         msg += f"{'─' * 30}\n"
                         frontend_url = os.getenv("FRONTEND_URL", "https://mrniass.dynv6.net").rstrip('/')
-                        msg += f"Ouvrir : {frontend_url}/admin"
+                        msg += f"{_('Ouvrir')} : {frontend_url}/admin"
                         
                         url = f"https://api.telegram.org/bot{token}/sendMessage"
                         payload = {
@@ -233,18 +240,25 @@ class BriefViewSet(viewsets.ModelViewSet):
             client_email = response.data.get('email')
             if client_email:
                 try:
-                    subject = "[Hadara Studio] Confirmation de réception de votre brief"
+                    subject = _("[Hadara Studio] Confirmation de réception de votre brief")
+                    greeting = _("Bonjour %(name)s,") % {"name": response.data.get('clientName')}
+                    confirm_line = _("Nous vous confirmons la bonne réception de votre demande (Projet: %(title)s).") % {"title": response.data.get('mainTitle', '')}
+                    review_line = _("Notre équipe va l'étudier avec attention. Vous recevrez très prochainement une estimation ou un devis détaillé.")
+                    track_line = _("Vous pouvez suivre l'avancement de votre projet depuis votre espace client :")
+                    cta_label = _("Mon espace projet")
+                    team_signature = _("L'équipe Hadara Studio.")
+
                     html_content = f"""
                     <html>
                         <body style="font-family: Arial, sans-serif; color: #333;">
-                            <h2 style="color: #FBBF24;">Bonjour {response.data.get('clientName')},</h2>
-                            <p>Nous vous confirmons la bonne réception de votre demande (Projet: {response.data.get('mainTitle', '')}).</p>
-                            <p>Notre équipe va l'étudier avec attention. Vous recevrez très prochainement une estimation ou un devis détaillé.</p>
+                            <h2 style="color: #FBBF24;">{greeting}</h2>
+                            <p>{confirm_line}</p>
+                            <p>{review_line}</p>
                             <br/>
-                            <p>Vous pouvez suivre l'avancement de votre projet depuis votre espace client :</p>
-                            <p><a href="{os.getenv('FRONTEND_URL', 'https://hadara-design.com')}" style="padding: 10px 20px; background-color: #FBBF24; color: #000; text-decoration: none; border-radius: 5px; font-weight: bold;">Mon espace projet</a></p>
+                            <p>{track_line}</p>
+                            <p><a href="{os.getenv('FRONTEND_URL', 'https://hadara-design.com')}" style="padding: 10px 20px; background-color: #FBBF24; color: #000; text-decoration: none; border-radius: 5px; font-weight: bold;">{cta_label}</a></p>
                             <br/><br/>
-                            <p>L'équipe Hadara Studio.</p>
+                            <p>{team_signature}</p>
                         </body>
                     </html>
                     """
@@ -266,7 +280,7 @@ def chat_api_view(request):
     try:
         messages = request.data.get('messages', [])
         if not messages:
-            return Response({'error': 'Messages missing'}, status=status.HTTP_400_BAD_REQUEST)
+            return Response({'error': _('Messages missing')}, status=status.HTTP_400_BAD_REQUEST)
         
         from hadara_ai.services.compatibility import chat as chat_with_assistant
         response_text = chat_with_assistant(messages)
@@ -281,7 +295,7 @@ def ocr_correct_api_view(request):
     try:
         raw_text = request.data.get('text', '')
         if not raw_text:
-            return Response({'error': 'Texte manquant'}, status=status.HTTP_400_BAD_REQUEST)
+            return Response({'error': _('Texte manquant')}, status=status.HTTP_400_BAD_REQUEST)
         
         from hadara_ai.services.compatibility import correct_ocr as correct_ocr_text
         corrected_text = correct_ocr_text(raw_text)
@@ -296,18 +310,18 @@ class PortfolioItemViewSet(viewsets.ModelViewSet):
 
     def create(self, request, *args, **kwargs):
         if not verify_admin_token(request):
-            return Response({"error": "Non autorisé"}, status=status.HTTP_401_UNAUTHORIZED)
+            return Response({"error": _("Non autorisé")}, status=status.HTTP_401_UNAUTHORIZED)
         return super().create(request, *args, **kwargs)
 
     def update(self, request, *args, **kwargs):
         if not verify_admin_token(request):
-            return Response({"error": "Non autorisé"}, status=status.HTTP_401_UNAUTHORIZED)
+            return Response({"error": _("Non autorisé")}, status=status.HTTP_401_UNAUTHORIZED)
         kwargs['partial'] = True
         return super().update(request, *args, **kwargs)
 
     def destroy(self, request, *args, **kwargs):
         if not verify_admin_token(request):
-            return Response({"error": "Non autorisé"}, status=status.HTTP_401_UNAUTHORIZED)
+            return Response({"error": _("Non autorisé")}, status=status.HTTP_401_UNAUTHORIZED)
         return super().destroy(request, *args, **kwargs)
 
 class StoreProductViewSet(viewsets.ModelViewSet):
@@ -316,23 +330,23 @@ class StoreProductViewSet(viewsets.ModelViewSet):
 
     def create(self, request, *args, **kwargs):
         if not verify_admin_token(request):
-            return Response({"error": "Non autorisé"}, status=status.HTTP_401_UNAUTHORIZED)
+            return Response({"error": _("Non autorisé")}, status=status.HTTP_401_UNAUTHORIZED)
         return super().create(request, *args, **kwargs)
 
     def update(self, request, *args, **kwargs):
         if not verify_admin_token(request):
-            return Response({"error": "Non autorisé"}, status=status.HTTP_401_UNAUTHORIZED)
+            return Response({"error": _("Non autorisé")}, status=status.HTTP_401_UNAUTHORIZED)
         kwargs['partial'] = True
         return super().update(request, *args, **kwargs)
 
     def partial_update(self, request, *args, **kwargs):
         if not verify_admin_token(request):
-            return Response({"error": "Non autorisé"}, status=status.HTTP_401_UNAUTHORIZED)
+            return Response({"error": _("Non autorisé")}, status=status.HTTP_401_UNAUTHORIZED)
         return super().partial_update(request, *args, **kwargs)
 
     def destroy(self, request, *args, **kwargs):
         if not verify_admin_token(request):
-            return Response({"error": "Non autorisé"}, status=status.HTTP_401_UNAUTHORIZED)
+            return Response({"error": _("Non autorisé")}, status=status.HTTP_401_UNAUTHORIZED)
         return super().destroy(request, *args, **kwargs)
 
 
@@ -381,7 +395,7 @@ class BillingDocumentViewSet(viewsets.ModelViewSet):
     def stats(self, request):
         """Dashboard financier : CA facturé, encaissé, restant, impayés, en retard."""
         if not getattr(request, 'is_admin', False):
-            return Response({"error": "Seul l'administrateur peut voir les statistiques."}, status=403)
+            return Response({"error": _("Seul l'administrateur peut voir les statistiques.")}, status=403)
             
         # Ne considérer que les factures et avoirs valides (pas proforma, pas annulés)
         docs = BillingDocument.objects.exclude(payment_status='annule').exclude(doc_type='proforma')
@@ -460,7 +474,7 @@ class PaymentViewSet(viewsets.ModelViewSet):
         amount = serializer.validated_data.get('amount')
         if billing_doc:
             if amount > billing_doc.balance_due:
-                raise serializers.ValidationError('Payment amount exceeds outstanding balance.')
+                raise serializers.ValidationError(_('Payment amount exceeds outstanding balance.'))
         serializer.save()
         # refresh_payment_state is called automatically in Payment.save()
 

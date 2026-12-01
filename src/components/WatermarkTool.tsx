@@ -1,6 +1,7 @@
 import React, { useState, useRef, useCallback } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Upload, Download, Sliders, Type, Image as ImageIcon, Sparkles, Trash2, AlignLeft, AlignCenter, AlignRight } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+import { motion } from 'framer-motion';
+import { Upload, Download, Sliders, Sparkles, Trash2 } from 'lucide-react';
 import { ToolsNav } from './ToolsNav';
 
 interface WatermarkToolProps {
@@ -10,6 +11,7 @@ interface WatermarkToolProps {
 type Position = 'top-left' | 'top-center' | 'top-right' | 'center' | 'bottom-left' | 'bottom-center' | 'bottom-right';
 
 export const WatermarkTool: React.FC<WatermarkToolProps> = ({ onGoToBrief }) => {
+  const { t } = useTranslation('tools');
   const [image, setImage] = useState<string | null>(null);
   const [watermarkText, setWatermarkText] = useState('© Hadara Studio');
   const [fontSize, setFontSize] = useState(36);
@@ -102,13 +104,13 @@ export const WatermarkTool: React.FC<WatermarkToolProps> = ({ onGoToBrief }) => 
         <ToolsNav />
         <div className="inline-flex items-center space-x-2 px-4 py-2 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-300 text-xs font-semibold">
           <Sparkles className="w-4 h-4" />
-          <span>Outils Gratuits Hadara Studio</span>
+          <span>{t('common.freeToolsBadge')}</span>
         </div>
         <h1 className="text-2xl sm:text-5xl font-serif font-extrabold text-slate-100">
-          Ajout de <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-amber-600">Filigrane</span>
+          {t('watermark.titlePrefix')} <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-amber-600">{t('watermark.titleHighlight')}</span>
         </h1>
         <p className="text-slate-400 text-sm max-w-2xl mx-auto">
-          Protégez vos maquettes et livrables avec un filigrane personnalisé. Ajoutez votre nom, site web ou copyright.
+          {t('watermark.subtitle')}
         </p>
       </motion.div>
 
@@ -123,18 +125,18 @@ export const WatermarkTool: React.FC<WatermarkToolProps> = ({ onGoToBrief }) => 
               className="border-2 border-dashed border-slate-700 hover:border-amber-500/50 rounded-2xl p-10 text-center cursor-pointer transition-colors flex flex-col items-center justify-center min-h-[280px] bg-slate-900/50"
             >
               <Upload className="w-10 h-10 text-slate-500 mb-3" />
-              <h3 className="text-base font-bold text-slate-200 mb-1">Glissez ou cliquez pour charger</h3>
-              <p className="text-xs text-slate-400">JPG, PNG, WebP</p>
+              <h3 className="text-base font-bold text-slate-200 mb-1">{t('watermark.dropzoneTitle')}</h3>
+              <p className="text-xs text-slate-400">{t('watermark.dropzoneFormats')}</p>
             </div>
           ) : (
             <div className="space-y-3">
               <div className="relative rounded-2xl overflow-hidden border border-slate-800 bg-slate-950">
-                {previewUrl && <img src={previewUrl} alt="Aperçu" className="w-full h-auto object-contain max-h-[400px]" />}
+                {previewUrl && <img src={previewUrl} alt={t('watermark.previewAlt')} className="w-full h-auto object-contain max-h-[400px]" />}
               </div>
               <div className="flex gap-2">
                 <button onClick={handleDownload} className="flex-1 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm flex items-center justify-center gap-2 transition-all active:scale-95">
                   <Download className="w-4 h-4" />
-                  Télécharger
+                  {t('common:actions.download')}
                 </button>
                 <button onClick={() => { setImage(null); setPreviewUrl(null); }} className="p-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-rose-400 transition-colors">
                   <Trash2 className="w-4 h-4" />
@@ -149,35 +151,35 @@ export const WatermarkTool: React.FC<WatermarkToolProps> = ({ onGoToBrief }) => 
         <div className="space-y-5 p-5 rounded-2xl bg-slate-900/60 border border-slate-800">
           <div className="flex items-center gap-2 text-amber-400 font-bold text-sm">
             <Sliders className="w-4 h-4" />
-            <span>Paramètres du filigrane</span>
+            <span>{t('watermark.settingsTitle')}</span>
           </div>
 
           <div className="space-y-2">
-            <label className="text-xs font-bold text-slate-400 uppercase">Texte</label>
+            <label className="text-xs font-bold text-slate-400 uppercase">{t('watermark.textLabel')}</label>
             <input
               type="text"
               value={watermarkText}
               onChange={e => setWatermarkText(e.target.value)}
               className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-slate-100 focus:outline-none focus:border-amber-400"
-              placeholder="Votre texte..."
+              placeholder={t('watermark.textPlaceholder')}
             />
           </div>
 
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
-              <label className="text-xs font-bold text-slate-400 uppercase">Taille ({fontSize}px)</label>
+              <label className="text-xs font-bold text-slate-400 uppercase">{t('watermark.sizeLabel', { size: fontSize })}</label>
               <input type="range" min={12} max={120} value={fontSize} onChange={e => setFontSize(+e.target.value)}
                 className="w-full accent-amber-400" />
             </div>
             <div className="space-y-2">
-              <label className="text-xs font-bold text-slate-400 uppercase">Opacité ({opacity}%)</label>
+              <label className="text-xs font-bold text-slate-400 uppercase">{t('watermark.opacityLabel', { opacity })}</label>
               <input type="range" min={5} max={100} value={opacity} onChange={e => setOpacity(+e.target.value)}
                 className="w-full accent-amber-400" />
             </div>
           </div>
 
           <div className="space-y-2">
-            <label className="text-xs font-bold text-slate-400 uppercase">Couleur</label>
+            <label className="text-xs font-bold text-slate-400 uppercase">{t('watermark.colorLabel')}</label>
             <div className="flex items-center gap-3">
               <input type="color" value={color} onChange={e => setColor(e.target.value)}
                 className="w-12 h-10 rounded-lg border border-slate-700 cursor-pointer bg-slate-800" />
@@ -186,7 +188,7 @@ export const WatermarkTool: React.FC<WatermarkToolProps> = ({ onGoToBrief }) => 
           </div>
 
           <div className="space-y-2">
-            <label className="text-xs font-bold text-slate-400 uppercase">Position</label>
+            <label className="text-xs font-bold text-slate-400 uppercase">{t('watermark.positionLabel')}</label>
             <div className="grid grid-cols-3 gap-1.5">
               {positions.map(p => (
                 <button key={p.key} onClick={() => setPosition(p.key)}
@@ -202,7 +204,7 @@ export const WatermarkTool: React.FC<WatermarkToolProps> = ({ onGoToBrief }) => 
             disabled={!image}
             className="w-full py-3 rounded-xl font-bold text-sm bg-emerald-500 hover:bg-emerald-400 text-slate-950 disabled:opacity-40 disabled:cursor-not-allowed transition-all active:scale-95"
           >
-            Appliquer le filigrane
+            {t('watermark.applyBtn')}
           </button>
         </div>
       </div>
@@ -210,11 +212,11 @@ export const WatermarkTool: React.FC<WatermarkToolProps> = ({ onGoToBrief }) => 
       {/* CTA */}
       <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
         className="max-w-3xl mx-auto text-center p-6 sm:p-12 rounded-[2rem] bg-gradient-to-br from-[#335A79] to-[#184260] border border-blue-400/20 shadow-2xl">
-        <h3 className="text-xl sm:text-2xl font-serif font-bold text-white mb-3">Besoin d'un identité visuelle complète ?</h3>
-        <p className="text-blue-100/80 mb-6 text-sm">Confiez la création de votre logo, charte graphique et supports à Hadara Studio.</p>
+        <h3 className="text-xl sm:text-2xl font-serif font-bold text-white mb-3">{t('watermark.ctaTitle')}</h3>
+        <p className="text-blue-100/80 mb-6 text-sm">{t('watermark.ctaSubtitle')}</p>
         <button onClick={onGoToBrief} className="w-full sm:w-auto px-8 py-4 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold rounded-2xl flex items-center justify-center gap-3 mx-auto transition-all active:scale-95">
           <Sparkles className="w-5 h-5" />
-          <span>Créer mon Brief</span>
+          <span>{t('common.createBrief')}</span>
         </button>
       </motion.div>
     </div>

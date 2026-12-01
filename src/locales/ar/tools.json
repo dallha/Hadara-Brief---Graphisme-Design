@@ -1,0 +1,425 @@
+{
+  "common": {
+    "freeToolsBadge": "أدوات ستوديو حضارة المجانية",
+    "startBrief": "ابدأ موجزاً ذكياً",
+    "createBrief": "أنشئ موجزي",
+    "createBriefIntelligent": "أنشئ موجزي الذكي",
+    "startProject": "ابدأ مشروعاً",
+    "originalImage": "الصورة الأصلية",
+    "original": "الأصلية",
+    "waiting": "في انتظار المعالجة",
+    "invalidImage": "يرجى اختيار صورة صالحة (JPG، PNG)."
+  },
+  "nav": {
+    "upscale": "مكبر HD",
+    "wordcloud": "سحابة الكلمات",
+    "quote": "عرض سعر",
+    "invoice": "فاتورة",
+    "colors": "الألوان",
+    "mockup": "نماذج العرض",
+    "bgRemoval": "إزالة الخلفية",
+    "compressor": "ضاغط الصور",
+    "watermark": "علامة مائية",
+    "qrCode": "رمز QR",
+    "ocr": "استخراج النص",
+    "timer": "مؤقت الفوترة"
+  },
+  "hub": {
+    "badge": "مجموعة أدوات حضارة",
+    "titlePrefix": "أدوات",
+    "titleHighlight": "الستوديو المجانية",
+    "subtitle": "12 أداة قوية ومجانية لتسريع تصاميمك الجرافيكية وإدارة مشاريعك.",
+    "useTool": "استخدم الأداة",
+    "badges": {
+      "new": "جديد",
+      "popular": "شائع"
+    },
+    "ctaTitle": "هل لديك مشروع إبداعي تود تكليفنا به؟",
+    "ctaSubtitle": "أرسل لنا طلبك في 5 خطوات بسيطة واحصل على عرض سعر مخصص.",
+    "tools": {
+      "upscale": {
+        "name": "مكبر الصور HD (2x/4x)",
+        "description": "مستوحى من Upscayl — ارفع دقة صورك وشعاراتك إلى 2x/4x دون فقدان الوضوح."
+      },
+      "wordcloud": {
+        "name": "سحابة الكلمات",
+        "description": "حوّل نصوصك وموجزاتك إلى سحابات كلمات فنية مخصصة."
+      },
+      "quote": {
+        "name": "حاسبة عروض الأسعار",
+        "description": "قدّر ميزانية مشروعك الإبداعي فوراً حسب احتياجاتك."
+      },
+      "invoice": {
+        "name": "منشئ الفواتير (بسيط)",
+        "description": "أنشئ وصدّر فواتير احترافية بصيغة PDF بنقرة واحدة."
+      },
+      "colors": {
+        "name": "مستخرج الألوان",
+        "description": "استخرج لوحة الألوان السائدة (HEX/RGB) من أي صورة."
+      },
+      "mockup": {
+        "name": "منشئ النماذج (Mockups)",
+        "description": "اعرض لقطات شاشتك داخل إطار iPhone أو MacBook أو متصفح ويب."
+      },
+      "bgRemoval": {
+        "name": "إزالة الخلفية بالذكاء الاصطناعي",
+        "description": "احذف خلفية صورك فوراً وبخصوصية 100% محلياً في متصفحك."
+      },
+      "compressor": {
+        "name": "ضاغط الصور",
+        "description": "قلّل حجم صورك (JPG، PNG، WebP) دون فقدان الجودة."
+      },
+      "watermark": {
+        "name": "إضافة علامة مائية",
+        "description": "احمِ تصاميمك باسمك أو شعارك أو نص مخصص."
+      },
+      "qrCode": {
+        "name": "منشئ رمز QR",
+        "description": "أنشئ رموز QR مخصصة بالألوان وشعار حضارة."
+      },
+      "ocr": {
+        "name": "مستخرج النصوص (OCR)",
+        "description": "استخرج النصوص من الصور والمستندات (العربية والفرنسية)."
+      },
+      "timer": {
+        "name": "مؤقت الفوترة",
+        "description": "احسب ساعات عملك والمبلغ المستحق للفوترة تلقائياً."
+      },
+      "graphisteprint": {
+        "name": "GraphistePrint (للمطابع)",
+        "description": "منصة إدارة المطابع متعددة الفروع: طلبات QR، عروض الأسعار، تتبع الطلبات وإشعارات واتساب."
+      }
+    }
+  },
+  "bgRemoval": {
+    "titlePrefix": "إزالة خلفية الصور",
+    "titleHighlight": "بالذكاء الاصطناعي مجاناً",
+    "subtitle": "احذف خلفية أي صورة فوراً ومباشرة في متصفحك. خصوصية 100%، لا يتم إرسال أي صورة إلى خوادمنا.",
+    "dropzoneTitle": "انقر أو اسحب صورة إلى هنا",
+    "dropzoneFormats": "الصيغ المدعومة: JPG، PNG",
+    "invalidDrop": "يرجى إسقاط صورة صالحة.",
+    "processingError": "حدث خطأ أثناء المعالجة. يرجى المحاولة مرة أخرى.",
+    "result": "النتيجة",
+    "processing": "جاري المعالجة المحلية بالذكاء الاصطناعي...",
+    "actionBtn": "إزالة الخلفية بالذكاء الاصطناعي",
+    "ctaTitle": "هل تحتاج إلى تصميم احترافي بهذه الصورة؟",
+    "ctaSubtitle": "الآن بعد إزالة خلفية صورتك، استخدمها في ملصق أو شعار أو تصميم لمواقع التواصل. أوكل التصميم الجرافيكي لستوديو حضارة لنتيجة متميزة."
+  },
+  "qrCode": {
+    "titlePrefix": "منشئ",
+    "titleHighlight": "رمز QR",
+    "subtitle": "أنشئ رموز QR احترافية ومتجهية وقابلة للتخصيص لموادك التواصلية.",
+    "urlLabel": "رابط ويب أو نص",
+    "urlPlaceholder": "https://your-site.com",
+    "colorTheme": "نسق الألوان",
+    "colors": {
+      "classic": "كلاسيكي",
+      "gold": "ذهبي حضارة",
+      "night": "أزرق ليلي",
+      "emerald": "زمردي"
+    },
+    "advancedOptions": "خيارات متقدمة",
+    "includeLogo": "تضمين شعار حضارة في المنتصف",
+    "downloadPng": "تحميل (PNG)",
+    "ctaTitle": "هل تحتاج إلى بطاقة عمل مع رمز QR هذا؟",
+    "ctaSubtitle": "رمز QR رائع، لكنه على تصميم أنيق يكون أفضل. دع ستوديو حضارة يصمم بطاقات عملك أو منشوراتك أو ملصقاتك الاحترافية."
+  },
+  "ocr": {
+    "titlePrefix": "مستخرج",
+    "titleHighlight": "النصوص (OCR)",
+    "subtitle": "استخرج النص من أي صورة أو لقطة شاشة بفضل الذكاء الاصطناعي. خصوصية 100%، لا يتم إرسال أي ملف إلى السحابة.",
+    "dropzoneTitle": "انقر أو اسحب صورة إلى هنا",
+    "dropzoneFormats": "الصيغ المدعومة: JPG، PNG",
+    "analyzing": "جاري التحليل...",
+    "preparing": "جاري التحضير...",
+    "readError": "حدث خطأ أثناء قراءة النص.",
+    "aiError": "خطأ أثناء التصحيح بالذكاء الاصطناعي.",
+    "aiNetworkError": "تعذر الاتصال بخادم الذكاء الاصطناعي.",
+    "extractedText": "النص المستخرج",
+    "aiCorrectTitle": "تصحيح الأخطاء بالذكاء الاصطناعي",
+    "correcting": "جاري التصحيح...",
+    "aiCorrect": "تصحيح ذكي",
+    "copiedBang": "تم النسخ!",
+    "extractBtn": "استخراج النص",
+    "ctaTitle": "نص مستخرج لتصميم جديد؟",
+    "ctaSubtitle": "الآن وقد حصلت على هذا النص، لم لا تستخدمه في تصميم حديث واحترافي؟ أوكل إعادة تصميم مرئياتك لستوديو حضارة."
+  },
+  "invoice": {
+    "titlePrefix": "منشئ",
+    "titleHighlight": "الفواتير",
+    "subtitle": "أنشئ فواتير احترافية في بضع نقرات وصدّرها بصيغة PDF.",
+    "defaultItemName": "خدمة تصميم",
+    "currencyLabel": "العملة",
+    "taxLabel": "الضريبة (%)",
+    "printPdf": "طباعة / PDF",
+    "yourInfo": "معلوماتك",
+    "companyPlaceholder": "اسمك أو اسم شركتك",
+    "addressPlaceholder": "العنوان (اختياري)",
+    "phonePlaceholder": "رقم الهاتف",
+    "invoiceHeading": "فاتورة",
+    "invoiceDocTitle": "فاتورة",
+    "numberLabel": "رقم:",
+    "dateLabel": "التاريخ:",
+    "billedTo": "مفوترة إلى:",
+    "clientNamePlaceholder": "اسم العميل",
+    "clientAddressPlaceholder": "عنوان العميل",
+    "colDesignation": "الوصف",
+    "colQty": "الكمية",
+    "colUnitPrice": "سعر الوحدة",
+    "colUnitPriceFull": "سعر الوحدة",
+    "colTotal": "المجموع",
+    "itemPlaceholder": "الوصف...",
+    "addLine": "إضافة سطر",
+    "subtotal": "المجموع الفرعي",
+    "vat": "الضريبة ({{rate}}%)",
+    "totalTtc": "المجموع الإجمالي",
+    "footerThanks": "شكراً لثقتكم.",
+    "defaultCompany": "شركتك",
+    "defaultClient": "اسم العميل",
+    "ctaTitle": "هل تفتقر فاتورتك إلى الأناقة؟",
+    "ctaSubtitle": "التصميم الاحترافي يبعث الثقة لدى عملائك. أوكل تصميم شعارك إلى ستوديو حضارة.",
+    "ctaBtn": "إنشاء هويتي البصرية"
+  },
+  "colorExtractor": {
+    "titlePrefix": "مستخرج",
+    "titleHighlight": "لوحة الألوان",
+    "subtitle": "استورد شعاراً أو صورة أو نموذجاً لاستخراج لوحة الألوان السائدة فوراً.",
+    "dropzoneTitle": "اسحب صورة أو انقر للاختيار",
+    "dropzoneFormats": "JPG، PNG، WebP، SVG",
+    "previewAlt": "معاينة",
+    "extractedPalette": "اللوحة المستخرجة ({{count}} ألوان)",
+    "changeImage": "تغيير الصورة",
+    "ctaTitle": "هل تحتاج إلى هوية بصرية احترافية؟",
+    "ctaSubtitle": "تناغم الألوان والخطوط وقواعد العلامة التجارية — أوكل هويتك لستوديو حضارة."
+  },
+  "quoteCalculator": {
+    "titlePrefix": "حاسبة",
+    "titleHighlight": "عرض السعر السريع",
+    "subtitle": "اختر احتياجاتك للحصول على تقدير فوري لمشروعك الإبداعي.",
+    "step1": "1. اختر خدماتك",
+    "fromPrice": "ابتداءً من {{price}}",
+    "step2": "2. الخيارات والآجال",
+    "revisionsLabel": "التعديلات",
+    "revisions": {
+      "one": "تعديل واحد مشمول (عادي)",
+      "three": "3 تعديلات (+15%)",
+      "unlimited": "تعديلات غير محدودة (+30%)"
+    },
+    "deliveryLabel": "مدة التسليم",
+    "delivery": {
+      "normal": "مهلة عادية (3-5 أيام)",
+      "express": "سريع 48 ساعة (+30%)",
+      "urgent": "عاجل 24 ساعة (+60%)"
+    },
+    "sourcesLabel": "ملفات المصدر (.AI, .PSD)",
+    "sourcesBtn": "ملفات المصدر HD (+20%)",
+    "estimateTitle": "التقدير المالي الاسترشادي",
+    "disclaimer": "يتم اعتماد السعر النهائي في عرض سعر رسمي بعد إرسال الموجز.",
+    "launchBriefBtn": "ابدأ موجزي بهذا التقدير",
+    "generateDepositBtn": "إنشاء فاتورة دفعة أولى",
+    "services": {
+      "logo": "شعار وهوية بصرية",
+      "affiche": "ملصق / منشور",
+      "bache": "لافتة / Roll-up",
+      "carte": "بطاقة عمل",
+      "social": "حزمة التواصل الاجتماعي",
+      "video": "مونتاج فيديو",
+      "site": "موقع ويب تعريفي",
+      "charte": "دليل الهوية البصرية الكامل"
+    }
+  },
+  "timer": {
+    "titlePrefix": "مؤقت",
+    "titleHighlight": "الفوترة بالساعة",
+    "subtitle": "احسب وقت عملك مباشرة واحسب المبلغ المستحق للفوترة لعميلك تلقائياً.",
+    "hourlyRateLabel": "السعر بالساعة (FCFA/س)",
+    "taskPlaceholder": "اسم المهمة / المشروع...",
+    "defaultSessionName": "جلسة عمل",
+    "pause": "إيقاف مؤقت",
+    "start": "بدء",
+    "resetTitle": "إعادة ضبط",
+    "savedSessions": "الجلسات المسجلة ({{count}})",
+    "total": "المجموع: {{amount}}",
+    "perHour": "{{rate}}/س",
+    "generateInvoice": "إنشاء الفاتورة بهذه الجلسات ({{amount}})"
+  },
+  "watermark": {
+    "titlePrefix": "إضافة",
+    "titleHighlight": "علامة مائية",
+    "subtitle": "احمِ تصاميمك ومخرجاتك بعلامة مائية مخصصة. أضف اسمك أو موقعك أو حقوق النشر.",
+    "dropzoneTitle": "اسحب أو انقر للتحميل",
+    "dropzoneFormats": "JPG، PNG، WebP",
+    "previewAlt": "معاينة",
+    "settingsTitle": "إعدادات العلامة المائية",
+    "textLabel": "النص",
+    "textPlaceholder": "نصك...",
+    "sizeLabel": "الحجم ({{size}}px)",
+    "opacityLabel": "الشفافية ({{opacity}}%)",
+    "colorLabel": "اللون",
+    "positionLabel": "الموضع",
+    "applyBtn": "تطبيق العلامة المائية",
+    "ctaTitle": "هل تحتاج إلى هوية بصرية كاملة؟",
+    "ctaSubtitle": "أوكل تصميم شعارك ودليل الهوية والمواد التسويقية لستوديو حضارة."
+  },
+  "compressor": {
+    "titlePrefix": "ضاغط",
+    "titleHighlight": "الصور",
+    "subtitle": "قلّل حجم صورك للويب دون فقدان ملحوظ للجودة. حوّل إلى JPG أو PNG أو WebP.",
+    "dropzoneTitle": "اسحب صورة هنا",
+    "dropzoneFormats": "أو انقر للاختيار — JPG، PNG، WebP",
+    "settingsTitle": "الإعدادات",
+    "qualityLabel": "الجودة ({{quality}}%)",
+    "light": "خفيف",
+    "balanced": "متوازن",
+    "maxQuality": "أعلى جودة",
+    "outputFormat": "صيغة الإخراج",
+    "compressed": "مضغوطة",
+    "compressing": "جاري الضغط...",
+    "downloadFormat": "تحميل ({{format}})",
+    "units": {
+      "bytes": "{{value}} بايت",
+      "kb": "{{value}} ك.ب",
+      "mb": "{{value}} م.ب"
+    },
+    "ctaTitle": "هل يحتاج موقعك إلى صور احترافية؟",
+    "ctaSubtitle": "مرئيات HD، صور معدلة، هوية بصرية — أوكل كل شيء لستوديو حضارة.",
+    "ctaBtn": "ابدأ موجزاً"
+  },
+  "mockup": {
+    "titlePrefix": "منشئ",
+    "titleHighlight": "نماذج الأجهزة",
+    "subtitle": "ارتقِ بلقطات شاشتك عبر وضعها في إطار iPhone أو MacBook أو نافذة متصفح أنيقة.",
+    "dropzoneTitle": "اسحب لقطة شاشة هنا",
+    "dropzoneFormats": "أو انقر للاختيار — JPG، PNG، WebP",
+    "devices": {
+      "iphone": "iPhone 15 Pro",
+      "macbook": "MacBook Air",
+      "browser": "متصفح ويب"
+    },
+    "gradients": {
+      "gold": "ذهبي حضارة",
+      "night": "أزرق ليلي",
+      "emerald": "زمردي",
+      "purple": "بنفسجي داكن",
+      "neutral": "محايد"
+    },
+    "ctaTitle": "هل تحتاج إلى عرض مشروع مخصص؟",
+    "ctaSubtitle": "نصمم مرئيات عرض احترافية لعملائك وشبكات التواصل الاجتماعي."
+  },
+  "upscale": {
+    "titlePrefix": "محسّن ومكبر",
+    "titleHighlight": "الصور HD (2x/4x)",
+    "subtitle": "مستوحى من Upscayl — ارفع دقة صورك وشعاراتك إلى HD دون فقدان الوضوح مباشرة في متصفحك.",
+    "dropzoneTitle": "اسحب صورة منخفضة الدقة هنا",
+    "dropzoneFormats": "أو انقر للاختيار — JPG، PNG، WebP (شعارات، صور، نماذج)",
+    "scaleFactorLabel": "معامل التكبير",
+    "scale2x": "2x HD",
+    "scale4x": "4x Ultra HD",
+    "renderModeLabel": "وضع المعالجة",
+    "presets": {
+      "sharp": "أقصى حدة (شعارات)",
+      "balanced": "متوازن (صور)",
+      "smooth": "ناعم"
+    },
+    "sharpnessLabel": "الحدة",
+    "resultTitle": "النتيجة المكبرة ({{scale}}x HD)",
+    "processing": "جاري تحسين الحدة HD...",
+    "downloadHd": "تحميل الصورة HD ({{w}}×{{h}} px)",
+    "restartTitle": "إعادة البدء",
+    "ctaTitle": "هل يحتاج شعارك إلى تحويل متجهي احترافي؟",
+    "ctaSubtitle": "أوكل إعادة تصميم شعارك وتحويله إلى صيغة متجهية ونسخ HD لستوديو حضارة."
+  },
+  "wordCloud": {
+    "badge": "أدوات حضارة البصرية — مجاني",
+    "titlePrefix": "ورشة",
+    "titleHighlight": "Shape Cloud",
+    "subtitle": "سحابات كلمات متجهية جاهزة للطباعة. دائرة أو قلب أو نجمة أو شكلك الخاص.",
+    "emptyCanvas": "أدخل نصاً لإنشاء سحابة الكلمات.",
+    "sectionContent": "01 — المحتوى",
+    "presets": {
+      "hadara": "✨ ستوديو حضارة",
+      "tech": "🤖 الذكاء والتقنية",
+      "marketing": "🎯 التسويق"
+    },
+    "textPlaceholder": "الصق نصك أو مقالك أو موجزك…",
+    "readingMode": "وضع القراءة",
+    "freeText": "📄 نص حر",
+    "freeTextDesc": "فصل بالمسافات",
+    "nameList": "👤 قائمة أسماء",
+    "nameListDesc": "فصل بالفواصل",
+    "nameListHint": "✓ وضع الأسماء مفعل — كل إدخال بين فواصل يُعامل كاسم كامل. التكرارات تكبّر الكلمة.",
+    "removeStopWords": "حذف الكلمات الشائعة (في، من، the…)",
+    "forceLowercase": "كلها أحرف صغيرة",
+    "sectionShape": "02 — الشكل (Shape Cloud)",
+    "shapes": {
+      "rectangle": "حر",
+      "circle": "دائرة",
+      "heart": "قلب",
+      "star": "نجمة",
+      "hexagon": "سداسي",
+      "cloud": "سحابة"
+    },
+    "silhouetteImported": "✓ تم استيراد الشكل",
+    "importSilhouette": "استيراد شكلي الخاص (PNG)",
+    "sectionComposition": "03 — التكوين",
+    "density": "الكثافة",
+    "densityLevels": ["", "متباعد", "خفيف", "متوازن", "متراص", "كثيف"],
+    "densityMin": "متباعد",
+    "densityMax": "كثيف",
+    "maxWords": "أقصى عدد كلمات ({{count}})",
+    "maxFontSize": "أقصى حجم ({{size}}px)",
+    "rotationScale": "الدوران والحجم",
+    "rotations": {
+      "none": "أفقي",
+      "classic": "كلاسيكي",
+      "dynamic": "ديناميكي",
+      "random": "عشوائي"
+    },
+    "sizingSmooth": "تدرج سلس",
+    "sizingSmoothDesc": "متدرج",
+    "sizingContrast": "تباين قوي",
+    "sizingContrastDesc": "أسلوب ملصق",
+    "fontLabel": "الخط",
+    "fonts": {
+      "sans": "Modern Sans (Plus Jakarta)",
+      "serif": "Élégant Serif (Playfair)",
+      "mono": "Code Monospace",
+      "impact": "Bold Impact"
+    },
+    "sectionStyle": "04 — الأسلوب والألوان",
+    "bgModes": {
+      "dark": "🌙 خلفية داكنة",
+      "whiteColor": "☀️ خلفية بيضاء",
+      "whiteBlack": "⬛ أبيض وأسود",
+      "transparent": "✦ شفاف"
+    },
+    "computing": "جاري حساب التكوين…",
+    "statsPlaced": "تم وضع {{count}} كلمة",
+    "statsCollisions_one": "تداخل واحد ({{count}})",
+    "statsCollisions_other": "{{count}} تداخلات",
+    "statsFillRate": "{{rate}}% من الشكل مستخدم",
+    "regenerate": "إنشاء تكوين جديد (بنفس الإعدادات)",
+    "exportTitle": "تصدير التصميم",
+    "formatLabel": "الصيغة",
+    "formatHints": {
+      "svg": "SVG متجهي — نصوص قابلة للتعديل في Illustrator/Inkscape",
+      "jpg": "JPG مضغوط — خلفية بيضاء تلقائية (بدون شفافية في JPG)",
+      "png": "PNG مع شفافية — موصى به للطباعة وما بعد الإنتاج"
+    },
+    "qualityLabel": "الجودة",
+    "qualities": {
+      "standard": "قياسي (1300×900)",
+      "hd": "HD (2600×1800)",
+      "ultrahd": "Ultra HD (3900×2700)"
+    },
+    "jpgTransparentWarning": "⚠️ سيتم استبدال الخلفية الشفافة باللون الأبيض في JPG.",
+    "preparing": "جاري التحضير…",
+    "prepareFile": "تحضير الملف",
+    "iosSafariHint1": "على iPhone Safari، إذا لم يبدأ التحميل:",
+    "iosSafariOpen": "فتح الملف",
+    "iosSafariHint2": "ثم اضغط مطولاً ← حفظ.",
+    "extractedWordsTitle": "الكلمات المستخرجة — انقر للاستبعاد",
+    "ctaTitle": "هل تحتاج إلى تصميم بصري مؤثر لعلامتك؟",
+    "ctaSubtitle": "ملصقات، هويات بصرية، مواد تسويقية — أوكل كل شيء لستوديو حضارة."
+  }
+}

@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { BriefData } from '../types';
+import { formatDate } from '../i18n';
 import jsPDF from 'jspdf';
 import html2canvas from 'html2canvas';
 
@@ -9,6 +11,7 @@ interface PrintableBriefProps {
 }
 
 export const PrintableBrief: React.FC<PrintableBriefProps> = ({ brief, onClose }) => {
+  const { t } = useTranslation(['brief', 'common']);
   const [isGenerating, setIsGenerating] = useState(false);
 
   const handleDownloadPDF = async () => {
@@ -28,11 +31,14 @@ export const PrintableBrief: React.FC<PrintableBriefProps> = ({ brief, onClose }
       pdf.save(`Brief_Hadara_${brief.id}.pdf`);
     } catch (error) {
       console.error('Failed to generate PDF', error);
-      alert('Erreur lors de la génération du PDF.');
+      alert(t('brief:printable.pdfError'));
     } finally {
       setIsGenerating(false);
     }
   };
+
+  const formattedCreatedAt = formatDate(brief.createdAt, { year: 'numeric', month: '2-digit', day: '2-digit' }) || brief.createdAt;
+  const formattedDesiredDelivery = formatDate(brief.desiredDeliveryDate, { year: 'numeric', month: 'short', day: 'numeric' }) || brief.desiredDeliveryDate;
 
   return (
     <div className="fixed inset-0 z-50 bg-slate-950/90 overflow-y-auto p-4 sm:p-8">
@@ -40,8 +46,8 @@ export const PrintableBrief: React.FC<PrintableBriefProps> = ({ brief, onClose }
       {/* Control bar */}
       <div className="max-w-4xl mx-auto mb-6 flex items-center justify-between bg-slate-900 p-4 rounded-2xl border border-slate-800 text-slate-100 print:hidden">
         <div>
-          <h2 className="font-serif font-bold text-base">Fiche de Brief Imprimable</h2>
-          <p className="text-xs text-slate-400">Prêt pour l'impression ou la sauvegarde PDF</p>
+          <h2 className="font-serif font-bold text-base">{t('brief:printable.controlTitle')}</h2>
+          <p className="text-xs text-slate-400">{t('brief:printable.controlSubtitle')}</p>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
@@ -50,20 +56,20 @@ export const PrintableBrief: React.FC<PrintableBriefProps> = ({ brief, onClose }
             className="px-5 py-2 rounded-xl bg-slate-800 text-slate-100 font-bold text-xs shadow hover:bg-slate-700"
             disabled={isGenerating}
           >
-            Imprimer (Classique)
+            {t('brief:printable.printClassic')}
           </button>
           <button
             onClick={handleDownloadPDF}
             className="px-5 py-2 rounded-xl bg-amber-400 text-slate-950 font-bold text-xs shadow hover:brightness-110 flex items-center space-x-2"
             disabled={isGenerating}
           >
-            {isGenerating ? <span>Génération...</span> : <span>Télécharger en PDF</span>}
+            {isGenerating ? <span>{t('brief:printable.generating')}</span> : <span>{t('brief:printable.downloadPdf')}</span>}
           </button>
           <button
             onClick={onClose}
             className="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 font-bold text-xs hover:bg-slate-700"
           >
-            Fermer
+            {t('common:actions.close')}
           </button>
         </div>
       </div>
@@ -75,13 +81,13 @@ export const PrintableBrief: React.FC<PrintableBriefProps> = ({ brief, onClose }
         <div className="border-b-2 border-emerald-900 pb-6 flex items-start justify-between">
           <div>
             <span className="text-xs font-bold text-emerald-800 uppercase tracking-widest">
-              STUDIO DE DESIGN GRAPHIQUE HADARA
+              {t('brief:printable.studioEyebrow')}
             </span>
             <h1 className="text-2xl font-serif font-bold text-slate-900 mt-1">
-              GRAPHISTE DE LA HADARA — DOSSIER DE BRIEF
+              {t('brief:printable.docTitle')}
             </h1>
             <p className="text-xs text-slate-600">
-              Affiches, Bâches, Banderoles, Flyers & Identités Visuelles
+              {t('brief:printable.docSubtitle')}
             </p>
           </div>
 
@@ -90,7 +96,7 @@ export const PrintableBrief: React.FC<PrintableBriefProps> = ({ brief, onClose }
               {brief.id}
             </span>
             <p className="text-[11px] text-slate-700 mt-1">
-              Date : {new Date(brief.createdAt).toLocaleDateString('fr-FR')}
+              {t('brief:printable.dateLabel', { date: formattedCreatedAt })}
             </p>
           </div>
         </div>
@@ -99,21 +105,21 @@ export const PrintableBrief: React.FC<PrintableBriefProps> = ({ brief, onClose }
         <div className="grid grid-cols-2 gap-6 text-xs">
           
           <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-            <p className="font-bold text-emerald-900 uppercase text-[10px]">1. Informations Client</p>
+            <p className="font-bold text-emerald-900 uppercase text-[10px]">{t('brief:printable.section1')}</p>
             <p className="font-bold text-sm text-slate-900">{brief.clientName}</p>
-            <p className="text-slate-700">Organisation : {brief.organization || 'Particulier'}</p>
-            <p className="text-slate-700">WhatsApp : {brief.whatsapp}</p>
-            <p className="text-slate-700">Email : {brief.email || 'N/A'}</p>
-            <p className="text-slate-700">Ville : {brief.cityCountry}</p>
+            <p className="text-slate-700">{t('brief:printable.orgLabel', { org: brief.organization || t('brief:confirmation.individual') })}</p>
+            <p className="text-slate-700">{t('brief:printable.whatsappLabel', { whatsapp: brief.whatsapp })}</p>
+            <p className="text-slate-700">{t('brief:printable.emailLabel', { email: brief.email || 'N/A' })}</p>
+            <p className="text-slate-700">{t('brief:printable.cityLabel', { city: brief.cityCountry })}</p>
           </div>
 
           <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-            <p className="font-bold text-emerald-900 uppercase text-[10px]">2. Livrable & Format Technique</p>
+            <p className="font-bold text-emerald-900 uppercase text-[10px]">{t('brief:printable.section2')}</p>
             <p className="font-bold text-sm text-amber-800 uppercase">{brief.projectType}</p>
-            <p className="text-slate-700">Format : {brief.technicalFormat}</p>
-            <p className="text-slate-700">Dimensions : {brief.customDimensions || 'Standard'}</p>
-            <p className="text-slate-700">Usage : {brief.usageType.toUpperCase()}</p>
-            <p className="text-slate-700">Budget prévu : {brief.budgetRange}</p>
+            <p className="text-slate-700">{t('brief:printable.formatLabel', { format: brief.technicalFormat })}</p>
+            <p className="text-slate-700">{t('brief:printable.dimensionsLabel', { dimensions: brief.customDimensions || t('brief:printable.standard') })}</p>
+            <p className="text-slate-700">{t('brief:printable.usageLabel', { usage: brief.usageType.toUpperCase() })}</p>
+            <p className="text-slate-700">{t('brief:printable.budgetLabel', { budget: brief.budgetRange })}</p>
           </div>
 
         </div>
@@ -121,20 +127,20 @@ export const PrintableBrief: React.FC<PrintableBriefProps> = ({ brief, onClose }
         {/* Context & Objective */}
         <div className="space-y-3 text-xs">
           <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-            <p className="font-bold text-emerald-900 uppercase text-[10px]">3. Contexte & Objectif</p>
+            <p className="font-bold text-emerald-900 uppercase text-[10px]">{t('brief:printable.section3')}</p>
             <p className="text-slate-800">{brief.contextDescription}</p>
-            <p className="font-semibold text-slate-900 mt-1">Objectif principal : {brief.primaryObjective}</p>
+            <p className="font-semibold text-slate-900 mt-1">{t('brief:printable.primaryObjectiveLabel', { objective: brief.primaryObjective })}</p>
           </div>
 
           <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-            <p className="font-bold text-emerald-900 uppercase text-[10px]">4. Cible & Public Visé</p>
-            <p className="text-slate-800">Public : {brief.targetAudienceChips.join(', ')}</p>
+            <p className="font-bold text-emerald-900 uppercase text-[10px]">{t('brief:printable.section4')}</p>
+            <p className="text-slate-800">{t('brief:printable.audienceLabel', { chips: brief.targetAudienceChips.join(', ') })}</p>
             <p className="text-slate-700">{brief.targetAudience}</p>
           </div>
 
           {/* Full Text Content */}
           <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
-            <p className="font-bold text-emerald-900 uppercase text-[10px]">5. Titre & Texte Brut à Figer sur le Visuel</p>
+            <p className="font-bold text-emerald-900 uppercase text-[10px]">{t('brief:printable.section5')}</p>
             <p className="font-bold text-base text-slate-900">"{brief.mainTitle}"</p>
             <p className="font-mono text-xs text-slate-800 whitespace-pre-wrap bg-white p-3 rounded border border-slate-300">
               {brief.fullTextContent}
@@ -144,28 +150,28 @@ export const PrintableBrief: React.FC<PrintableBriefProps> = ({ brief, onClose }
           {/* Style & Colors */}
           <div className="grid grid-cols-2 gap-4">
             <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-              <p className="font-bold text-emerald-900 uppercase text-[10px]">6. Style & Direction Graphique</p>
-              <p className="text-slate-800">Styles : {brief.stylePreferences.join(', ')}</p>
-              <p className="text-slate-800">Couleurs préférées : {brief.preferredColors}</p>
-              <p className="text-slate-800">Couleurs à éviter : {brief.avoidColors}</p>
+              <p className="font-bold text-emerald-900 uppercase text-[10px]">{t('brief:printable.section6')}</p>
+              <p className="text-slate-800">{t('brief:printable.stylesLabel', { styles: brief.stylePreferences.join(', ') })}</p>
+              <p className="text-slate-800">{t('brief:printable.preferredColorsLabel', { colors: brief.preferredColors })}</p>
+              <p className="text-slate-800">{t('brief:printable.avoidColorsLabel', { colors: brief.avoidColors })}</p>
             </div>
 
             <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-              <p className="font-bold text-emerald-900 uppercase text-[10px]">7. Échéances & Validation</p>
-              <p className="font-bold text-slate-900">Livraison souhaitée : {brief.desiredDeliveryDate}</p>
+              <p className="font-bold text-emerald-900 uppercase text-[10px]">{t('brief:printable.section7')}</p>
+              <p className="font-bold text-slate-900">{t('brief:printable.desiredDeliveryLabel', { date: formattedDesiredDelivery })}</p>
               {brief.criticalDeadline && (
-                <p className="text-rose-700 font-semibold">Impression : {brief.criticalDeadline}</p>
+                <p className="text-rose-700 font-semibold">{t('brief:printable.criticalDeadlineLabel', { deadline: brief.criticalDeadline })}</p>
               )}
-              <p className="text-slate-600 text-[10px] pt-1">Processus d'acompte (50%) accepté : Oui</p>
+              <p className="text-slate-600 text-[10px] pt-1">{t('brief:printable.depositAccepted')}</p>
             </div>
           </div>
         </div>
 
         {/* Footer */}
         <div className="border-t border-slate-300 pt-6 text-center text-[10px] text-slate-700 space-y-1">
-          <p className="font-bold text-slate-700">GRAPHISTE DE LA HADARA — EL HADJI ABDOULAYE NIASS — DESIGN GRAPHIQUE HD</p>
-          <p>Identités Visuelles, Affiches, Flyers, Bâches Grand Format, Packages Booster & Sites Web</p>
-          <p>Dakar, Sénégal • WhatsApp : +221 77 623 27 41 | +221 76 375 63 63 • Behance : behance.net/mrniasse</p>
+          <p className="font-bold text-slate-700">{t('brief:printable.footerLine1')}</p>
+          <p>{t('brief:printable.footerLine2')}</p>
+          <p>{t('brief:printable.footerLine3')}</p>
         </div>
 
       </div>

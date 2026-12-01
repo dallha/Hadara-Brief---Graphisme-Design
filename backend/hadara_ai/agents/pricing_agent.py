@@ -4,6 +4,8 @@ import json
 import logging
 from typing import Any
 
+from django.utils.translation import gettext as _
+
 logger = logging.getLogger(__name__)
 
 PRICING_AGENT_SYSTEM_PROMPT = """Tu es le Pricing Agent d'Hadara, un conseiller commercial expert en tarification de services graphiques pour le march\u00e9 ouest-africain.
@@ -71,7 +73,7 @@ def parse_pricing_agent_response(response_content: str) -> dict[str, Any]:
         parsed = json.loads(response_content)
     except json.JSONDecodeError:
         logger.error("R\u00e9ponse Pricing Agent non-JSON: %s", response_content[:200])
-        return _get_pricing_fallback("R\u00e9ponse IA non-JSON")
+        return _get_pricing_fallback(_("Réponse IA non-JSON"))
 
     required = ["explication", "strategie_commerciale"]
     for field in required:
@@ -84,22 +86,22 @@ def parse_pricing_agent_response(response_content: str) -> dict[str, Any]:
 def _get_pricing_fallback(reason: str) -> dict[str, Any]:
     return {
         "explication": {
-            "resume": f"Analyse tarifaire indisponible ({reason}). V\u00e9rification manuelle requise.",
+            "resume": _("Analyse tarifaire indisponible (%(reason)s). Vérification manuelle requise.") % {"reason": reason},
             "niveau_complexite": "moyen",
             "facteurs": [],
-            "heures_estimees": {"min": 0, "max": 0, "justification": "Indisponible"},
+            "heures_estimees": {"min": 0, "max": 0, "justification": _("Indisponible")},
         },
         "strategie_commerciale": {
             "positionnement": "standard",
-            "argument_client": "Tarification \u00e0 d\u00e9finir manuellement",
-            "approche": "Consulter le designer",
+            "argument_client": _("Tarification à définir manuellement"),
+            "approche": _("Consulter le designer"),
             "acompte_conseille_pourcentage": 50,
-            "justification_acompte": "Standard Hadara",
+            "justification_acompte": _("Standard Hadara"),
         },
         "risques_commerciaux": [],
         "contexte_client": {
             "type_relation": "nouveau",
-            "note": "Contexte indisponible",
+            "note": _("Contexte indisponible"),
         },
         "brouillon_devis": "",
     }
@@ -108,7 +110,7 @@ def _get_pricing_fallback(reason: str) -> dict[str, Any]:
 def _get_default_field(field: str) -> Any:
     defaults = {
         "explication": {
-            "resume": "Analyse incompl\u00e8te",
+            "resume": _("Analyse incomplète"),
             "niveau_complexite": "moyen",
             "facteurs": [],
             "heures_estimees": {"min": 0, "max": 0, "justification": ""},

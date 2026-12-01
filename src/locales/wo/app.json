@@ -1,0 +1,204 @@
+{
+  "meta": {
+    "title": "Nataalkatu Hadara bi — Mbindum Nataal, Design ak Web IA"
+  },
+  "nav": {
+    "home": "Dàll",
+    "portfolio": "Liggéey yi",
+    "store": "Bitik",
+    "tools": "Jumtukaay yi",
+    "cv": "CV",
+    "client": "Topp",
+    "clientFull": "Topp Kiliyaan",
+    "newBrief": "Bëgg-bëgg bu bees",
+    "newShort": "Bees",
+    "theme": {
+      "system": "Sistem",
+      "systemDesc": "Otoo",
+      "dark": "Lëndëm",
+      "darkDesc": "Guddi",
+      "light": "Leer",
+      "lightDesc": "Bëccëg"
+    }
+  },
+  "splash": {
+    "studioHd": "Studio bu Design bu kawe HD",
+    "studioShort": "Hadara Studio HD",
+    "location": "Ndakaaru, Senegaal · Àdduna bi",
+    "imageTitle": "Bësal ngir dugg ci studio bi",
+    "imageAlt": "Nataalkatu Hadara bi ci biir studio bi",
+    "badge": "Nataalkatu Hadara bi",
+    "artistName": "El Hadji Abdoulaye Niass",
+    "tagline": "« Boole cosaanu aada ak xam-xamu jamono bu bees »",
+    "verseTranslation": "« Sama ndam ci Yàlla rekk la aju. » (Saaru Huud, aaya 88)",
+    "description": "Nataalkat bu kawe ngir seen xew-xew yu mag, seen màndarga yu bees ak seen nataal yu rëy. Xam-xam bu cosaan boole ko ak xarala bu bees ngir liggéey yuy sax ba fàww.",
+    "enterButton": "DUGG CI STUDIO BI",
+    "portfolioBehance": "Portfolio Behance"
+  },
+  "hero": {
+    "badge": "Studio bu ràññiku",
+    "titlePrefix": "Nataal yuy",
+    "typewriter": [
+      "jàpp xel yi",
+      "tëyye ci xel yi",
+      "nettali seen jaar-jaar",
+      "indi ay kiliyaan yu bees"
+    ],
+    "subtitlePrefix": "Yékkatil sa màndarga ak nataal yu kenn du fàtte, afis yu rafet ak dalu web yu bees yu",
+    "artistName": "El Hadji Abdoulaye Niass",
+    "ctaStart": "Tàmbali ab sémb",
+    "ctaPortfolio": "Xool liggéey yi",
+    "designer": {
+      "title": "Xarala ak Nataal",
+      "location": "Ndakaaru, Senegaal · Àdduna bi",
+      "quote": "« Boole cosaanu aada ak xam-xamu jamono bu bees. »",
+      "cvPro": "CV Pro"
+    },
+    "services": {
+      "eyebrow": "Li nu mën",
+      "title": "Liggéey yu rafet te méngoo ak sa bëgg-bëgg",
+      "subtitle": "Sémb bu nekk ab liggéey bu kenn mësul gis la. Nu ngi boole pexe, rafetaay ak xarala ngir yékkati sa màndarga.",
+      "branding": {
+        "badge": "Màndarga & Logo",
+        "title": "Màndargam Nataal & Xam-xamu Màndarga",
+        "desc": "Sos ay logo yu kawe, màndarga yu mat sëkk, wirgo yu ànd ak rafetaay ak mbind yu bees. Fondasioŋ bu dëgër ngir ràññiku ci sa liggéey.",
+        "priceFrom": "Tàmbali ci",
+        "cta": "Tàmbali sémb bii"
+      },
+      "visual": {
+        "eyebrow": "Jumtukaay yu rëy",
+        "title": "Jokkoo ci Nataal",
+        "desc": "Afis yu xew-xew yu kawe, téere, flyer, baas yu rëy ak nataali résoo sosiyo yu ñu defar ngir jàpp xel yi.",
+        "cta": "Jënd"
+      },
+      "booster": {
+        "title": "Paak yu Booster",
+        "desc": "Liggéey yu jàppandi ngir tàmbali gu gaaw walla xew-xew yu mag (Siyaara, Gàmmu, Ubbiteg këru liggéey) boole màndarga ak kayit yi ñu móol.",
+        "priceCustom": "Ci njëg gu ñu waxtaane",
+        "cta": "Seet"
+      },
+      "web": {
+        "title": "Dalu Web & Plateform yu IA",
+        "desc": "Defar dalu web yu bees, applikasioŋ SaaS ak plateform yu xarala bu IA dooleel ngir jëfandikukat bi am bànneex.",
+        "cta": "Tàmbali sémbu Web",
+        "previewTitle": "Design bu méngoo ak IA",
+        "previewSubtitle": "Jàppandi ci Telefon, Tablette ak Ordinateur"
+      }
+    },
+    "process": {
+      "eyebrow": "Nanu nuy liggéeye",
+      "title": "Yoonu Jënd bi",
+      "subtitle": "Liggéeyandoo bu leer te ànd ak 4 jéego yu ñu xam ngir am liggéey bu mat sëkk.",
+      "steps": [
+        {
+          "num": "01",
+          "title": "Jokkoo & Bëgg-bëgg",
+          "desc": "Jokkoo gu njëkk ak wax sa soxla ci sunu formileer bu xarañ bi."
+        },
+        {
+          "num": "02",
+          "title": "Dewi & Dëggal",
+          "desc": "Joxe njëg gi ci 24 waxtu ak waxtu wi liggéey bi di jël."
+        },
+        {
+          "num": "03",
+          "title": "Sos & Nataal",
+          "desc": "Wut xalaat, nataal ak defar ay pexe yu bees."
+        },
+        {
+          "num": "04",
+          "title": "Joxe Liggéey bi",
+          "desc": "Dëggal gi ak joxe mbooleem fisyee yi jàppandi ngir móol walla web."
+        }
+      ]
+    },
+    "ctaSection": {
+      "title": "Ndax jàppandi nga ngir rafetal sa melokaan ?",
+      "subtitle": "Feesalal ab bëgg-bëgg bu gàtt te jot ci sa dewi ci 24 waxtu.",
+      "button": "Tàmbali sama sémb"
+    }
+  },
+  "whatsapp": {
+    "defaultMessage": "Salaam El Hadji Abdoulaye Niass, dama bëggoon waxtaan ak yaw ci ab sémbu nataal / dalu web.",
+    "onlineTitle": "Nataalkat bi mi ngi ci lëkkaloo !",
+    "busyTitle": "Mi ngi ci Studio bi / Liggéey",
+    "onlineDesc": "Waxtaanal ci saa si ak Nataalkatu Hadara bi ci WhatsApp.",
+    "busyDesc": "Studio bi dafa féexagul léegi. Bàyyil sa bataaxal, dinañu la tontu.",
+    "close": "Tëj",
+    "directTitle": "Jokkoo WhatsApp ci saa si",
+    "onlineStatus": "Ci lëkkaloo • Tontu gu gaaw",
+    "busyStatus": "Ci studio bi • Tontu ginaaw bi",
+    "intro": "Ngir seen nataal, logo, baas yu rëy walla dalu web ak IA, jokkool ak studio bi :",
+    "primaryLabel": "Woote, WhatsApp ak Telegram",
+    "secondaryLabel": "WhatsApp ak Telegram",
+    "brand": "Nataalkatu Hadara bi",
+    "badgeOnline": "🟢 Ci lëkkaloo",
+    "badgeBusy": "⚪ Féexul",
+    "ariaLabel": "Jokkoo WhatsApp"
+  },
+  "chat": {
+    "welcome": "Salaam ! 👋 Man maay Mme Niass Madina, ndimbalu IA bu Studio Hadara. Naka laa la mëna dimbalee ci sa sémb ?",
+    "timeoutError": "Serwëer bi dafa yéex ci tontu. Jéemaatal.",
+    "offlineError": "Nekkoo ci internet. Seetal sa lëkkaloo.",
+    "invalidResponse": "Tontu serwëer bi baaxul",
+    "serverError": "Njumte {{status}}",
+    "genericError": "Éey, am na njumte mu am.",
+    "whatsappMessage": "Salaam MrNiass, maa ngi lay jokkoo ci dalu web bi.",
+    "assistantName": "Mme Niass Madina",
+    "online": "Ci lëkkaloo",
+    "offline": "Nekkul ci lëkkaloo",
+    "closeChat": "Tëj waxtaan wi",
+    "openChat": "Ubbi waxtaan wi",
+    "conversationLabel": "Waxtaan",
+    "retry": "Jéemaat",
+    "placeholderOnline": "Bindal sa laaj...",
+    "placeholderOffline": "Nekkoo ci lëkkaloo...",
+    "inputLabel": "Bataaxal",
+    "cancel": "Neenal",
+    "send": "Yónne",
+    "briefButton": "Bëgg-bëgg",
+    "whatsappButton": "WhatsApp"
+  },
+  "pwa": {
+    "offlineTitle": "Applikasioŋ bi jàppandi na !",
+    "updateTitle": "Yeesal am na",
+    "offlineDesc": "Hadara Studio mën na dox léegi te amul internet.",
+    "updateDesc": "Beneen sumb bu bees bu applikasioŋ bi génn na.",
+    "updateButton": "Yeesal léegi"
+  },
+  "errorBoundary": {
+    "title": "Njumte ci {{label}}",
+    "defaultLabel": "xaaj bi",
+    "retry": "Jéemaat"
+  },
+  "app": {
+    "loadingInterface": "Mi ngi yeb xët wi...",
+    "errors": {
+      "saveProduct": "Mënuñu denc jëfandikukaay bi ({{status}}).",
+      "invalidProduct": "Tontu jëfandikukaay bi baaxul.",
+      "updateProduct": "Mënuñu yeesal jëfandikukaay bi ({{status}}).",
+      "deleteProduct": "Mënuñu màbb jëfandikukaay bi ({{status}})."
+    },
+    "adminLock": {
+      "brand": "Hadara bi",
+      "subtitle": "Duggum Studio",
+      "description": "Bindal sa xamle ngir dugg ci kàngu saytu gi.",
+      "securityTitle": "Kaarange gi tàmbali na",
+      "tooManyAttempts": "Jéem yi dafa bare lool. Xaaral tuuti :",
+      "usernamePlaceholder": "Email walla turu jëfandikukat",
+      "passwordPlaceholder": "Baatu jàll bu kàng gi",
+      "hidePassword": "Nëbb",
+      "showPassword": "Wone",
+      "incorrectPassword": "Baatu jàll bi baaxul. Jéem {{attempts}}/5",
+      "unlockButton": "Ubbi kàng gi",
+      "backToSite": "Dellu ci dalu web bi"
+    },
+    "footer": {
+      "title": "Nataalkatu Hadara bi — El Hadji Abdoulaye Niass",
+      "subtitle": "Màndargam Nataal, Logo, Jokkoo, Baas yu rëy ak Defar Dalu Web",
+      "location": "Ndakaaru, Senegaal",
+      "copyright": "© {{year}} MrNiass. Mbooleem sañ-sañ yi aar nañu leen.",
+      "reservedArea": "Béréb bu ñu jagleel"
+    }
+  }
+}

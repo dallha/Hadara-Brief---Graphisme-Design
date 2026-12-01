@@ -1,4 +1,5 @@
 import React, { useState, useRef, useCallback } from 'react';
+import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import {
   Sparkles,
@@ -23,6 +24,7 @@ type ScaleFactor = 2 | 4;
 type EnhancePreset = 'sharp' | 'balanced' | 'smooth';
 
 export const UpscaleTool: React.FC<UpscaleToolProps> = ({ onGoToBrief }) => {
+  const { t } = useTranslation('tools');
   const [sourceImage, setSourceImage] = useState<string | null>(null);
   const [originalDimensions, setOriginalDimensions] = useState<{ w: number; h: number } | null>(null);
   const [upscaledDimensions, setUpscaledDimensions] = useState<{ w: number; h: number } | null>(null);
@@ -166,13 +168,13 @@ export const UpscaleTool: React.FC<UpscaleToolProps> = ({ onGoToBrief }) => {
         <ToolsNav />
         <div className="inline-flex items-center space-x-2 px-4 py-2 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-300 text-xs font-semibold">
           <Sparkles className="w-4 h-4 text-amber-400" />
-          <span>Outils Gratuits Hadara Studio</span>
+          <span>{t('common.freeToolsBadge')}</span>
         </div>
         <h1 className="text-2xl sm:text-5xl font-serif font-extrabold text-slate-100">
-          Améliorateur & <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-amber-600">Agrandisseur HD (2x/4x)</span>
+          {t('upscale.titlePrefix')} <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-amber-600">{t('upscale.titleHighlight')}</span>
         </h1>
         <p className="text-slate-400 text-sm max-w-2xl mx-auto">
-          Inspiré d'Upscayl — Augmentez la résolution de vos images et logos en HD sans perte de netteté directement dans votre navigateur.
+          {t('upscale.subtitle')}
         </p>
       </motion.div>
 
@@ -184,8 +186,8 @@ export const UpscaleTool: React.FC<UpscaleToolProps> = ({ onGoToBrief }) => {
           className="border-2 border-dashed border-slate-700 hover:border-amber-500/50 rounded-2xl p-12 text-center cursor-pointer transition-colors flex flex-col items-center justify-center min-h-[300px] bg-slate-900/50"
         >
           <Upload className="w-12 h-12 text-slate-500 mb-4" />
-          <h3 className="text-lg font-bold text-slate-200 mb-2">Glissez une image basse résolution ici</h3>
-          <p className="text-sm text-slate-400">ou cliquez pour choisir — JPG, PNG, WebP (Logos, Photos, Maquettes)</p>
+          <h3 className="text-lg font-bold text-slate-200 mb-2">{t('upscale.dropzoneTitle')}</h3>
+          <p className="text-sm text-slate-400">{t('upscale.dropzoneFormats')}</p>
         </div>
       ) : (
         <div className="space-y-6">
@@ -194,7 +196,7 @@ export const UpscaleTool: React.FC<UpscaleToolProps> = ({ onGoToBrief }) => {
             <div className="flex flex-wrap items-center justify-between gap-4">
               {/* Factor 2x / 4x */}
               <div className="space-y-1">
-                <label className="text-xs font-bold text-slate-400 uppercase block">Facteur d'agrandissement</label>
+                <label className="text-xs font-bold text-slate-400 uppercase block">{t('upscale.scaleFactorLabel')}</label>
                 <div className="flex gap-2">
                   <button
                     onClick={() => handleScaleChange(2)}
@@ -203,7 +205,7 @@ export const UpscaleTool: React.FC<UpscaleToolProps> = ({ onGoToBrief }) => {
                     }`}
                   >
                     <Zap className="w-3.5 h-3.5" />
-                    <span>2x HD</span>
+                    <span>{t('upscale.scale2x')}</span>
                   </button>
                   <button
                     onClick={() => handleScaleChange(4)}
@@ -212,14 +214,14 @@ export const UpscaleTool: React.FC<UpscaleToolProps> = ({ onGoToBrief }) => {
                     }`}
                   >
                     <Maximize2 className="w-3.5 h-3.5" />
-                    <span>4x Ultra HD</span>
+                    <span>{t('upscale.scale4x')}</span>
                   </button>
                 </div>
               </div>
 
               {/* Preset mode */}
               <div className="space-y-1">
-                <label className="text-xs font-bold text-slate-400 uppercase block">Mode de rendu</label>
+                <label className="text-xs font-bold text-slate-400 uppercase block">{t('upscale.renderModeLabel')}</label>
                 <div className="flex gap-2">
                   <button
                     onClick={() => handlePresetChange('sharp')}
@@ -227,7 +229,7 @@ export const UpscaleTool: React.FC<UpscaleToolProps> = ({ onGoToBrief }) => {
                       preset === 'sharp' ? 'bg-amber-400/20 border border-amber-400 text-amber-400' : 'bg-slate-800 text-slate-400 hover:text-slate-200'
                     }`}
                   >
-                    Netteté Max (Logos)
+                    {t('upscale.presets.sharp')}
                   </button>
                   <button
                     onClick={() => handlePresetChange('balanced')}
@@ -235,7 +237,7 @@ export const UpscaleTool: React.FC<UpscaleToolProps> = ({ onGoToBrief }) => {
                       preset === 'balanced' ? 'bg-amber-400/20 border border-amber-400 text-amber-400' : 'bg-slate-800 text-slate-400 hover:text-slate-200'
                     }`}
                   >
-                    Équilibré (Photos)
+                    {t('upscale.presets.balanced')}
                   </button>
                   <button
                     onClick={() => handlePresetChange('smooth')}
@@ -243,7 +245,7 @@ export const UpscaleTool: React.FC<UpscaleToolProps> = ({ onGoToBrief }) => {
                       preset === 'smooth' ? 'bg-amber-400/20 border border-amber-400 text-amber-400' : 'bg-slate-800 text-slate-400 hover:text-slate-200'
                     }`}
                   >
-                    Doux
+                    {t('upscale.presets.smooth')}
                   </button>
                 </div>
               </div>
@@ -252,7 +254,7 @@ export const UpscaleTool: React.FC<UpscaleToolProps> = ({ onGoToBrief }) => {
               {preset !== 'smooth' && (
                 <div className="space-y-1 w-full sm:w-48">
                   <label className="text-xs font-bold text-slate-400 uppercase flex justify-between">
-                    <span>Netteté</span>
+                    <span>{t('upscale.sharpnessLabel')}</span>
                     <span>{sharpnessAmount}%</span>
                   </label>
                   <input
@@ -273,7 +275,7 @@ export const UpscaleTool: React.FC<UpscaleToolProps> = ({ onGoToBrief }) => {
             {/* Original */}
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-slate-400 uppercase">Original</span>
+                <span className="text-xs font-bold text-slate-400 uppercase">{t('common.original')}</span>
                 {originalDimensions && (
                   <span className="text-xs font-mono text-slate-400">
                     {originalDimensions.w} × {originalDimensions.h} px
@@ -281,7 +283,7 @@ export const UpscaleTool: React.FC<UpscaleToolProps> = ({ onGoToBrief }) => {
                 )}
               </div>
               <div className="rounded-2xl overflow-hidden border border-slate-800 bg-slate-950 p-3 flex items-center justify-center min-h-[300px]">
-                <img src={sourceImage} alt="Original" className="max-w-full max-h-[350px] object-contain rounded-xl" />
+                <img src={sourceImage} alt={t('common.original')} className="max-w-full max-h-[350px] object-contain rounded-xl" />
               </div>
             </div>
 
@@ -290,7 +292,7 @@ export const UpscaleTool: React.FC<UpscaleToolProps> = ({ onGoToBrief }) => {
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-amber-400 uppercase flex items-center gap-1.5">
                   <Sparkles className="w-3.5 h-3.5" />
-                  Résultat Agrandie ({scaleFactor}x HD)
+                  {t('upscale.resultTitle', { scale: scaleFactor })}
                 </span>
                 {upscaledDimensions && (
                   <span className="text-xs font-mono text-amber-400 font-bold">
@@ -302,7 +304,7 @@ export const UpscaleTool: React.FC<UpscaleToolProps> = ({ onGoToBrief }) => {
                 {isProcessing ? (
                   <div className="flex flex-col items-center justify-center space-y-3 text-amber-400">
                     <Loader2 className="w-8 h-8 animate-spin" />
-                    <span className="text-xs font-bold">Traitement de netteté HD en cours...</span>
+                    <span className="text-xs font-bold">{t('upscale.processing')}</span>
                   </div>
                 ) : upscaledUrl ? (
                   <img src={upscaledUrl} alt="Upscaled HD" className="max-w-full max-h-[350px] object-contain rounded-xl drop-shadow-2xl" />
@@ -319,12 +321,12 @@ export const UpscaleTool: React.FC<UpscaleToolProps> = ({ onGoToBrief }) => {
               className="flex-1 py-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-amber-400/20 disabled:opacity-40 transition-all active:scale-95"
             >
               <Download className="w-4 h-4" />
-              <span>Télécharger l'image HD ({upscaledDimensions?.w}×{upscaledDimensions?.h} px)</span>
+              <span>{t('upscale.downloadHd', { w: upscaledDimensions?.w ?? 0, h: upscaledDimensions?.h ?? 0 })}</span>
             </button>
             <button
               onClick={() => { setSourceImage(null); setUpscaledUrl(null); }}
               className="p-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-rose-400 transition-colors"
-              title="Recommencer"
+              title={t('upscale.restartTitle')}
             >
               <Trash2 className="w-4 h-4" />
             </button>
@@ -336,11 +338,11 @@ export const UpscaleTool: React.FC<UpscaleToolProps> = ({ onGoToBrief }) => {
 
       {/* CTA */}
       <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="max-w-3xl mx-auto text-center p-6 sm:p-12 rounded-[2rem] bg-gradient-to-br from-[#335A79] to-[#184260] border border-blue-400/20 shadow-2xl">
-        <h3 className="text-xl sm:text-2xl font-serif font-bold text-white mb-3">Votre logo a besoin d'une vectorisation professionnelle ?</h3>
-        <p className="text-blue-100/80 mb-6 text-sm">Confiez la refonte, vectorisation et déclinaison HD de votre logo au Studio Hadara.</p>
+        <h3 className="text-xl sm:text-2xl font-serif font-bold text-white mb-3">{t('upscale.ctaTitle')}</h3>
+        <p className="text-blue-100/80 mb-6 text-sm">{t('upscale.ctaSubtitle')}</p>
         <button onClick={onGoToBrief} className="w-full sm:w-auto px-8 py-4 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold rounded-2xl flex items-center justify-center gap-3 mx-auto transition-all active:scale-95 text-sm">
           <Sparkles className="w-5 h-5" />
-          <span>Créer mon Brief Intelligent</span>
+          <span>{t('common.createBriefIntelligent')}</span>
         </button>
       </motion.div>
     </div>

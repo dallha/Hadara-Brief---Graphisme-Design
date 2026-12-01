@@ -1,25 +1,27 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { Link, useLocation } from 'react-router-dom';
 import { Wand2, QrCode, FileText, Receipt, Palette, Smartphone, Stamp, FileImage, Timer, Calculator, Cloud, Maximize2 } from 'lucide-react';
 import { cn } from '../utils/cn';
 
 export const ToolsNav: React.FC = () => {
+  const { t } = useTranslation('tools');
   const location = useLocation();
   const currentPath = location.pathname;
 
   const links = [
-    { name: "Agrandisseur HD", path: "/outils/upscale", icon: <Maximize2 className="w-4 h-4" /> },
-    { name: "Nuage Mots", path: "/outils/nuage-mots", icon: <Cloud className="w-4 h-4" /> },
-    { name: "Devis", path: "/outils/devis", icon: <Calculator className="w-4 h-4" /> },
-    { name: "Facture", path: "/outils/facture", icon: <Receipt className="w-4 h-4" /> },
-    { name: "Couleurs", path: "/outils/couleurs", icon: <Palette className="w-4 h-4" /> },
-    { name: "Mockup", path: "/outils/mockup", icon: <Smartphone className="w-4 h-4" /> },
-    { name: "Détourage", path: "/outils/detourage", icon: <Wand2 className="w-4 h-4" /> },
-    { name: "Compresseur", path: "/outils/compresseur", icon: <FileImage className="w-4 h-4" /> },
-    { name: "Filigrane", path: "/outils/filigrane", icon: <Stamp className="w-4 h-4" /> },
-    { name: "QR Code", path: "/outils/qr-code", icon: <QrCode className="w-4 h-4" /> },
-    { name: "OCR", path: "/outils/ocr", icon: <FileText className="w-4 h-4" /> },
-    { name: "Minuterie", path: "/outils/minuterie", icon: <Timer className="w-4 h-4" /> },
+    { name: t('nav.upscale'), path: "/outils/upscale", icon: <Maximize2 className="w-4 h-4" /> },
+    { name: t('nav.wordcloud'), path: "/outils/nuage-mots", icon: <Cloud className="w-4 h-4" /> },
+    { name: t('nav.quote'), path: "/outils/devis", icon: <Calculator className="w-4 h-4" /> },
+    { name: t('nav.invoice'), path: "/outils/facture", icon: <Receipt className="w-4 h-4" /> },
+    { name: t('nav.colors'), path: "/outils/couleurs", icon: <Palette className="w-4 h-4" /> },
+    { name: t('nav.mockup'), path: "/outils/mockup", icon: <Smartphone className="w-4 h-4" /> },
+    { name: t('nav.bgRemoval'), path: "/outils/detourage", icon: <Wand2 className="w-4 h-4" /> },
+    { name: t('nav.compressor'), path: "/outils/compresseur", icon: <FileImage className="w-4 h-4" /> },
+    { name: t('nav.watermark'), path: "/outils/filigrane", icon: <Stamp className="w-4 h-4" /> },
+    { name: t('nav.qrCode'), path: "/outils/qr-code", icon: <QrCode className="w-4 h-4" /> },
+    { name: t('nav.ocr'), path: "/outils/ocr", icon: <FileText className="w-4 h-4" /> },
+    { name: t('nav.timer'), path: "/outils/minuterie", icon: <Timer className="w-4 h-4" /> },
   ];
 
   return (

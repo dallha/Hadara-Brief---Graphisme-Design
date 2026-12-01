@@ -4,6 +4,7 @@ import logging
 import uuid
 from datetime import date, timedelta
 
+from django.utils.translation import gettext as _
 from rest_framework import status
 from rest_framework.decorators import api_view, permission_classes
 from rest_framework.response import Response
@@ -44,11 +45,11 @@ def _build_tool_registry() -> ToolRegistry:
     registry = ToolRegistry()
 
     tools = [
-        ("brief.get", "Lecture d'un brief", ToolPermission.READ, brief_get),
-        ("client.get", "Informations client", ToolPermission.READ, client_get),
-        ("client.history", "Historique client", ToolPermission.READ, client_history),
-        ("pricing.calculate", "Calcul tarifaire", ToolPermission.READ, pricing_calculate),
-        ("brief.analyze", "Analyse IA d'un brief", ToolPermission.READ, brief_analyze),
+        ("brief.get", _("Lecture d'un brief"), ToolPermission.READ, brief_get),
+        ("client.get", _("Informations client"), ToolPermission.READ, client_get),
+        ("client.history", _("Historique client"), ToolPermission.READ, client_history),
+        ("pricing.calculate", _("Calcul tarifaire"), ToolPermission.READ, pricing_calculate),
+        ("brief.analyze", _("Analyse IA d'un brief"), ToolPermission.READ, brief_analyze),
     ]
 
     for name, desc, perm, impl in tools:
@@ -78,13 +79,13 @@ def agent_run(request, pk=None):
         agent = AgentDefinition.objects.get(pk=pk)
     except AgentDefinition.DoesNotExist:
         return Response(
-            {"error": f"Agent introuvable: {pk}"},
+            {"error": _("Agent introuvable: %(pk)s") % {"pk": pk}},
             status=status.HTTP_404_NOT_FOUND,
         )
 
     if not agent.is_active:
         return Response(
-            {"error": f"Agent désactivé: {agent.slug}"},
+            {"error": _("Agent désactivé: %(slug)s") % {"slug": agent.slug}},
             status=status.HTTP_400_BAD_REQUEST,
         )
 
@@ -180,7 +181,7 @@ def execution_detail(request, pk):
         execution = AIExecution.objects.get(pk=pk)
     except AIExecution.DoesNotExist:
         return Response(
-            {"error": "Exécution introuvable"},
+            {"error": _("Exécution introuvable")},
             status=status.HTTP_404_NOT_FOUND,
         )
 
@@ -293,7 +294,7 @@ def brief_analyze(request, brief_id=None):
         brief_id_str = str(brief_id)
     except (TypeError, ValueError):
         return Response(
-            {"error": "ID de brief invalide"},
+            {"error": _("ID de brief invalide")},
             status=status.HTTP_400_BAD_REQUEST,
         )
 
@@ -303,7 +304,7 @@ def brief_analyze(request, brief_id=None):
     # Vérifier si c'est une erreur
     if result.get("decision_recommandee") == "ACCEPTER SOUS RÉSERVE" and result.get("score_completude") == 50:
         return Response(
-            {"error": result.get("raison_decision", "Analyse indisponible")},
+            {"error": result.get("raison_decision", _("Analyse indisponible"))},
             status=status.HTTP_503_SERVICE_UNAVAILABLE,
         )
 
@@ -359,7 +360,7 @@ def brief_pricing_agent(request, brief_id=None):
     service = PricingAgentService()
     result = service.analyze(str(brief_id))
 
-    if result.get("explication", {}).get("resume", "").endswith("indisponible"):
+    if result.get("explication", {}).get("resume", "").endswith(_("indisponible")):
         return Response(
             {"error": result["explication"]["resume"]},
             status=status.HTTP_503_SERVICE_UNAVAILABLE,
@@ -381,7 +382,7 @@ def brief_creative_assistant(request, brief_id=None):
     result = service.analyze(str(brief_id))
 
     concept = result.get("direction_artistique", {}).get("concept_directeur", "")
-    if concept == "Analyse creative indisponible":
+    if concept == _("Analyse creative indisponible"):
         return Response(
             {"error": result["direction_artistique"]["ambiance"]},
             status=status.HTTP_503_SERVICE_UNAVAILABLE,
@@ -426,7 +427,7 @@ def brief_communicate(request, brief_id=None):
         creative_result=creative_result,
     )
 
-    if result.get("messages", {}).get("whatsapp", "").startswith("[Communication indisponible"):
+    if result.get("messages", {}).get("whatsapp", "").startswith(_("[Communication indisponible")):
         return Response(
             {"error": result["messages"]["whatsapp"]},
             status=status.HTTP_503_SERVICE_UNAVAILABLE,
@@ -663,7 +664,7 @@ def health_chat_test(request):
     except ValueError as e:
         # Provider not available
         error_msg = str(e)
-        if "non disponible" in error_msg:
+        if "non disponible" in error_msg or _("non disponible") in error_msg:
             category = "PROVIDER_NOT_ACTIVE"
         else:
             category = "VALUE_ERROR"

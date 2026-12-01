@@ -35,10 +35,15 @@ const MockupTool = lazy(() => import('./components/MockupTool').then(m => ({ def
 const WordCloudTool = lazy(() => import('./components/WordCloudTool').then(m => ({ default: m.WordCloudTool })));
 const UpscaleTool = lazy(() => import('./components/UpscaleTool').then(m => ({ default: m.UpscaleTool })));
 const ToolsHub = lazy(() => import('./components/ToolsHub').then(m => ({ default: m.ToolsHub })));
+const GraphistePrintDashboard = lazy(() => import('./components/graphisteprint/GraphistePrintDashboard').then(m => ({ default: m.GraphistePrintDashboard })));
+const PublicOrderPage = lazy(() => import('./components/graphisteprint/PublicOrderPage').then(m => ({ default: m.PublicOrderPage })));
+const OrderTrackingPage = lazy(() => import('./components/graphisteprint/OrderTrackingPage').then(m => ({ default: m.OrderTrackingPage })));
 import { BriefData, BriefStatus, SamplePortfolioItem, StoreProduct } from './types';
 
 import { Lock, Eye, EyeOff, MapPin, Phone, Mail, Palette, User } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import API_BASE from './config';
+import { getLanguageHeaders } from './i18n';
 import { ErrorBoundary } from './components/ErrorBoundary';
 
 const STORE_PRODUCTS_CACHE_KEY = 'hadara_store_products';
@@ -102,9 +107,14 @@ function pathToTab(pathname: string): string {
 }
 
 export default function App() {
+  const { t, i18n } = useTranslation('app');
   const navigate = useNavigate();
   const location = useLocation();
   const activeTab = pathToTab(location.pathname);
+
+  useEffect(() => {
+    document.title = t('meta.title');
+  }, [t, i18n.language]);
 
   const [briefs, setBriefs] = useState<BriefData[]>([]);
   const [currentBrief, setCurrentBrief] = useState<BriefData | null>(null);
@@ -203,7 +213,7 @@ export default function App() {
   const fetchBriefs = async () => {
     try {
       const token = sessionStorage.getItem('hadara_admin_token');
-      const headers: Record<string, string> = {};
+      const headers: Record<string, string> = { ...getLanguageHeaders() };
       if (token) headers['Authorization'] = `Bearer ${token}`;
 
       const res = await fetch(`${API_BASE}/api/briefs/`, { headers });
@@ -218,7 +228,7 @@ export default function App() {
 
   const fetchPortfolio = async () => {
     try {
-      const res = await fetch(`${API_BASE}/api/portfolio/`);
+      const res = await fetch(`${API_BASE}/api/portfolio/`, { headers: getLanguageHeaders() });
       if (res.ok) {
         const data = await res.json();
         const items = Array.isArray(data) ? data : (data.results || data.portfolio || []);
@@ -231,7 +241,7 @@ export default function App() {
 
   const fetchStoreProducts = async () => {
     try {
-      const res = await fetch(`${API_BASE}/api/store/products/`);
+      const res = await fetch(`${API_BASE}/api/store/products/`, { headers: getLanguageHeaders() });
       if (res.ok) {
         const data = await res.json();
         const items = (Array.isArray(data) ? data : (data.results || data.products || []))
@@ -267,7 +277,8 @@ export default function App() {
         method: 'POST',
         headers: { 
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${sessionStorage.getItem('hadara_admin_token')}`
+          'Authorization': `Bearer ${sessionStorage.getItem('hadara_admin_token')}`,
+          ...getLanguageHeaders(),
         },
         body: JSON.stringify(newItem),
       });
@@ -292,7 +303,8 @@ export default function App() {
         method: 'PATCH',
         headers: { 
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${sessionStorage.getItem('hadara_admin_token')}`
+          'Authorization': `Bearer ${sessionStorage.getItem('hadara_admin_token')}`,
+          ...getLanguageHeaders(),
         },
         body: JSON.stringify(updatedItem),
       });
@@ -311,7 +323,10 @@ export default function App() {
     try {
       await fetch(`${API_BASE}/api/portfolio/${id}/`, {
         method: 'DELETE',
-        headers: { 'Authorization': `Bearer ${sessionStorage.getItem('hadara_admin_token')}` },
+        headers: {
+          'Authorization': `Bearer ${sessionStorage.getItem('hadara_admin_token')}`,
+          ...getLanguageHeaders(),
+        },
       });
       setPortfolioItems(prev => prev.filter(item => item.id !== id));
     } catch (err) {
@@ -335,15 +350,16 @@ export default function App() {
       method: 'POST',
       headers: { 
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${sessionStorage.getItem('hadara_admin_token') || ''}`
+        'Authorization': `Bearer ${sessionStorage.getItem('hadara_admin_token') || ''}`,
+        ...getLanguageHeaders(),
       },
       body: JSON.stringify(product),
     });
     if (!res.ok) {
-      throw new Error(`Impossible d'enregistrer le produit (${res.status}).`);
+      throw new Error(t('app.errors.saveProduct', { status: res.status }));
     }
     const created = normalizeStoreProduct(await res.json());
-    if (!created) throw new Error("La réponse produit est invalide.");
+    if (!created) throw new Error(t('app.errors.invalidProduct'));
     setStoreProducts(prev => {
       const next = [created, ...prev.filter(p => p.id !== created.id)];
       cacheStoreProducts(next);
@@ -356,15 +372,16 @@ export default function App() {
       method: 'PATCH',
       headers: { 
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${sessionStorage.getItem('hadara_admin_token') || ''}`
+        'Authorization': `Bearer ${sessionStorage.getItem('hadara_admin_token') || ''}`,
+        ...getLanguageHeaders(),
       },
       body: JSON.stringify(updatedProduct),
     });
     if (!res.ok) {
-      throw new Error(`Impossible de mettre à jour le produit (${res.status}).`);
+      throw new Error(t('app.errors.updateProduct', { status: res.status }));
     }
     const updated = normalizeStoreProduct(await res.json());
-    if (!updated) throw new Error("La réponse produit est invalide.");
+    if (!updated) throw new Error(t('app.errors.invalidProduct'));
     setStoreProducts(prev => {
       const next = prev.map(p => p.id === id ? updated : p);
       cacheStoreProducts(next);
@@ -375,10 +392,13 @@ export default function App() {
   const handleDeleteStoreProduct = async (id: string) => {
     const res = await fetch(`${API_BASE}/api/store/products/${id}/`, {
       method: 'DELETE',
-      headers: { 'Authorization': `Bearer ${sessionStorage.getItem('hadara_admin_token') || ''}` },
+      headers: {
+        'Authorization': `Bearer ${sessionStorage.getItem('hadara_admin_token') || ''}`,
+        ...getLanguageHeaders(),
+      },
     });
     if (!res.ok && res.status !== 204) {
-      throw new Error(`Impossible de supprimer le produit (${res.status}).`);
+      throw new Error(t('app.errors.deleteProduct', { status: res.status }));
     }
     setStoreProducts(prev => {
       const next = prev.filter(p => p.id !== id);
@@ -392,7 +412,7 @@ export default function App() {
     try {
       const res = await fetch(`${API_BASE}/api/briefs/`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', ...getLanguageHeaders() },
         body: JSON.stringify(briefData),
       });
       if (res.ok) {
@@ -426,7 +446,7 @@ export default function App() {
     try {
       const res = await fetch(`${API_BASE}/api/briefs/${briefId}/`, {
         method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', ...getLanguageHeaders() },
         body: JSON.stringify({ status, designerNotes: notes }),
       });
       const updated = res.ok ? (await res.json()) : null;
@@ -441,7 +461,8 @@ export default function App() {
         method: 'PATCH',
         headers: { 
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${sessionStorage.getItem('hadara_admin_token') || ''}`
+          'Authorization': `Bearer ${sessionStorage.getItem('hadara_admin_token') || ''}`,
+          ...getLanguageHeaders(),
         },
         body: JSON.stringify(updatedBrief),
       });
@@ -459,7 +480,13 @@ export default function App() {
 
   const handleDeleteBrief = async (briefId: string) => {
     try {
-      const res = await fetch(`${API_BASE}/api/briefs/${briefId}/`, { method: 'DELETE', headers: { 'Authorization': `Bearer ${sessionStorage.getItem('hadara_admin_token')}` } });
+      const res = await fetch(`${API_BASE}/api/briefs/${briefId}/`, {
+        method: 'DELETE',
+        headers: {
+          'Authorization': `Bearer ${sessionStorage.getItem('hadara_admin_token')}`,
+          ...getLanguageHeaders(),
+        },
+      });
       setBriefs(prev => prev.filter(b => b.id !== briefId));
     } catch (err) { console.error(err); }
   };
@@ -469,7 +496,7 @@ export default function App() {
     try {
       const res = await fetch(`${API_BASE}/api/auth/login/`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', ...getLanguageHeaders() },
         body: JSON.stringify({ username: adminUsernameInput, password: adminPasswordInput })
       });
       if (res.ok) {
@@ -537,7 +564,7 @@ export default function App() {
       <div className="bg-slate-900/90 backdrop-blur-xl border border-slate-700/50 rounded-3xl p-8 w-full max-w-md shadow-2xl relative overflow-hidden">
         
         {/* Glow effect */}
-        <div className="absolute top-0 right-0 w-64 h-64 bg-amber-500/5 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute top-0 end-0 w-64 h-64 bg-amber-500/5 rounded-full blur-3xl pointer-events-none" />
 
         <div className="flex flex-col items-center gap-4 mb-8 relative">
           <div className="w-20 h-20 rounded-3xl bg-gradient-to-br from-[#816C07] to-amber-600 p-[2px] shadow-lg shadow-amber-500/20">
@@ -546,9 +573,9 @@ export default function App() {
             </div>
           </div>
           <div className="text-center space-y-1">
-            <h2 className="text-3xl font-serif font-bold text-slate-100">La Hadara</h2>
-            <p className="text-amber-500/90 font-mono text-sm tracking-widest uppercase font-bold">Studio Access</p>
-            <p className="text-slate-400 text-xs mt-2 max-w-[250px] mx-auto">Veuillez vous identifier pour accéder à l'administration sécurisée.</p>
+            <h2 className="text-3xl font-serif font-bold text-slate-100">{t('app.adminLock.brand')}</h2>
+            <p className="text-amber-500/90 font-mono text-sm tracking-widest uppercase font-bold">{t('app.adminLock.subtitle')}</p>
+            <p className="text-slate-400 text-xs mt-2 max-w-[250px] mx-auto">{t('app.adminLock.description')}</p>
           </div>
         </div>
 
@@ -557,60 +584,60 @@ export default function App() {
             <div className="w-12 h-12 rounded-full bg-red-500/20 text-red-400 mx-auto flex items-center justify-center mb-2">
               <Lock className="w-6 h-6" />
             </div>
-            <p className="text-red-400 font-bold">Sécurité activée</p>
-            <p className="text-slate-300 text-sm">Trop de tentatives. Veuillez patienter :</p>
-            <p className="text-3xl font-mono font-bold text-red-300">
+            <p className="text-red-400 font-bold">{t('app.adminLock.securityTitle')}</p>
+            <p className="text-slate-300 text-sm">{t('app.adminLock.tooManyAttempts')}</p>
+            <p className="text-3xl font-mono font-bold text-red-300" dir="ltr">
               {Math.floor(lockoutRemaining / 60).toString().padStart(2, '0')}:{(lockoutRemaining % 60).toString().padStart(2, '0')}
             </p>
           </div>
         ) : (
           <div className="space-y-4 relative">
             <div className="relative">
-              <User className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-500" />
+              <User className="absolute start-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-500" />
               <input
                 type="text"
                 value={adminUsernameInput}
                 onChange={e => { setAdminUsernameInput(e.target.value); setAdminPasswordError(false); }}
                 onKeyDown={e => { if (e.key === 'Enter') handleAdminLogin(); }}
-                placeholder="Email ou nom d'utilisateur"
+                placeholder={t('app.adminLock.usernamePlaceholder')}
                 autoFocus
-                className="w-full bg-slate-950/50 border border-slate-700 rounded-2xl px-5 py-4 pl-12 text-slate-100 focus:outline-none focus:border-amber-400 transition-colors placeholder:text-slate-600"
+                className="w-full bg-slate-950/50 border border-slate-700 rounded-2xl px-5 py-4 ps-12 text-slate-100 focus:outline-none focus:border-amber-400 transition-colors placeholder:text-slate-600"
               />
             </div>
             <div className="relative">
-              <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-500" />
+              <Lock className="absolute start-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-500" />
               <input
                 type={showAdminPassword ? 'text' : 'password'}
                 value={adminPasswordInput}
                 onChange={e => { setAdminPasswordInput(e.target.value); setAdminPasswordError(false); }}
                 onKeyDown={e => { if (e.key === 'Enter') handleAdminLogin(); }}
-                placeholder="Mot de passe d'administration"
-                className={`w-full bg-slate-950/50 border ${adminPasswordError ? 'border-red-500' : 'border-slate-700'} rounded-2xl px-5 py-4 pl-12 text-slate-100 pr-12 focus:outline-none focus:border-amber-400 transition-colors placeholder:text-slate-600`}
+                placeholder={t('app.adminLock.passwordPlaceholder')}
+                className={`w-full bg-slate-950/50 border ${adminPasswordError ? 'border-red-500' : 'border-slate-700'} rounded-2xl px-5 py-4 ps-12 text-slate-100 pe-12 focus:outline-none focus:border-amber-400 transition-colors placeholder:text-slate-600`}
               />
               <button 
                 onClick={() => setShowAdminPassword(p => !p)} 
-                className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-300 transition-colors"
-                title={showAdminPassword ? "Masquer" : "Afficher"}
+                className="absolute end-4 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-300 transition-colors"
+                title={showAdminPassword ? t('app.adminLock.hidePassword') : t('app.adminLock.showPassword')}
               >
                 {showAdminPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
               </button>
             </div>
             
             {adminPasswordError && (
-              <p className="text-red-400 text-sm px-1 animate-pulse">Mot de passe incorrect. Tentative {failedAttempts}/5</p>
+              <p className="text-red-400 text-sm px-1 animate-pulse">{t('app.adminLock.incorrectPassword', { attempts: failedAttempts })}</p>
             )}
             
             <button 
               onClick={handleAdminLogin} 
               className="w-full py-4 rounded-2xl bg-gradient-to-r from-amber-500 to-amber-600 hover:brightness-110 text-slate-950 font-extrabold shadow-xl shadow-amber-500/20 active:scale-[0.98] transition-all"
             >
-              Déverrouiller le panneau
+              {t('app.adminLock.unlockButton')}
             </button>
             <button
               onClick={() => goTo('home')}
               className="w-full py-3 rounded-2xl bg-slate-800/50 hover:bg-slate-800 text-slate-300 font-medium transition-colors border border-transparent hover:border-slate-700 text-sm"
             >
-              Retourner au site public
+              {t('app.adminLock.backToSite')}
             </button>
           </div>
         )}
@@ -633,7 +660,7 @@ export default function App() {
           <Suspense fallback={
             <div className="flex-1 flex flex-col items-center justify-center min-h-[60vh] gap-4">
               <div className="w-12 h-12 border-4 border-slate-800 border-t-amber-500 rounded-full animate-spin"></div>
-              <p className="text-slate-500 text-sm font-medium animate-pulse">Chargement de l'interface...</p>
+              <p className="text-slate-500 text-sm font-medium animate-pulse">{t('app.loadingInterface')}</p>
             </div>
           }>
             <Routes>
@@ -692,6 +719,15 @@ export default function App() {
             } />
             <Route path="/outils/upscale" element={
               <UpscaleTool onGoToBrief={() => goTo('brief')} />
+            } />
+            <Route path="/outils/graphisteprint" element={
+              <GraphistePrintDashboard />
+            } />
+            <Route path="/print/:slug" element={
+              <PublicOrderPage />
+            } />
+            <Route path="/suivi/:reference" element={
+              <OrderTrackingPage />
             } />
             <Route path="/outils" element={
               <ToolsHub onGoToBrief={() => goTo('brief')} />
@@ -762,22 +798,22 @@ export default function App() {
       <footer className="border-t border-slate-800 bg-slate-950/80 backdrop-blur-md pt-8 pb-36 md:pb-16 text-center text-xs text-slate-400 space-y-4 print:hidden">
         <div className="flex flex-col items-center justify-center space-y-2 mb-4">
           <p className="font-serif font-bold text-amber-400 text-sm sm:text-base tracking-wide">
-            Graphiste de la Hadara — El Hadji Abdoulaye Niass
+            {t('app.footer.title')}
           </p>
           <p className="text-slate-500 font-medium">
-            Identités Visuelles, Logos, Communication, Bâches Grand Format & Création de Sites Web
+            {t('app.footer.subtitle')}
           </p>
         </div>
 
         <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 text-xs font-medium">
-          <span className="flex items-center gap-1.5"><MapPin className="w-3.5 h-3.5 text-slate-500" /> Dakar, Sénégal</span>
+          <span className="flex items-center gap-1.5"><MapPin className="w-3.5 h-3.5 text-slate-500" /> {t('app.footer.location')}</span>
           <span className="hidden sm:inline text-slate-700">•</span>
           <a href="https://wa.me/221776232741" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-emerald-400 hover:text-emerald-300 transition-colors">
-            <Phone className="w-3.5 h-3.5" /> +221 77 623 27 41
+            <Phone className="w-3.5 h-3.5" /> <span dir="ltr">+221 77 623 27 41</span>
           </a>
           <span className="hidden sm:inline text-slate-700">•</span>
           <a href="tel:+221763756363" className="flex items-center gap-1.5 text-emerald-400 hover:text-emerald-300 transition-colors">
-            <Phone className="w-3.5 h-3.5" /> +221 76 375 63 63
+            <Phone className="w-3.5 h-3.5" /> <span dir="ltr">+221 76 375 63 63</span>
           </a>
           <span className="hidden sm:inline text-slate-700">•</span>
           <a href="mailto:mrniass@gmail.com" className="flex items-center gap-1.5 text-amber-300 hover:text-amber-200 transition-colors">
@@ -793,8 +829,8 @@ export default function App() {
         </div>
 
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4 text-slate-500">
-          <p>© {new Date().getFullYear()} MrNiass. Tous droits réservés.</p>
-          <button onClick={() => goTo('admin')} className="p-2 rounded-full hover:bg-slate-800 transition-colors group" title="Espace réservé">
+          <p>{t('app.footer.copyright', { year: new Date().getFullYear() })}</p>
+          <button onClick={() => goTo('admin')} className="p-2 rounded-full hover:bg-slate-800 transition-colors group" title={t('app.footer.reservedArea')}>
             <Lock className="w-3.5 h-3.5 text-slate-600 group-hover:text-amber-400 transition-colors" />
           </button>
         </div>

@@ -1,56 +1,29 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import { Sparkles, CheckCircle2, Rocket, Zap, ArrowRight } from 'lucide-react';
 
 interface RoadmapViewProps {
   onGoToBrief?: () => void;
 }
 
+const PHASE_META = [
+  { statusColor: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40', icon: CheckCircle2 },
+  { statusColor: 'bg-amber-500/20 text-amber-300 border-amber-500/40', icon: Zap },
+  { statusColor: 'bg-blue-500/20 text-blue-300 border-blue-500/40', icon: Rocket },
+];
+
 export const RoadmapView: React.FC<RoadmapViewProps> = ({ onGoToBrief }) => {
-  const roadmapPhases = [
-    {
-      version: 'Version 1.0 — Février 2026',
-      status: 'Livrée & Opérationnelle',
-      statusColor: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40',
-      icon: CheckCircle2,
-      title: 'Socle SaaS & Formulaire Brief Intelligent',
-      description: 'Lancement du moteur de brief guidé en 5 étapes, système de tarification dynamique et portail client synchronisé.',
-      milestones: [
-        'Formulaire de brief interactif à 5 étapes avec validation en direct',
-        'Calculateur d’estimation budgétaire automatique par IA',
-        'Portail Client avec suivi de projet à 6 étapes',
-        'Administration sécurisée par jeton d’accès & protection anti-bruteforce'
-      ]
-    },
-    {
-      version: 'Version 2.0 — Mars 2026',
-      status: 'En Déploiement Actif',
-      statusColor: 'bg-amber-500/20 text-amber-300 border-amber-500/40',
-      icon: Zap,
-      title: 'Gestion des Fichiers HD & Studio 360°',
-      description: 'Module de téléversement direct pour les designers, visionneuse HD Lightbox et synchronisation automatique des révisions.',
-      milestones: [
-        'Téléversement direct d’images (.png, .jpg, .webp, .pdf) sans hébergeur externe',
-        'Visionneuse HD Lightbox avec zoom pour le client sur mobile et PC',
-        'Modèles de services prédéfinis avec fiches détaillées et livrables explicites',
-        'Intégration du profil d’artiste & de la landing page d’accueil signature'
-      ]
-    },
-    {
-      version: 'Version 3.0 — Q3/Q4 2026',
-      status: 'En Développement & Futur',
-      statusColor: 'bg-blue-500/20 text-blue-300 border-blue-500/40',
-      icon: Rocket,
-      title: 'Internationalisation & Automatisation',
-      description: 'Passage au multilingue intégral, intégration directe des API de paiement Wave/Orange Money et notifications WhatsApp automatiques.',
-      milestones: [
-        'Support multilingue natif (Français 🇫🇷, English 🇬🇧, العربية 🇸🇦)',
-        'Génération automatique des devis et factures au format PDF téléchargeable',
-        'Intégration directe des SDK de paiements mobiles (Wave & Orange Money)',
-        'Notifications instantanées par WhatsApp Business API pour le statut de livraison'
-      ]
-    }
-  ];
+  const { t } = useTranslation('brief');
+
+  const roadmapPhases = PHASE_META.map((meta, idx) => ({
+    ...meta,
+    version: t(`roadmap.phases.${idx}.version`),
+    status: t(`roadmap.phases.${idx}.status`),
+    title: t(`roadmap.phases.${idx}.title`),
+    description: t(`roadmap.phases.${idx}.description`),
+    milestones: t(`roadmap.phases.${idx}.milestones`, { returnObjects: true }) as string[],
+  }));
 
   return (
     <div className="space-y-12 pb-16 max-w-5xl mx-auto px-4 sm:px-6 relative overflow-hidden">
@@ -65,15 +38,15 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({ onGoToBrief }) => {
       >
         <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-300 text-xs font-semibold shadow-sm">
           <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-          <span>Feuille de Route & Évolution Produit</span>
+          <span>{t('roadmap.badge')}</span>
         </div>
 
         <h2 className="text-3xl sm:text-5xl font-serif font-extrabold text-slate-100 tracking-tight">
-          La Vision & la <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-amber-600">Roadmap Hadara</span>
+          {t('roadmap.titlePrefix')} <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-amber-600">{t('roadmap.titleHighlight')}</span>
         </h2>
 
         <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-          Découvrez la trajectoire de Hadara Suite v2.0.0. Nous privilégions la finition extrême, la simplicité d'utilisation et la fiabilité technique pour notre communauté de clients et partenaires.
+          {t('roadmap.subtitle')}
         </p>
       </motion.div>
 
@@ -110,7 +83,7 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({ onGoToBrief }) => {
               </p>
 
               <div className="space-y-2 pt-2">
-                <p className="text-xs font-bold text-slate-400 uppercase tracking-wider">Jalons & Fonctionnalités clés :</p>
+                <p className="text-xs font-bold text-slate-400 uppercase tracking-wider">{t('roadmap.milestonesLabel')}</p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   {phase.milestones.map((m, mIdx) => (
                     <div key={mIdx} className="flex items-start space-x-2.5 p-3 rounded-xl bg-slate-950/60 border border-slate-800 text-xs text-slate-300">
@@ -129,16 +102,16 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({ onGoToBrief }) => {
       {onGoToBrief && (
         <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-amber-500/10 via-slate-900 to-slate-900 border border-amber-500/30 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xl relative z-10">
           <div className="text-center sm:text-left space-y-1">
-            <h3 className="text-xl sm:text-2xl font-serif font-bold text-slate-100">Prêt à lancer votre projet avec Hadara ?</h3>
+            <h3 className="text-xl sm:text-2xl font-serif font-bold text-slate-100">{t('roadmap.ctaTitle')}</h3>
             <p className="text-xs sm:text-sm text-slate-300 max-w-xl">
-              Bénéficiez immédiatement du Brief Intelligent et d’un suivi dédié sur votre Espace Client sécurisé.
+              {t('roadmap.ctaSubtitle')}
             </p>
           </div>
           <button
             onClick={onGoToBrief}
             className="w-full sm:w-auto justify-center px-8 py-4 rounded-2xl font-bold text-slate-950 bg-gradient-to-r from-amber-400 to-amber-300 hover:brightness-110 shadow-xl shadow-amber-400/20 active:scale-95 transition-all inline-flex items-center space-x-2 text-sm"
           >
-            <span>Créer votre Brief Intelligent</span>
+            <span>{t('roadmap.ctaBtn')}</span>
             <ArrowRight className="w-4 h-4 text-slate-950" />
           </button>
         </div>

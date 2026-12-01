@@ -4,6 +4,8 @@ import logging
 import uuid
 from typing import Any
 
+from django.utils.translation import gettext as _
+
 from hadara_ai.agents.creative_assistant import (
     get_system_prompt_with_dna,
     build_creative_context,
@@ -32,7 +34,7 @@ class CreativeAssistantService:
         try:
             brief_data = brief_get({"brief_id": brief_id}, context)
         except ValueError:
-            return _get_creative_fallback(f"Brief introuvable: {brief_id}")
+            return _get_creative_fallback(_("Brief introuvable: %(brief_id)s") % {"brief_id": brief_id})
 
         try:
             pricing_data = pricing_calculate({"brief_id": brief_id}, context)

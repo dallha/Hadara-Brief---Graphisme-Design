@@ -1,0 +1,425 @@
+{
+  "common": {
+    "freeToolsBadge": "Outils Gratuits Hadara Studio",
+    "startBrief": "Démarrer un Brief Intelligent",
+    "createBrief": "Créer mon Brief",
+    "createBriefIntelligent": "Créer mon Brief Intelligent",
+    "startProject": "Démarrer un Projet",
+    "originalImage": "Image Originale",
+    "original": "Original",
+    "waiting": "En attente de traitement",
+    "invalidImage": "Veuillez sélectionner une image valide (JPG, PNG)."
+  },
+  "nav": {
+    "upscale": "Agrandisseur HD",
+    "wordcloud": "Nuage Mots",
+    "quote": "Devis",
+    "invoice": "Facture",
+    "colors": "Couleurs",
+    "mockup": "Mockup",
+    "bgRemoval": "Détourage",
+    "compressor": "Compresseur",
+    "watermark": "Filigrane",
+    "qrCode": "QR Code",
+    "ocr": "OCR",
+    "timer": "Minuterie"
+  },
+  "hub": {
+    "badge": "Hadara Tools Suite",
+    "titlePrefix": "Les Outils",
+    "titleHighlight": "Gratuits du Studio",
+    "subtitle": "12 outils puissants et gratuits pour accélérer vos créations graphiques et la gestion de vos projets.",
+    "useTool": "Utiliser l'outil",
+    "badges": {
+      "new": "Nouveau",
+      "popular": "Populaire"
+    },
+    "ctaTitle": "Un projet créatif à nous confier ?",
+    "ctaSubtitle": "Transmettez-nous votre demande en 5 étapes simples et obtenez un devis personnalisé.",
+    "tools": {
+      "upscale": {
+        "name": "Agrandisseur HD (2x/4x)",
+        "description": "Inspiré d'Upscayl — Augmentez la résolution de vos images et logos en 2x/4x sans perte de netteté."
+      },
+      "wordcloud": {
+        "name": "Nuage de Mots",
+        "description": "Transformez vos textes et briefs en nuages de mots-clés artistiques personnalisés."
+      },
+      "quote": {
+        "name": "Calculateur de Devis",
+        "description": "Estimez instantanément le budget de votre projet créatif selon vos besoins."
+      },
+      "invoice": {
+        "name": "Générateur de Factures (Simple)",
+        "description": "Créez et exportez des factures professionnelles en PDF en un clic."
+      },
+      "colors": {
+        "name": "Extracteur de Couleurs",
+        "description": "Extrayez la palette de couleurs dominantes (HEX/RGB) de n'importe quelle image."
+      },
+      "mockup": {
+        "name": "Générateur de Mockups",
+        "description": "Encadrez vos captures d'écran dans un iPhone, MacBook ou navigateur web."
+      },
+      "bgRemoval": {
+        "name": "Détourage IA",
+        "description": "Supprimez l'arrière-plan de vos images instantanément et 100% en local."
+      },
+      "compressor": {
+        "name": "Compresseur d'Images",
+        "description": "Réduisez le poids de vos images (JPG, PNG, WebP) sans perte de qualité."
+      },
+      "watermark": {
+        "name": "Ajout de Filigrane",
+        "description": "Protégez vos visuels avec votre nom, logo ou texte personnalisé."
+      },
+      "qrCode": {
+        "name": "Générateur QR Code",
+        "description": "Créez des QR codes personnalisés avec couleurs et logo Hadara."
+      },
+      "ocr": {
+        "name": "Extracteur OCR",
+        "description": "Extrayez le texte d'images ou documents (Arabe & Français)."
+      },
+      "timer": {
+        "name": "Minuterie Facturation",
+        "description": "Chronométrez votre travail horaire et calculez le montant à facturer."
+      },
+      "graphisteprint": {
+        "name": "GraphistePrint (Imprimerie)",
+        "description": "Espace imprimeur multi-agences : commandes QR, devis en ligne, suivi client et notifications WhatsApp."
+      }
+    }
+  },
+  "bgRemoval": {
+    "titlePrefix": "Détourage d'Image",
+    "titleHighlight": "IA Gratuit",
+    "subtitle": "Supprimez l'arrière-plan de n'importe quelle image instantanément et directement dans votre navigateur. 100% privé, aucune image n'est envoyée sur nos serveurs.",
+    "dropzoneTitle": "Cliquez ou glissez une image ici",
+    "dropzoneFormats": "Formats supportés : JPG, PNG",
+    "invalidDrop": "Veuillez déposer une image valide.",
+    "processingError": "Une erreur est survenue lors du traitement. Veuillez réessayer.",
+    "result": "Résultat",
+    "processing": "Traitement IA local en cours...",
+    "actionBtn": "Détourer l'image par IA",
+    "ctaTitle": "Besoin d'un design professionnel avec cette image ?",
+    "ctaSubtitle": "Maintenant que votre image est détourée, utilisez-la dans une affiche, un logo ou un visuel pour vos réseaux sociaux. Confiez la création graphique au Studio Hadara pour un résultat d'excellence."
+  },
+  "qrCode": {
+    "titlePrefix": "Générateur de",
+    "titleHighlight": "QR Code",
+    "subtitle": "Créez des QR Codes professionnels, vectoriels et personnalisables pour vos supports de communication.",
+    "urlLabel": "Lien web ou texte",
+    "urlPlaceholder": "https://votre-site.com",
+    "colorTheme": "Thème de couleurs",
+    "colors": {
+      "classic": "Classique",
+      "gold": "Hadara Or",
+      "night": "Bleu Nuit",
+      "emerald": "Émeraude"
+    },
+    "advancedOptions": "Options avancées",
+    "includeLogo": "Inclure le logo Hadara au centre",
+    "downloadPng": "Télécharger (PNG)",
+    "ctaTitle": "Besoin d'une carte de visite avec ce QR Code ?",
+    "ctaSubtitle": "Le QR Code c'est bien, mais sur un beau support design c'est encore mieux. Laissez le Studio Hadara créer vos cartes de visite, flyers ou affiches professionnelles."
+  },
+  "ocr": {
+    "titlePrefix": "Extracteur de",
+    "titleHighlight": "Texte (OCR)",
+    "subtitle": "Récupérez le texte de n'importe quelle image ou capture d'écran grâce à l'Intelligence Artificielle. 100% privé, aucun fichier n'est envoyé sur le cloud.",
+    "dropzoneTitle": "Cliquez ou glissez une image ici",
+    "dropzoneFormats": "Formats supportés : JPG, PNG",
+    "analyzing": "Analyse en cours...",
+    "preparing": "Préparation...",
+    "readError": "Une erreur est survenue lors de la lecture du texte.",
+    "aiError": "Erreur lors de la correction par l'IA.",
+    "aiNetworkError": "Impossible de contacter le serveur d'IA.",
+    "extractedText": "Texte Extrait",
+    "aiCorrectTitle": "Corriger les erreurs avec l'IA",
+    "correcting": "Correction...",
+    "aiCorrect": "Correction IA",
+    "copiedBang": "Copié !",
+    "extractBtn": "Extraire le texte",
+    "ctaTitle": "Un texte extrait pour une nouvelle création ?",
+    "ctaSubtitle": "Maintenant que vous avez récupéré ce texte, pourquoi ne pas l'utiliser dans un design moderne et professionnel ? Confiez la refonte de vos visuels au Studio Hadara."
+  },
+  "invoice": {
+    "titlePrefix": "Générateur de",
+    "titleHighlight": "Factures",
+    "subtitle": "Créez des factures professionnelles en quelques clics et exportez en PDF.",
+    "defaultItemName": "Service de création",
+    "currencyLabel": "Devise",
+    "taxLabel": "TVA (%)",
+    "printPdf": "Imprimer / PDF",
+    "yourInfo": "VOS INFORMATIONS",
+    "companyPlaceholder": "Votre Nom ou Entreprise",
+    "addressPlaceholder": "Adresse (Optionnel)",
+    "phonePlaceholder": "Numéro de téléphone",
+    "invoiceHeading": "FACTURE",
+    "invoiceDocTitle": "Facture",
+    "numberLabel": "N° :",
+    "dateLabel": "Date :",
+    "billedTo": "Facturé à :",
+    "clientNamePlaceholder": "Nom du Client",
+    "clientAddressPlaceholder": "Adresse du Client",
+    "colDesignation": "Désignation",
+    "colQty": "Qté",
+    "colUnitPrice": "Prix Unit.",
+    "colUnitPriceFull": "Prix Unitaire",
+    "colTotal": "Total",
+    "itemPlaceholder": "Description...",
+    "addLine": "Ajouter une ligne",
+    "subtotal": "Sous-total",
+    "vat": "TVA ({{rate}}%)",
+    "totalTtc": "TOTAL TTC",
+    "footerThanks": "Merci pour votre confiance.",
+    "defaultCompany": "Votre Entreprise",
+    "defaultClient": "Nom du client",
+    "ctaTitle": "Votre facture manque de style ?",
+    "ctaSubtitle": "Un design professionnel inspire confiance à vos clients. Confiez la création de votre logo au Studio Hadara.",
+    "ctaBtn": "Créer mon Identité Visuelle"
+  },
+  "colorExtractor": {
+    "titlePrefix": "Extracteur de",
+    "titleHighlight": "Couleurs Palette",
+    "subtitle": "Importez un logo, une image ou une maquette pour en extraire instantanément la palette de couleurs dominantes.",
+    "dropzoneTitle": "Glissez une image ou cliquez pour choisir",
+    "dropzoneFormats": "JPG, PNG, WebP, SVG",
+    "previewAlt": "Aperçu",
+    "extractedPalette": "Palette extraite ({{count}} couleurs)",
+    "changeImage": "Changer d'image",
+    "ctaTitle": "Besoin d'une charte graphique professionnelle ?",
+    "ctaSubtitle": "Harmonie des couleurs, typographies, règles de marque — confiez votre charte au Studio Hadara."
+  },
+  "quoteCalculator": {
+    "titlePrefix": "Calculateur de",
+    "titleHighlight": "Devis Rapide",
+    "subtitle": "Sélectionnez vos besoins pour obtenir une estimation instantanée de votre projet créatif.",
+    "step1": "1. Choisissez vos prestations",
+    "fromPrice": "dès {{price}}",
+    "step2": "2. Options & Délais",
+    "revisionsLabel": "Révisions",
+    "revisions": {
+      "one": "1 Révision incluse (Normal)",
+      "three": "3 Révisions (+15%)",
+      "unlimited": "Révisions illimitées (+30%)"
+    },
+    "deliveryLabel": "Délai de livraison",
+    "delivery": {
+      "normal": "Délai Normal (3-5 jours)",
+      "express": "Express 48h (+30%)",
+      "urgent": "Urgent 24h (+60%)"
+    },
+    "sourcesLabel": "Fichiers sources (.AI, .PSD)",
+    "sourcesBtn": "Fichiers Sources HD (+20%)",
+    "estimateTitle": "Estimation Budgétaire Indicative",
+    "disclaimer": "Le tarif final est validé sur devis officiel après soumission du brief.",
+    "launchBriefBtn": "Lancer mon Brief avec cette estimation",
+    "generateDepositBtn": "Générer une Facture d'acompte",
+    "services": {
+      "logo": "Logo & Identité Visuelle",
+      "affiche": "Affiche / Flyer",
+      "bache": "Bâche / Roll-up",
+      "carte": "Carte de Visite",
+      "social": "Pack Réseaux Sociaux",
+      "video": "Montage Vidéo",
+      "site": "Site Web Vitrine",
+      "charte": "Charte Graphique Complète"
+    }
+  },
+  "timer": {
+    "titlePrefix": "Minuterie de",
+    "titleHighlight": "Facturation Horaire",
+    "subtitle": "Chronométrez votre temps de travail en direct et calculez automatiquement le montant à facturer à votre client.",
+    "hourlyRateLabel": "Tarif Horaire (FCFA/h)",
+    "taskPlaceholder": "Nom de la tâche / projet...",
+    "defaultSessionName": "Session de travail",
+    "pause": "Pause",
+    "start": "Démarrer",
+    "resetTitle": "Réinitialiser",
+    "savedSessions": "Sessions enregistrées ({{count}})",
+    "total": "Total : {{amount}}",
+    "perHour": "{{rate}}/h",
+    "generateInvoice": "Générer la facture avec ces sessions ({{amount}})"
+  },
+  "watermark": {
+    "titlePrefix": "Ajout de",
+    "titleHighlight": "Filigrane",
+    "subtitle": "Protégez vos maquettes et livrables avec un filigrane personnalisé. Ajoutez votre nom, site web ou copyright.",
+    "dropzoneTitle": "Glissez ou cliquez pour charger",
+    "dropzoneFormats": "JPG, PNG, WebP",
+    "previewAlt": "Aperçu",
+    "settingsTitle": "Paramètres du filigrane",
+    "textLabel": "Texte",
+    "textPlaceholder": "Votre texte...",
+    "sizeLabel": "Taille ({{size}}px)",
+    "opacityLabel": "Opacité ({{opacity}}%)",
+    "colorLabel": "Couleur",
+    "positionLabel": "Position",
+    "applyBtn": "Appliquer le filigrane",
+    "ctaTitle": "Besoin d'une identité visuelle complète ?",
+    "ctaSubtitle": "Confiez la création de votre logo, charte graphique et supports à Hadara Studio."
+  },
+  "compressor": {
+    "titlePrefix": "Compresseur",
+    "titleHighlight": "d'Images",
+    "subtitle": "Réduisez le poids de vos images pour le web sans perte visible de qualité. Convertissez en JPG, PNG ou WebP.",
+    "dropzoneTitle": "Glissez une image ici",
+    "dropzoneFormats": "ou cliquez pour choisir — JPG, PNG, WebP",
+    "settingsTitle": "Paramètres",
+    "qualityLabel": "Qualité ({{quality}}%)",
+    "light": "Léger",
+    "balanced": "Équilibré",
+    "maxQuality": "Qualité max",
+    "outputFormat": "Format de sortie",
+    "compressed": "Compressé",
+    "compressing": "Compression...",
+    "downloadFormat": "Télécharger ({{format}})",
+    "units": {
+      "bytes": "{{value}} o",
+      "kb": "{{value}} Ko",
+      "mb": "{{value}} Mo"
+    },
+    "ctaTitle": "Votre site a besoin d'images professionnelles ?",
+    "ctaSubtitle": "Visuels HD, photos retouchées, identité visuelle — confiez tout à Hadara Studio.",
+    "ctaBtn": "Démarrer un Brief"
+  },
+  "mockup": {
+    "titlePrefix": "Générateur de",
+    "titleHighlight": "Mockups Device",
+    "subtitle": "Sublimez vos captures d'écran en les encadrant dans un iPhone, MacBook ou fenêtre de navigateur élégante.",
+    "dropzoneTitle": "Glissez une capture d'écran ici",
+    "dropzoneFormats": "ou cliquez pour choisir — JPG, PNG, WebP",
+    "devices": {
+      "iphone": "iPhone 15 Pro",
+      "macbook": "MacBook Air",
+      "browser": "Navigateur Web"
+    },
+    "gradients": {
+      "gold": "Hadara Or",
+      "night": "Bleu Nuit",
+      "emerald": "Émeraude",
+      "purple": "Violet Dark",
+      "neutral": "Neutre"
+    },
+    "ctaTitle": "Besoin d'une présentation de projet sur-mesure ?",
+    "ctaSubtitle": "Nous créons des visuels de présentation professionnels pour vos clients et réseaux sociaux."
+  },
+  "upscale": {
+    "titlePrefix": "Améliorateur &",
+    "titleHighlight": "Agrandisseur HD (2x/4x)",
+    "subtitle": "Inspiré d'Upscayl — Augmentez la résolution de vos images et logos en HD sans perte de netteté directement dans votre navigateur.",
+    "dropzoneTitle": "Glissez une image basse résolution ici",
+    "dropzoneFormats": "ou cliquez pour choisir — JPG, PNG, WebP (Logos, Photos, Maquettes)",
+    "scaleFactorLabel": "Facteur d'agrandissement",
+    "scale2x": "2x HD",
+    "scale4x": "4x Ultra HD",
+    "renderModeLabel": "Mode de rendu",
+    "presets": {
+      "sharp": "Netteté Max (Logos)",
+      "balanced": "Équilibré (Photos)",
+      "smooth": "Doux"
+    },
+    "sharpnessLabel": "Netteté",
+    "resultTitle": "Résultat Agrandi ({{scale}}x HD)",
+    "processing": "Traitement de netteté HD en cours...",
+    "downloadHd": "Télécharger l'image HD ({{w}}×{{h}} px)",
+    "restartTitle": "Recommencer",
+    "ctaTitle": "Votre logo a besoin d'une vectorisation professionnelle ?",
+    "ctaSubtitle": "Confiez la refonte, vectorisation et déclinaison HD de votre logo au Studio Hadara."
+  },
+  "wordCloud": {
+    "badge": "Hadara Visual Tools — Gratuit",
+    "titlePrefix": "Atelier",
+    "titleHighlight": "Shape Cloud",
+    "subtitle": "Nuages de mots vectoriels prêts pour l'impression. Cercle, cœur, étoile ou votre propre silhouette.",
+    "emptyCanvas": "Saisissez du texte pour générer le nuage de mots.",
+    "sectionContent": "01 — Contenu",
+    "presets": {
+      "hadara": "✨ Hadara Studio",
+      "tech": "🤖 IA & Tech",
+      "marketing": "🎯 Marketing"
+    },
+    "textPlaceholder": "Collez votre texte, article, brief…",
+    "readingMode": "Mode de lecture",
+    "freeText": "📄 Texte libre",
+    "freeTextDesc": "Séparer par espaces",
+    "nameList": "👤 Liste de noms",
+    "nameListDesc": "Séparer par virgules",
+    "nameListHint": "✓ Mode noms actif — chaque entrée entre virgules est traitée comme un nom complet. Les doublons agrandissent le mot.",
+    "removeStopWords": "Supprimer les mots courants (le, de, the…)",
+    "forceLowercase": "Tout en minuscules",
+    "sectionShape": "02 — Forme (Shape Cloud)",
+    "shapes": {
+      "rectangle": "Libre",
+      "circle": "Cercle",
+      "heart": "Cœur",
+      "star": "Étoile",
+      "hexagon": "Hexagone",
+      "cloud": "Nuage"
+    },
+    "silhouetteImported": "✓ Silhouette importée",
+    "importSilhouette": "Importer ma silhouette (PNG)",
+    "sectionComposition": "03 — Composition",
+    "density": "Densité",
+    "densityLevels": ["", "Aérée", "Légère", "Équilibrée", "Compacte", "Dense"],
+    "densityMin": "Aérée",
+    "densityMax": "Dense",
+    "maxWords": "Mots max ({{count}})",
+    "maxFontSize": "Taille max ({{size}}px)",
+    "rotationScale": "Rotation & Échelle",
+    "rotations": {
+      "none": "Horizontal",
+      "classic": "Classique",
+      "dynamic": "Dynamique",
+      "random": "Aléatoire"
+    },
+    "sizingSmooth": "Sizing Lisse",
+    "sizingSmoothDesc": "Progressif",
+    "sizingContrast": "Contraste Fort",
+    "sizingContrastDesc": "Style Affiche",
+    "fontLabel": "Police",
+    "fonts": {
+      "sans": "Modern Sans (Plus Jakarta)",
+      "serif": "Élégant Serif (Playfair)",
+      "mono": "Code Monospace",
+      "impact": "Bold Impact"
+    },
+    "sectionStyle": "04 — Style & Couleurs",
+    "bgModes": {
+      "dark": "🌙 Fond Sombre",
+      "whiteColor": "☀️ Fond Blanc",
+      "whiteBlack": "⬛ Noir & Blanc",
+      "transparent": "✦ Transparent"
+    },
+    "computing": "Calcul de la composition…",
+    "statsPlaced": "{{count}} mots placés",
+    "statsCollisions_one": "{{count}} collision",
+    "statsCollisions_other": "{{count}} collisions",
+    "statsFillRate": "{{rate}}% de la forme utilisée",
+    "regenerate": "Générer une nouvelle composition (mêmes paramètres)",
+    "exportTitle": "Exporter le design",
+    "formatLabel": "Format",
+    "formatHints": {
+      "svg": "SVG vectoriel — textes éditables dans Illustrator/Inkscape",
+      "jpg": "JPG compressé — fond blanc automatique (pas de transparence en JPG)",
+      "png": "PNG avec transparence — recommandé pour impression et post-production"
+    },
+    "qualityLabel": "Qualité",
+    "qualities": {
+      "standard": "Standard (1300×900)",
+      "hd": "HD (2600×1800)",
+      "ultrahd": "Ultra HD (3900×2700)"
+    },
+    "jpgTransparentWarning": "⚠️ Le fond transparent sera remplacé par du blanc dans le JPG.",
+    "preparing": "Préparation…",
+    "prepareFile": "Préparer le fichier",
+    "iosSafariHint1": "Sur iPhone Safari, si le téléchargement ne démarre pas :",
+    "iosSafariOpen": "Ouvrir le fichier",
+    "iosSafariHint2": "puis appuyer longtemps → Enregistrer.",
+    "extractedWordsTitle": "Mots extraits — cliquer pour exclure",
+    "ctaTitle": "Besoin d'un visuel de marque percutant ?",
+    "ctaSubtitle": "Affiches, identités visuelles, supports marketing — confiez tout au Studio Hadara."
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "language": {
+    "switcherLabel": "اللغة",
+    "names": {
+      "fr": "Français",
+      "ar": "العربية",
+      "wo": "Wolof"
+    },
+    "short": {
+      "fr": "FR",
+      "ar": "AR",
+      "wo": "WO"
+    }
+  },
+  "actions": {
+    "save": "حفظ",
+    "cancel": "إلغاء",
+    "delete": "حذف",
+    "edit": "تعديل",
+    "close": "إغلاق",
+    "back": "رجوع",
+    "next": "التالي",
+    "submit": "إرسال",
+    "download": "تحميل",
+    "copy": "نسخ",
+    "copied": "تم النسخ",
+    "search": "بحث",
+    "refresh": "تحديث",
+    "loading": "جاري التحميل...",
+    "confirm": "تأكيد"
+  },
+  "errors": {
+    "generic": "حدث خطأ. يرجى المحاولة مرة أخرى.",
+    "network": "خطأ في الاتصال بالخادم.",
+    "unauthorized": "غير مصرح بالوصول.",
+    "notFound": "العنصر غير موجود."
+  }
+}

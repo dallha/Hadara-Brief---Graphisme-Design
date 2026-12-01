@@ -3,6 +3,7 @@ from __future__ import annotations
 import uuid
 
 from django.db import models
+from django.utils.translation import gettext_lazy as _l
 
 
 class BriefAIAnalysis(models.Model):
@@ -25,11 +26,11 @@ class BriefAIAnalysis(models.Model):
     analysis_status = models.CharField(
         max_length=20,
         choices=[
-            ("pending", "En attente"),
-            ("running", "En cours"),
-            ("completed", "Termin\u00e9"),
-            ("failed", "\u00c9chou\u00e9"),
-            ("fallback", "Fallback"),
+            ("pending", _l("En attente")),
+            ("running", _l("En cours")),
+            ("completed", _l("Terminé")),
+            ("failed", _l("Échoué")),
+            ("fallback", _l("Fallback")),
         ],
         default="completed",
         db_index=True,
@@ -73,8 +74,8 @@ class BriefAIAnalysis(models.Model):
 
     class Meta:
         ordering = ["-created_at"]
-        verbose_name = "Analyse IA de brief"
-        verbose_name_plural = "Analyses IA de briefs"
+        verbose_name = _l("Analyse IA de brief")
+        verbose_name_plural = _l("Analyses IA de briefs")
         indexes = [
             models.Index(fields=["brief_id", "-created_at"]),
             models.Index(fields=["tenant_id", "-created_at"]),

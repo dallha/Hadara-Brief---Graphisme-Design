@@ -1,9 +1,12 @@
 import React, { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { BriefData } from '../../types';
-import { User, CheckCircle2, UserPlus, XCircle } from 'lucide-react';
+import { User, CheckCircle2, XCircle } from 'lucide-react';
 import { HadaraClientCombobox } from '../HadaraClientCombobox';
+import { formatDate } from '../../i18n';
 
 export const MigrationTool: React.FC = () => {
+  const { t } = useTranslation('billing');
   const [briefs, setBriefs] = useState<BriefData[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -42,18 +45,17 @@ export const MigrationTool: React.FC = () => {
     setBriefs(prev => prev.filter(b => b.id !== briefId));
   };
 
-  if (loading) return <div className="p-8 text-slate-400">Chargement...</div>;
+  if (loading) return <div className="p-8 text-slate-400">{t('common:actions.loading')}</div>;
 
   return (
     <div className="max-w-4xl mx-auto p-6 space-y-6">
       <div className="border-b border-slate-800 pb-4">
         <h2 className="text-xl font-bold text-slate-100 flex items-center">
           <User className="w-5 h-5 mr-2 text-amber-500" />
-          Outil de rapprochement (Migration Assistée)
+          {t('migration.title')}
         </h2>
         <p className="text-sm text-slate-400 mt-2">
-          Associez les anciens briefs à des clients officiels de la base de données. 
-          {briefs.length} brief(s) à traiter.
+          {t('migration.subtitle', { count: briefs.length })}
         </p>
       </div>
 
@@ -61,7 +63,7 @@ export const MigrationTool: React.FC = () => {
         {briefs.length === 0 && (
           <div className="p-8 text-center text-emerald-400 bg-emerald-500/10 rounded-xl border border-emerald-500/20">
             <CheckCircle2 className="w-8 h-8 mx-auto mb-2" />
-            Aucun brief à rapprocher. Tout est à jour !
+            {t('migration.allUpToDate')}
           </div>
         )}
 
@@ -79,6 +81,7 @@ export const MigrationTool: React.FC = () => {
 };
 
 const MigrationCard: React.FC<{ brief: BriefData, onAssociate: (id: string) => void, onIgnore: () => void }> = ({ brief, onAssociate, onIgnore }) => {
+  const { t } = useTranslation('billing');
   const [selectedClientId, setSelectedClientId] = useState<string | undefined>();
 
   return (
@@ -86,9 +89,9 @@ const MigrationCard: React.FC<{ brief: BriefData, onAssociate: (id: string) => v
       <div className="flex-1 space-y-2">
         <div className="flex items-center space-x-2">
           <span className="text-xs font-mono font-bold bg-slate-800 text-slate-300 px-2 py-1 rounded">{brief.id}</span>
-          <span className="text-sm text-slate-400">{new Date(brief.createdAt).toLocaleDateString()}</span>
+          <span className="text-sm text-slate-400">{formatDate(brief.createdAt, { year: 'numeric', month: 'short', day: 'numeric' })}</span>
         </div>
-        <div className="font-bold text-lg text-slate-100">{brief.clientName || 'Inconnu'}</div>
+        <div className="font-bold text-lg text-slate-100">{brief.clientName || t('migration.unknownClient')}</div>
         <div className="text-sm text-slate-400 flex flex-col gap-1">
           {brief.organization && <span>🏢 {brief.organization}</span>}
           {brief.whatsapp && <span>📱 {brief.whatsapp}</span>}
@@ -111,13 +114,13 @@ const MigrationCard: React.FC<{ brief: BriefData, onAssociate: (id: string) => v
             }`}
           >
             <CheckCircle2 className="w-4 h-4 mr-2" />
-            Associer
+            {t('migration.associateBtn')}
           </button>
           
           <button 
             onClick={onIgnore}
             className="p-2 rounded-lg bg-slate-800 hover:bg-rose-500/20 text-slate-400 hover:text-rose-400 transition-colors"
-            title="Ignorer pour le moment"
+            title={t('migration.ignoreTitle')}
           >
             <XCircle className="w-5 h-5" />
           </button>

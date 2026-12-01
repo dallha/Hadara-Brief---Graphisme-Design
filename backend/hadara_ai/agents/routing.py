@@ -3,6 +3,8 @@ from __future__ import annotations
 import logging
 from typing import Any
 
+from django.utils.translation import gettext as _
+
 from hadara_ai.providers.base import AbstractAIProvider
 from hadara_ai.providers.registry import ProviderRegistry
 
@@ -57,7 +59,7 @@ class ModelRouter:
 
         available = [c.model_id for c in candidates]
         raise ModelRouterError(
-            f"Aucun provider disponible. Candidats essayés: {available}"
+            _("Aucun provider disponible. Candidats essayés: %(candidates)s") % {"candidates": available}
         )
 
     def get_fallback_chain(self, agent) -> list[str]:

@@ -1,4 +1,5 @@
 from django.db import models
+from django.utils.translation import gettext_lazy as _l
 
 
 class AgentDefinition(models.Model):
@@ -17,7 +18,7 @@ class AgentDefinition(models.Model):
         'hadara_ai.PromptTemplate',
         on_delete=models.PROTECT,
         related_name='agents',
-        verbose_name="Template de prompt",
+        verbose_name=_l("Template de prompt"),
     )
     prompt_version = models.ForeignKey(
         'hadara_ai.PromptVersion',
@@ -25,7 +26,7 @@ class AgentDefinition(models.Model):
         related_name='agents',
         null=True,
         blank=True,
-        verbose_name="Version de prompt (vide = version active)",
+        verbose_name=_l("Version de prompt (vide = version active)"),
     )
 
     # Modèle : référence AIProviderConfig
@@ -33,7 +34,7 @@ class AgentDefinition(models.Model):
         'AIProviderConfig',
         on_delete=models.PROTECT,
         related_name='agents_primary',
-        verbose_name="Modèle principal",
+        verbose_name=_l("Modèle principal"),
     )
     model_fallback_1 = models.ForeignKey(
         'AIProviderConfig',
@@ -41,7 +42,7 @@ class AgentDefinition(models.Model):
         null=True,
         blank=True,
         related_name='agents_fallback1',
-        verbose_name="Modèle fallback 1",
+        verbose_name=_l("Modèle fallback 1"),
     )
     model_fallback_2 = models.ForeignKey(
         'AIProviderConfig',
@@ -49,14 +50,14 @@ class AgentDefinition(models.Model):
         null=True,
         blank=True,
         related_name='agents_fallback2',
-        verbose_name="Modèle fallback 2",
+        verbose_name=_l("Modèle fallback 2"),
     )
 
     # Outils autorisés (liste de noms de tools)
     tools_allowed = models.JSONField(
         default=list,
         blank=True,
-        verbose_name="Outils autorisés",
+        verbose_name=_l("Outils autorisés"),
     )
 
     # Limites
@@ -71,7 +72,7 @@ class AgentDefinition(models.Model):
     temperature = models.FloatField(default=0.2)
     require_confirmation = models.BooleanField(
         default=False,
-        verbose_name="Exiger confirmation avant exécution",
+        verbose_name=_l("Exiger confirmation avant exécution"),
     )
 
     # État
@@ -85,5 +86,5 @@ class AgentDefinition(models.Model):
 
     class Meta:
         ordering = ['name']
-        verbose_name = "Agent"
-        verbose_name_plural = "Agents"
+        verbose_name = _l("Agent")
+        verbose_name_plural = _l("Agents")

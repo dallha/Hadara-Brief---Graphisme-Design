@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { 
   BriefData, 
   BriefStatus, 
@@ -30,13 +31,13 @@ interface KanbanTabProps {
   onUpdateStatus: (briefId: string, status: BriefStatus) => Promise<void>;
 }
 
-const KANBAN_COLUMNS: { id: BriefStatus; title: string; color: string; border: string; bg: string; icon: any }[] = [
-  { id: 'nouveau', title: 'Briefs Reçus', color: 'text-amber-400', border: 'border-amber-500/40', bg: 'bg-amber-500/10', icon: FileText },
-  { id: 'devis_envoye', title: 'Devis Transmis', color: 'text-blue-400', border: 'border-blue-500/40', bg: 'bg-blue-500/10', icon: Clock },
-  { id: 'acompte_recu', title: 'Acompte 50% Validé', color: 'text-emerald-400', border: 'border-emerald-500/40', bg: 'bg-emerald-500/10', icon: DollarSign },
-  { id: 'en_creation', title: 'En Création', color: 'text-purple-400', border: 'border-purple-500/40', bg: 'bg-purple-500/10', icon: Sparkles },
-  { id: 'validation', title: 'En Validation', color: 'text-orange-400', border: 'border-orange-500/40', bg: 'bg-orange-500/10', icon: CheckCircle2 },
-  { id: 'termine', title: 'Livrés & Terminés', color: 'text-teal-400', border: 'border-teal-500/40', bg: 'bg-teal-500/10', icon: ShieldCheck },
+const KANBAN_COLUMNS: { id: BriefStatus; color: string; border: string; bg: string; icon: any }[] = [
+  { id: 'nouveau', color: 'text-amber-400', border: 'border-amber-500/40', bg: 'bg-amber-500/10', icon: FileText },
+  { id: 'devis_envoye', color: 'text-blue-400', border: 'border-blue-500/40', bg: 'bg-blue-500/10', icon: Clock },
+  { id: 'acompte_recu', color: 'text-emerald-400', border: 'border-emerald-500/40', bg: 'bg-emerald-500/10', icon: DollarSign },
+  { id: 'en_creation', color: 'text-purple-400', border: 'border-purple-500/40', bg: 'bg-purple-500/10', icon: Sparkles },
+  { id: 'validation', color: 'text-orange-400', border: 'border-orange-500/40', bg: 'bg-orange-500/10', icon: CheckCircle2 },
+  { id: 'termine', color: 'text-teal-400', border: 'border-teal-500/40', bg: 'bg-teal-500/10', icon: ShieldCheck },
 ];
 
 export const KanbanTab: React.FC<KanbanTabProps> = ({
@@ -45,6 +46,7 @@ export const KanbanTab: React.FC<KanbanTabProps> = ({
   onOpenProject360,
   onUpdateStatus,
 }) => {
+  const { t } = useTranslation('billing');
   const safeBriefs = Array.isArray(briefs) ? briefs : [];
   const [searchTerm, setSearchTerm] = useState('');
 
@@ -75,7 +77,7 @@ export const KanbanTab: React.FC<KanbanTabProps> = ({
           <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
           <input
             type="text"
-            placeholder="Rechercher dans le Kanban..."
+            placeholder={t('kanban.searchPlaceholder')}
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             className="w-full pl-10 pr-4 py-2 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 text-xs focus:border-amber-400 focus:outline-none"
@@ -83,9 +85,9 @@ export const KanbanTab: React.FC<KanbanTabProps> = ({
         </div>
 
         <div className="flex items-center space-x-3 text-xs text-slate-400">
-          <span className="font-bold text-slate-200">{safeBriefs.length} Total Projets</span>
+          <span className="font-bold text-slate-200">{t('kanban.totalProjects', { count: safeBriefs.length })}</span>
           <span>•</span>
-          <span className="text-emerald-400 font-semibold">{safeBriefs.filter(b => b.status === 'en_creation').length} En Production</span>
+          <span className="text-emerald-400 font-semibold">{t('kanban.inProduction', { count: safeBriefs.filter(b => b.status === 'en_creation').length })}</span>
         </div>
       </div>
 
@@ -102,7 +104,7 @@ export const KanbanTab: React.FC<KanbanTabProps> = ({
               <div className={`p-3 rounded-xl border ${col.bg} ${col.border} flex items-center justify-between mb-3`}>
                 <div className="flex items-center space-x-2">
                   <ColIcon className={`w-4 h-4 ${col.color}`} />
-                  <span className={`text-xs font-bold ${col.color}`}>{col.title}</span>
+                  <span className={`text-xs font-bold ${col.color}`}>{t(`kanban.columns.${col.id}`)}</span>
                 </div>
                 <span className={`px-2 py-0.5 rounded-full font-mono text-[10px] font-bold ${col.bg} ${col.color} border ${col.border}`}>
                   {colBriefs.length}
@@ -113,7 +115,7 @@ export const KanbanTab: React.FC<KanbanTabProps> = ({
               <div className="flex-1 space-y-3 overflow-y-auto max-h-[70vh] pr-0.5">
                 {colBriefs.length === 0 ? (
                   <div className="p-6 text-center border border-dashed border-slate-800/80 rounded-xl">
-                    <p className="text-[11px] text-slate-600 font-medium">Aucun projet</p>
+                    <p className="text-[11px] text-slate-600 font-medium">{t('kanban.noProject')}</p>
                   </div>
                 ) : (
                   colBriefs.map((brief) => {
@@ -153,7 +155,7 @@ export const KanbanTab: React.FC<KanbanTabProps> = ({
                         <div className="pt-2 border-t border-slate-800/80 flex justify-end text-[11px]">
                           <span className="text-[10px] text-slate-500 flex items-center gap-1">
                             <Calendar className="w-3 h-3 text-slate-600" />
-                            {brief.desiredDeliveryDate ? brief.desiredDeliveryDate.slice(-5) : 'Standard'}
+                            {brief.desiredDeliveryDate ? brief.desiredDeliveryDate.slice(-5) : t('kanban.standard')}
                           </span>
                         </div>
 
@@ -164,7 +166,7 @@ export const KanbanTab: React.FC<KanbanTabProps> = ({
                             className="w-full px-2.5 py-1.5 rounded-lg bg-amber-500/10 hover:bg-amber-500/20 text-amber-400 border border-amber-500/20 font-bold text-[10px] transition-all flex items-center justify-center space-x-1"
                           >
                             <ShieldCheck className="w-3 h-3" />
-                            <span>Gérer dans l'Admin</span>
+                            <span>{t('kanban.manageInAdmin')}</span>
                           </button>
                         </div>
                       </div>

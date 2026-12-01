@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { X, BookOpen, Zap } from 'lucide-react';
 import { BriefTemplate, ProjectType, TechnicalFormat, BriefData } from '../../../types';
+import { formatCurrency } from '../../../i18n';
 
 interface TemplateModalsProps {
   isTemplateModalOpen: boolean;
@@ -23,6 +25,7 @@ export const TemplateModals: React.FC<TemplateModalsProps> = ({
   onSaveTemplate,
   onAddNewBriefDirectly
 }) => {
+  const { t } = useTranslation('billing');
   const [templateForm, setTemplateForm] = useState<Partial<BriefTemplate>>({
     title: '', category: 'Autre', suggestedPriceFCFA: 0, description: '', projectType: 'affiche', technicalFormat: 'A3_A4', defaultMainTitle: '', defaultStylePreferences: [], defaultUsageType: 'both', requiredAssets: []
   });
@@ -38,7 +41,7 @@ export const TemplateModals: React.FC<TemplateModalsProps> = ({
     setIsGeneratingBrief(true);
     try {
       await onAddNewBriefDirectly({
-        clientName: quickGenForm.clientName || 'Client anonyme',
+        clientName: quickGenForm.clientName || t('modals.template.anonymousClient'),
         whatsapp: quickGenForm.whatsapp || '',
         organization: quickGenForm.organization || '',
         projectType: selectedTemplateForGen.projectType,
@@ -120,7 +123,7 @@ export const TemplateModals: React.FC<TemplateModalsProps> = ({
             <div className="flex items-center justify-between border-b border-slate-800 pb-4">
               <h3 className="text-lg font-serif font-bold text-slate-100 flex items-center space-x-2">
                 <BookOpen className="w-5 h-5 text-amber-400" />
-                <span>{editingTemplate ? 'Modifier le Modèle de Brief' : 'Créer un Nouveau Modèle de Brief'}</span>
+                <span>{editingTemplate ? t('modals.template.editTitle') : t('modals.template.createTitle')}</span>
               </h3>
               <button
                 type="button"
@@ -133,11 +136,11 @@ export const TemplateModals: React.FC<TemplateModalsProps> = ({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
               <div className="sm:col-span-2">
-                <label className="text-slate-300 font-bold block mb-1">Nom du Modèle *</label>
+                <label className="text-slate-300 font-bold block mb-1">{t('modals.template.nameLabel')}</label>
                 <input
                   type="text"
                   required
-                  placeholder="Ex: Affiche & Bâche Gamou Annuel Dahira"
+                  placeholder={t('modals.template.namePlaceholder')}
                   value={templateForm.title}
                   onChange={(e) => setTemplateForm({ ...templateForm, title: e.target.value })}
                   className="w-full p-2.5 rounded-xl bg-slate-950 border border-slate-800 text-slate-100 focus:outline-none focus:border-amber-400"
@@ -145,11 +148,11 @@ export const TemplateModals: React.FC<TemplateModalsProps> = ({
               </div>
 
               <div>
-                <label className="text-slate-300 font-bold block mb-1">Catégorie</label>
+                <label className="text-slate-300 font-bold block mb-1">{t('modals.template.categoryLabel')}</label>
                 <input
                   type="text"
                   required
-                  placeholder="Ex: Magal, Gamou, Conférences..."
+                  placeholder={t('modals.template.categoryPlaceholder')}
                   value={templateForm.category}
                   onChange={(e) => setTemplateForm({ ...templateForm, category: e.target.value })}
                   className="w-full p-2.5 rounded-xl bg-slate-950 border border-slate-800 text-slate-100 focus:outline-none focus:border-amber-400"
@@ -157,7 +160,7 @@ export const TemplateModals: React.FC<TemplateModalsProps> = ({
               </div>
 
               <div>
-                <label className="text-slate-300 font-bold block mb-1">Tarif Suggéré (FCFA)</label>
+                <label className="text-slate-300 font-bold block mb-1">{t('modals.template.priceLabel')}</label>
                 <input
                   type="number"
                   required
@@ -168,10 +171,10 @@ export const TemplateModals: React.FC<TemplateModalsProps> = ({
               </div>
 
               <div className="sm:col-span-2">
-                <label className="text-slate-300 font-bold block mb-1">Description du Modèle</label>
+                <label className="text-slate-300 font-bold block mb-1">{t('modals.template.descLabel')}</label>
                 <textarea
                   rows={2}
-                  placeholder="Expliquer dans quel cas réutiliser ce modèle..."
+                  placeholder={t('modals.template.descPlaceholder')}
                   value={templateForm.description}
                   onChange={(e) => setTemplateForm({ ...templateForm, description: e.target.value })}
                   className="w-full p-2.5 rounded-xl bg-slate-950 border border-slate-800 text-slate-100 focus:outline-none focus:border-amber-400"
@@ -179,42 +182,42 @@ export const TemplateModals: React.FC<TemplateModalsProps> = ({
               </div>
 
               <div>
-                <label className="text-slate-300 font-bold block mb-1">Type de Projet</label>
+                <label className="text-slate-300 font-bold block mb-1">{t('modals.template.projectTypeLabel')}</label>
                 <select
                   value={templateForm.projectType}
                   onChange={(e) => setTemplateForm({ ...templateForm, projectType: e.target.value as ProjectType })}
                   className="w-full p-2.5 rounded-xl bg-slate-950 border border-slate-800 text-slate-100 focus:outline-none"
                 >
-                  <option value="affiche">Affiche événementielle</option>
-                  <option value="bache">Bâche / Banderole</option>
-                  <option value="flyer">Flyer (A5 / A6)</option>
-                  <option value="identite_visuelle">Identité Visuelle / Logo</option>
-                  <option value="pack_starter">Pack "Starter"</option>
-                  <option value="pack_event">Pack "Event Global"</option>
+                  <option value="affiche">{t('modals.template.projectTypes.affiche')}</option>
+                  <option value="bache">{t('modals.template.projectTypes.bache')}</option>
+                  <option value="flyer">{t('modals.template.projectTypes.flyer')}</option>
+                  <option value="identite_visuelle">{t('modals.template.projectTypes.identite_visuelle')}</option>
+                  <option value="pack_starter">{t('modals.template.projectTypes.pack_starter')}</option>
+                  <option value="pack_event">{t('modals.template.projectTypes.pack_event')}</option>
                 </select>
               </div>
 
               <div>
-                <label className="text-slate-300 font-bold block mb-1">Format Technique</label>
+                <label className="text-slate-300 font-bold block mb-1">{t('modals.template.formatLabel')}</label>
                 <select
                   value={templateForm.technicalFormat}
                   onChange={(e) => setTemplateForm({ ...templateForm, technicalFormat: e.target.value as TechnicalFormat })}
                   className="w-full p-2.5 rounded-xl bg-slate-950 border border-slate-800 text-slate-100 focus:outline-none"
                 >
-                  <option value="A3_A4">Affiche A3 / A4 HD</option>
-                  <option value="bache_3x1">Bâche Grand Format (3x1.5m)</option>
-                  <option value="flyer_A5">Flyer A5 Recto/Verso</option>
-                  <option value="post_RS">Post Réseaux Sociaux</option>
-                  <option value="story_vertical">Story Vertical (9:16)</option>
-                  <option value="sur_mesure">Sur Mesure</option>
+                  <option value="A3_A4">{t('modals.template.formats.A3_A4')}</option>
+                  <option value="bache_3x1">{t('modals.template.formats.bache_3x1')}</option>
+                  <option value="flyer_A5">{t('modals.template.formats.flyer_A5')}</option>
+                  <option value="post_RS">{t('modals.template.formats.post_RS')}</option>
+                  <option value="story_vertical">{t('modals.template.formats.story_vertical')}</option>
+                  <option value="sur_mesure">{t('modals.template.formats.sur_mesure')}</option>
                 </select>
               </div>
 
               <div className="sm:col-span-2">
-                <label className="text-slate-300 font-bold block mb-1">Titre Principal par Défaut</label>
+                <label className="text-slate-300 font-bold block mb-1">{t('modals.template.defaultTitleLabel')}</label>
                 <input
                   type="text"
-                  placeholder="Ex: MAWLID AL-NABI — GAMOU ANNUEL"
+                  placeholder={t('modals.template.defaultTitlePlaceholder')}
                   value={templateForm.defaultMainTitle}
                   onChange={(e) => setTemplateForm({ ...templateForm, defaultMainTitle: e.target.value })}
                   className="w-full p-2.5 rounded-xl bg-slate-950 border border-slate-800 text-slate-100 focus:outline-none focus:border-amber-400"
@@ -222,10 +225,10 @@ export const TemplateModals: React.FC<TemplateModalsProps> = ({
               </div>
 
               <div className="sm:col-span-2">
-                <label className="text-slate-300 font-bold block mb-1">Texte / Programme par Défaut</label>
+                <label className="text-slate-300 font-bold block mb-1">{t('modals.template.defaultTextLabel')}</label>
                 <textarea
                   rows={3}
-                  placeholder="Récitation du Saint Coran & Zikr..."
+                  placeholder={t('modals.template.defaultTextPlaceholder')}
                   value={templateForm.defaultFullTextContent}
                   onChange={(e) => setTemplateForm({ ...templateForm, defaultFullTextContent: e.target.value })}
                   className="w-full p-2.5 rounded-xl bg-slate-950 border border-slate-800 text-slate-100 font-mono focus:outline-none focus:border-amber-400 text-xs"
@@ -233,10 +236,10 @@ export const TemplateModals: React.FC<TemplateModalsProps> = ({
               </div>
 
               <div>
-                <label className="text-slate-300 font-bold block mb-1">Couleurs Préférées</label>
+                <label className="text-slate-300 font-bold block mb-1">{t('modals.template.preferredColorsLabel')}</label>
                 <input
                   type="text"
-                  placeholder="Vert Émeraude, Doré, Blanc"
+                  placeholder={t('modals.template.preferredColorsPlaceholder')}
                   value={templateForm.preferredColors}
                   onChange={(e) => setTemplateForm({ ...templateForm, preferredColors: e.target.value })}
                   className="w-full p-2.5 rounded-xl bg-slate-950 border border-slate-800 text-slate-100 focus:outline-none"
@@ -244,10 +247,10 @@ export const TemplateModals: React.FC<TemplateModalsProps> = ({
               </div>
 
               <div>
-                <label className="text-slate-300 font-bold block mb-1">Couleurs à Éviter</label>
+                <label className="text-slate-300 font-bold block mb-1">{t('modals.template.avoidColorsLabel')}</label>
                 <input
                   type="text"
-                  placeholder="Rouge vif, Fluo"
+                  placeholder={t('modals.template.avoidColorsPlaceholder')}
                   value={templateForm.avoidColors}
                   onChange={(e) => setTemplateForm({ ...templateForm, avoidColors: e.target.value })}
                   className="w-full p-2.5 rounded-xl bg-slate-950 border border-slate-800 text-slate-100 focus:outline-none"
@@ -261,13 +264,13 @@ export const TemplateModals: React.FC<TemplateModalsProps> = ({
                 onClick={() => setIsTemplateModalOpen(false)}
                 className="px-5 py-2 rounded-xl bg-slate-800 text-slate-300 font-bold text-xs"
               >
-                Annuler
+                {t('common:actions.cancel')}
               </button>
               <button
                 type="submit"
                 className="px-6 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs shadow-md"
               >
-                {editingTemplate ? 'Mettre à jour' : 'Enregistrer le Modèle'}
+                {editingTemplate ? t('modals.template.updateBtn') : t('modals.template.saveTemplateBtn')}
               </button>
             </div>
           </form>
@@ -282,11 +285,11 @@ export const TemplateModals: React.FC<TemplateModalsProps> = ({
             <div className="flex items-center justify-between border-b border-slate-800 pb-4">
               <div className="space-y-1">
                 <span className="text-[10px] font-bold text-amber-400 uppercase tracking-wide">
-                  Génération Rapide de Projet
+                  {t('modals.template.quickGenEyebrow')}
                 </span>
                 <h3 className="text-lg font-serif font-bold text-slate-100 flex items-center space-x-2">
                   <Zap className="w-5 h-5 text-amber-400" />
-                  <span>Projet basé sur "{selectedTemplateForGen.title}"</span>
+                  <span>{t('modals.template.quickGenTitle', { title: selectedTemplateForGen.title })}</span>
                 </h3>
               </div>
               <button
@@ -300,28 +303,28 @@ export const TemplateModals: React.FC<TemplateModalsProps> = ({
 
             {/* Template Summary Preview */}
             <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2 text-xs">
-              <p className="text-slate-400 font-bold">Préconfiguration appliquée :</p>
+              <p className="text-slate-400 font-bold">{t('modals.template.presetApplied')}</p>
               <div className="flex flex-wrap gap-2 text-[11px]">
                 <span className="px-2 py-0.5 rounded bg-amber-500/10 text-amber-400 border border-amber-500/20 font-mono font-bold">
-                  Tarif : {selectedTemplateForGen.suggestedPriceFCFA.toLocaleString('fr-FR')} FCFA
+                  {t('modals.template.rateLabel', { price: formatCurrency(selectedTemplateForGen.suggestedPriceFCFA) })}
                 </span>
                 <span className="px-2 py-0.5 rounded bg-slate-900 text-slate-300 border border-slate-800 capitalize">
                   {selectedTemplateForGen.projectType}
                 </span>
               </div>
               <p className="text-slate-300 font-mono text-[11px] truncate">
-                Titre : "{selectedTemplateForGen.defaultMainTitle}"
+                {t('modals.template.titlePreview', { title: selectedTemplateForGen.defaultMainTitle })}
               </p>
             </div>
 
             {/* Client Info Inputs */}
             <div className="space-y-4 text-xs">
               <div>
-                <label className="text-slate-300 font-bold block mb-1">Nom du Client / Responsable *</label>
+                <label className="text-slate-300 font-bold block mb-1">{t('modals.template.clientNameLabel')}</label>
                 <input
                   type="text"
                   required
-                  placeholder="Nom et prénom du client / responsable"
+                  placeholder={t('modals.template.clientNamePlaceholder')}
                   value={quickGenForm.clientName}
                   onChange={(e) => setQuickGenForm({ ...quickGenForm, clientName: e.target.value })}
                   className="w-full p-2.5 rounded-xl bg-slate-950 border border-slate-800 text-slate-100 focus:outline-none focus:border-amber-400"
@@ -329,10 +332,10 @@ export const TemplateModals: React.FC<TemplateModalsProps> = ({
               </div>
 
               <div>
-                <label className="text-slate-300 font-bold block mb-1">Nom de l'Organisation / Dahira</label>
+                <label className="text-slate-300 font-bold block mb-1">{t('modals.template.orgLabel')}</label>
                 <input
                   type="text"
-                  placeholder="Ex: Dahira Mafatikhul Bichri"
+                  placeholder={t('modals.template.orgPlaceholder')}
                   value={quickGenForm.organization}
                   onChange={(e) => setQuickGenForm({ ...quickGenForm, organization: e.target.value })}
                   className="w-full p-2.5 rounded-xl bg-slate-950 border border-slate-800 text-slate-100 focus:outline-none focus:border-amber-400"
@@ -340,11 +343,11 @@ export const TemplateModals: React.FC<TemplateModalsProps> = ({
               </div>
 
               <div>
-                <label className="text-slate-300 font-bold block mb-1">Numéro WhatsApp du Client *</label>
+                <label className="text-slate-300 font-bold block mb-1">{t('modals.template.whatsappLabel')}</label>
                 <input
                   type="text"
                   required
-                  placeholder="Ex: +221 77 123 45 67"
+                  placeholder={t('modals.template.whatsappPlaceholder')}
                   value={quickGenForm.whatsapp}
                   onChange={(e) => setQuickGenForm({ ...quickGenForm, whatsapp: e.target.value })}
                   className="w-full p-2.5 rounded-xl bg-slate-950 border border-slate-800 text-emerald-400 font-mono font-bold focus:outline-none focus:border-amber-400"
@@ -352,7 +355,7 @@ export const TemplateModals: React.FC<TemplateModalsProps> = ({
               </div>
 
               <div>
-                <label className="text-slate-300 font-bold block mb-1">Date Souhaitée de Livraison</label>
+                <label className="text-slate-300 font-bold block mb-1">{t('modals.template.deliveryDateLabel')}</label>
                 <input
                   type="date"
                   required
@@ -369,7 +372,7 @@ export const TemplateModals: React.FC<TemplateModalsProps> = ({
                 onClick={() => setSelectedTemplateForGen(null)}
                 className="px-5 py-2 rounded-xl bg-slate-800 text-slate-300 font-bold text-xs"
               >
-                Annuler
+                {t('common:actions.cancel')}
               </button>
               <button
                 type="submit"
@@ -377,11 +380,11 @@ export const TemplateModals: React.FC<TemplateModalsProps> = ({
                 className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-amber-400 hover:brightness-110 text-slate-950 font-extrabold text-xs shadow-md transition-all flex items-center space-x-2"
               >
                 {isGeneratingBrief ? (
-                  <span>Génération...</span>
+                  <span>{t('modals.template.generating')}</span>
                 ) : (
                   <>
                     <Zap className="w-4 h-4" />
-                    <span>Créer le Brief Client</span>
+                    <span>{t('modals.template.createClientBrief')}</span>
                   </>
                 )}
               </button>

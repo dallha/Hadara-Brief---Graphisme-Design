@@ -1,7 +1,9 @@
-import React, { useState, useRef } from 'react';
+import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { Printer, Plus, Trash2, Sparkles, Building2 } from 'lucide-react';
 import { ToolsNav } from './ToolsNav';
+import { formatDate, getIntlLocale } from '../i18n';
 
 interface InvoiceItem {
   id: string;
@@ -11,6 +13,7 @@ interface InvoiceItem {
 }
 
 export const InvoiceTool: React.FC<{ onGoToBrief: () => void }> = ({ onGoToBrief }) => {
+  const { t, i18n } = useTranslation('tools');
   const [invoiceNumber, setInvoiceNumber] = useState('FAC-2026-001');
   const [date, setDate] = useState(new Date().toISOString().split('T')[0]);
   const [myCompany, setMyCompany] = useState('');
@@ -19,10 +22,11 @@ export const InvoiceTool: React.FC<{ onGoToBrief: () => void }> = ({ onGoToBrief
   const [clientName, setClientName] = useState('');
   const [clientAddress, setClientAddress] = useState('');
   const [items, setItems] = useState<InvoiceItem[]>([
-    { id: '1', name: 'Service de création', price: 15000, quantity: 1 }
+    { id: '1', name: t('invoice.defaultItemName'), price: 15000, quantity: 1 }
   ]);
   const [currency, setCurrency] = useState('FCFA');
   const [taxRate, setTaxRate] = useState(0);
+  const locale = getIntlLocale(i18n.language);
 
   const subtotal = items.reduce((sum, item) => sum + (item.price * item.quantity), 0);
   const taxAmount = (subtotal * taxRate) / 100;
@@ -47,22 +51,16 @@ export const InvoiceTool: React.FC<{ onGoToBrief: () => void }> = ({ onGoToBrief
       <tr>
         <td style="padding:10px 4px;border-bottom:1px solid #e2e8f0;">${item.name || '—'}</td>
         <td style="padding:10px 4px;border-bottom:1px solid #e2e8f0;text-align:center;">${item.quantity}</td>
-        <td style="padding:10px 4px;border-bottom:1px solid #e2e8f0;text-align:right;">${(item.price || 0).toLocaleString('fr-FR')}</td>
-        <td style="padding:10px 4px;border-bottom:1px solid #e2e8f0;text-align:right;font-weight:700;">${((item.price || 0) * (item.quantity || 1)).toLocaleString('fr-FR')} ${currency}</td>
+        <td style="padding:10px 4px;border-bottom:1px solid #e2e8f0;text-align:right;">${(item.price || 0).toLocaleString(locale)}</td>
+        <td style="padding:10px 4px;border-bottom:1px solid #e2e8f0;text-align:right;font-weight:700;">${((item.price || 0) * (item.quantity || 1)).toLocaleString(locale)} ${currency}</td>
       </tr>
     `).join('');
 
-    const taxRow = taxRate > 0 ? `
-      <tr>
-        <td colspan="3" style="text-align:right;padding:6px 4px;color:#64748b;font-size:13px;">TVA (${taxRate}%)</td>
-        <td style="text-align:right;padding:6px 4px;color:#64748b;font-size:13px;">${taxAmount.toLocaleString('fr-FR')} ${currency}</td>
-      </tr>` : '';
-
     const html = `<!DOCTYPE html>
-<html lang="fr">
+<html lang="${i18n.language || 'fr'}" dir="${i18n.language === 'ar' ? 'rtl' : 'ltr'}">
 <head>
   <meta charset="UTF-8"/>
-  <title>Facture ${invoiceNumber}</title>
+  <title>${t('invoice.invoiceDocTitle')} ${invoiceNumber}</title>
   <style>
     @page { size: A4; margin: 15mm 15mm 15mm 15mm; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -96,32 +94,32 @@ export const InvoiceTool: React.FC<{ onGoToBrief: () => void }> = ({ onGoToBrief
 <body>
   <div class="header">
     <div class="emitter">
-      <h2>${myCompany || 'Votre Entreprise'}</h2>
+      <h2>${myCompany || t('invoice.defaultCompany')}</h2>
       ${myAddress ? `<p>${myAddress.replace(/\n/g, '<br/>')}</p>` : ''}
       ${myPhone ? `<p>${myPhone}</p>` : ''}
     </div>
     <div class="invoice-meta">
-      <h1>Facture</h1>
+      <h1>${t('invoice.invoiceDocTitle')}</h1>
       <table>
-        <tr><td>N° :</td><td>${invoiceNumber}</td></tr>
-        <tr><td>Date :</td><td>${new Date(date).toLocaleDateString('fr-FR', { day: '2-digit', month: 'long', year: 'numeric' })}</td></tr>
+        <tr><td>${t('invoice.numberLabel')}</td><td>${invoiceNumber}</td></tr>
+        <tr><td>${t('invoice.dateLabel')}</td><td>${formatDate(date, { day: '2-digit', month: 'long', year: 'numeric' })}</td></tr>
       </table>
     </div>
   </div>
 
   <div class="client-box">
-    <div class="label">Facturé à :</div>
-    <h3>${clientName || 'Nom du client'}</h3>
+    <div class="label">${t('invoice.billedTo')}</div>
+    <h3>${clientName || t('invoice.defaultClient')}</h3>
     ${clientAddress ? `<p>${clientAddress.replace(/\n/g, '<br/>')}</p>` : ''}
   </div>
 
   <table class="items">
     <thead>
       <tr>
-        <td>Désignation</td>
-        <td>Qté</td>
-        <td>Prix Unitaire</td>
-        <td>Total</td>
+        <td>${t('invoice.colDesignation')}</td>
+        <td>${t('invoice.colQty')}</td>
+        <td>${t('invoice.colUnitPriceFull')}</td>
+        <td>${t('invoice.colTotal')}</td>
       </tr>
     </thead>
     <tbody>
@@ -131,13 +129,13 @@ export const InvoiceTool: React.FC<{ onGoToBrief: () => void }> = ({ onGoToBrief
 
   <div class="totals">
     <div class="totals-box">
-      <div class="row"><span>Sous-total</span><span>${subtotal.toLocaleString('fr-FR')} ${currency}</span></div>
-      ${taxRate > 0 ? `<div class="row"><span>TVA (${taxRate}%)</span><span>${taxAmount.toLocaleString('fr-FR')} ${currency}</span></div>` : ''}
-      <div class="total"><span>TOTAL TTC</span><span class="amount">${total.toLocaleString('fr-FR')} ${currency}</span></div>
+      <div class="row"><span>${t('invoice.subtotal')}</span><span>${subtotal.toLocaleString(locale)} ${currency}</span></div>
+      ${taxRate > 0 ? `<div class="row"><span>${t('invoice.vat', { rate: taxRate })}</span><span>${taxAmount.toLocaleString(locale)} ${currency}</span></div>` : ''}
+      <div class="total"><span>${t('invoice.totalTtc')}</span><span class="amount">${total.toLocaleString(locale)} ${currency}</span></div>
     </div>
   </div>
 
-  <div class="footer"><p>Merci pour votre confiance.</p></div>
+  <div class="footer"><p>${t('invoice.footerThanks')}</p></div>
 
   <script>
     window.onload = function() { window.print(); window.close(); }
@@ -164,13 +162,13 @@ export const InvoiceTool: React.FC<{ onGoToBrief: () => void }> = ({ onGoToBrief
         <ToolsNav />
         <div className="inline-flex items-center space-x-2 px-4 py-2 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-300 text-xs font-semibold">
           <Sparkles className="w-4 h-4" />
-          <span>Outils Gratuits Hadara Studio</span>
+          <span>{t('common.freeToolsBadge')}</span>
         </div>
         <h1 className="text-2xl sm:text-5xl font-serif font-extrabold text-slate-100">
-          Générateur de <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-amber-600">Factures</span>
+          {t('invoice.titlePrefix')} <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-amber-600">{t('invoice.titleHighlight')}</span>
         </h1>
         <p className="text-slate-400 text-sm max-w-2xl mx-auto">
-          Créez des factures professionnelles en quelques clics et exportez en PDF.
+          {t('invoice.subtitle')}
         </p>
       </motion.div>
 
@@ -178,7 +176,7 @@ export const InvoiceTool: React.FC<{ onGoToBrief: () => void }> = ({ onGoToBrief
       <div className="flex flex-col sm:flex-row gap-3 justify-between items-stretch sm:items-center bg-slate-900/50 p-4 rounded-2xl border border-slate-800">
         <div className="flex gap-3 items-center">
           <div className="space-y-1 flex-1">
-            <label className="text-xs text-slate-400 uppercase font-bold">Devise</label>
+            <label className="text-xs text-slate-400 uppercase font-bold">{t('invoice.currencyLabel')}</label>
             <input
               type="text"
               value={currency}
@@ -187,7 +185,7 @@ export const InvoiceTool: React.FC<{ onGoToBrief: () => void }> = ({ onGoToBrief
             />
           </div>
           <div className="space-y-1 flex-1">
-            <label className="text-xs text-slate-400 uppercase font-bold">TVA (%)</label>
+            <label className="text-xs text-slate-400 uppercase font-bold">{t('invoice.taxLabel')}</label>
             <input
               type="number"
               value={taxRate}
@@ -202,7 +200,7 @@ export const InvoiceTool: React.FC<{ onGoToBrief: () => void }> = ({ onGoToBrief
           className="w-full sm:w-auto px-6 py-3 bg-amber-500 hover:bg-amber-400 active:scale-95 text-slate-950 font-bold rounded-xl flex items-center justify-center gap-2 transition-all"
         >
           <Printer className="w-5 h-5" />
-          <span>Imprimer / PDF</span>
+          <span>{t('invoice.printPdf')}</span>
         </button>
       </div>
 
@@ -215,17 +213,17 @@ export const InvoiceTool: React.FC<{ onGoToBrief: () => void }> = ({ onGoToBrief
             <div className="space-y-2 flex-1">
               <div className="flex items-center gap-2 text-amber-600 mb-2">
                 <Building2 className="w-4 h-4" />
-                <span className="font-bold text-xs">VOS INFORMATIONS</span>
+                <span className="font-bold text-xs">{t('invoice.yourInfo')}</span>
               </div>
               <input
                 type="text"
-                placeholder="Votre Nom ou Entreprise"
+                placeholder={t('invoice.companyPlaceholder')}
                 value={myCompany}
                 onChange={e => setMyCompany(e.target.value)}
                 className="w-full text-lg sm:text-2xl font-black bg-transparent border-b border-slate-200 focus:border-amber-400 focus:outline-none pb-1 placeholder:text-slate-300"
               />
               <textarea
-                placeholder="Adresse (Optionnel)"
+                placeholder={t('invoice.addressPlaceholder')}
                 value={myAddress}
                 onChange={e => setMyAddress(e.target.value)}
                 className="w-full text-sm text-slate-600 bg-transparent border-none focus:outline-none resize-none placeholder:text-slate-300"
@@ -233,7 +231,7 @@ export const InvoiceTool: React.FC<{ onGoToBrief: () => void }> = ({ onGoToBrief
               />
               <input
                 type="text"
-                placeholder="Numéro de téléphone"
+                placeholder={t('invoice.phonePlaceholder')}
                 value={myPhone}
                 onChange={e => setMyPhone(e.target.value)}
                 className="w-full text-sm text-slate-600 bg-transparent border-none focus:outline-none placeholder:text-slate-300"
@@ -241,9 +239,9 @@ export const InvoiceTool: React.FC<{ onGoToBrief: () => void }> = ({ onGoToBrief
             </div>
 
             <div className="text-right flex-shrink-0">
-              <h2 className="text-3xl sm:text-5xl font-black text-slate-800 uppercase tracking-widest mb-3">FACTURE</h2>
+              <h2 className="text-3xl sm:text-5xl font-black text-slate-800 uppercase tracking-widest mb-3">{t('invoice.invoiceHeading')}</h2>
               <div className="flex items-center justify-end gap-2 text-sm font-medium text-slate-700 mb-1">
-                <span>N° :</span>
+                <span>{t('invoice.numberLabel')}</span>
                 <input
                   type="text"
                   value={invoiceNumber}
@@ -252,7 +250,7 @@ export const InvoiceTool: React.FC<{ onGoToBrief: () => void }> = ({ onGoToBrief
                 />
               </div>
               <div className="flex items-center justify-end gap-2 text-sm font-medium text-slate-700">
-                <span>Date :</span>
+                <span>{t('invoice.dateLabel')}</span>
                 <input
                   type="date"
                   value={date}
@@ -265,16 +263,16 @@ export const InvoiceTool: React.FC<{ onGoToBrief: () => void }> = ({ onGoToBrief
 
           {/* Client */}
           <div className="bg-slate-50 p-4 rounded-xl border border-slate-100">
-            <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Facturé à :</p>
+            <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">{t('invoice.billedTo')}</p>
             <input
               type="text"
-              placeholder="Nom du Client"
+              placeholder={t('invoice.clientNamePlaceholder')}
               value={clientName}
               onChange={e => setClientName(e.target.value)}
               className="w-full text-base sm:text-lg font-bold bg-transparent border-none focus:outline-none placeholder:text-slate-300 text-slate-900"
             />
             <textarea
-              placeholder="Adresse du Client"
+              placeholder={t('invoice.clientAddressPlaceholder')}
               value={clientAddress}
               onChange={e => setClientAddress(e.target.value)}
               className="w-full text-sm text-slate-600 bg-transparent border-none focus:outline-none resize-none placeholder:text-slate-300"
@@ -286,10 +284,10 @@ export const InvoiceTool: React.FC<{ onGoToBrief: () => void }> = ({ onGoToBrief
           <div className="overflow-x-auto -mx-5 sm:mx-0">
             <div className="min-w-[480px] px-5 sm:px-0">
               <div className="grid grid-cols-12 gap-2 text-xs font-bold text-white uppercase bg-slate-800 rounded-lg px-3 py-2 mb-2">
-                <div className="col-span-5">Désignation</div>
-                <div className="col-span-2 text-center">Qté</div>
-                <div className="col-span-2 text-right">Prix Unit.</div>
-                <div className="col-span-3 text-right">Total</div>
+                <div className="col-span-5">{t('invoice.colDesignation')}</div>
+                <div className="col-span-2 text-center">{t('invoice.colQty')}</div>
+                <div className="col-span-2 text-right">{t('invoice.colUnitPrice')}</div>
+                <div className="col-span-3 text-right">{t('invoice.colTotal')}</div>
               </div>
 
               {items.map((item) => (
@@ -297,7 +295,7 @@ export const InvoiceTool: React.FC<{ onGoToBrief: () => void }> = ({ onGoToBrief
                   <div className="col-span-5">
                     <input
                       type="text"
-                      placeholder="Description..."
+                      placeholder={t('invoice.itemPlaceholder')}
                       value={item.name}
                       onChange={e => updateItem(item.id, 'name', e.target.value)}
                       className="w-full font-medium text-slate-800 bg-transparent border-none focus:outline-none placeholder:text-slate-300 text-sm"
@@ -322,7 +320,7 @@ export const InvoiceTool: React.FC<{ onGoToBrief: () => void }> = ({ onGoToBrief
                     />
                   </div>
                   <div className="col-span-3 text-right font-mono font-bold text-slate-800 text-sm">
-                    {((item.price || 0) * (item.quantity || 1)).toLocaleString('fr-FR')} {currency}
+                    {((item.price || 0) * (item.quantity || 1)).toLocaleString(locale)} {currency}
                   </div>
                   {items.length > 1 && (
                     <button
@@ -340,7 +338,7 @@ export const InvoiceTool: React.FC<{ onGoToBrief: () => void }> = ({ onGoToBrief
                 className="flex items-center gap-2 text-sm font-bold text-amber-600 hover:text-amber-700 transition-colors py-3"
               >
                 <Plus className="w-4 h-4" />
-                Ajouter une ligne
+                {t('invoice.addLine')}
               </button>
             </div>
           </div>
@@ -349,25 +347,25 @@ export const InvoiceTool: React.FC<{ onGoToBrief: () => void }> = ({ onGoToBrief
           <div className="flex justify-end">
             <div className="w-full sm:w-64 space-y-2">
               <div className="flex justify-between text-sm text-slate-500">
-                <span>Sous-total</span>
-                <span className="font-mono">{subtotal.toLocaleString('fr-FR')} {currency}</span>
+                <span>{t('invoice.subtotal')}</span>
+                <span className="font-mono">{subtotal.toLocaleString(locale)} {currency}</span>
               </div>
               {taxRate > 0 && (
                 <div className="flex justify-between text-sm text-slate-500">
-                  <span>TVA ({taxRate}%)</span>
-                  <span className="font-mono">{taxAmount.toLocaleString('fr-FR')} {currency}</span>
+                  <span>{t('invoice.vat', { rate: taxRate })}</span>
+                  <span className="font-mono">{taxAmount.toLocaleString(locale)} {currency}</span>
                 </div>
               )}
               <div className="flex justify-between text-lg font-black text-slate-900 border-t-2 border-slate-900 pt-3">
-                <span>TOTAL TTC</span>
-                <span className="font-mono text-amber-600">{total.toLocaleString('fr-FR')} {currency}</span>
+                <span>{t('invoice.totalTtc')}</span>
+                <span className="font-mono text-amber-600">{total.toLocaleString(locale)} {currency}</span>
               </div>
             </div>
           </div>
 
           {/* Footer */}
           <div className="pt-4 border-t border-slate-100 text-center text-xs text-slate-400">
-            <p>Merci pour votre confiance.</p>
+            <p>{t('invoice.footerThanks')}</p>
           </div>
         </div>
       </div>
@@ -380,17 +378,17 @@ export const InvoiceTool: React.FC<{ onGoToBrief: () => void }> = ({ onGoToBrief
         className="max-w-3xl mx-auto text-center p-6 sm:p-12 rounded-[2rem] bg-gradient-to-br from-[#335A79] to-[#184260] border border-blue-400/20 shadow-2xl"
       >
         <h3 className="text-xl sm:text-2xl font-serif font-bold text-white mb-3">
-          Votre facture manque de style ?
+          {t('invoice.ctaTitle')}
         </h3>
         <p className="text-blue-100/80 mb-6 text-sm leading-relaxed">
-          Un design professionnel inspire confiance à vos clients. Confiez la création de votre logo au Studio Hadara.
+          {t('invoice.ctaSubtitle')}
         </p>
         <button
           onClick={onGoToBrief}
           className="w-full sm:w-auto px-8 py-4 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold rounded-2xl flex items-center justify-center gap-3 transition-colors shadow-lg shadow-amber-500/20 mx-auto"
         >
           <Sparkles className="w-5 h-5" />
-          <span>Créer mon Identité Visuelle</span>
+          <span>{t('invoice.ctaBtn')}</span>
         </button>
       </motion.div>
     </div>

@@ -4,6 +4,8 @@ import json
 import logging
 from typing import Any
 
+from django.utils.translation import gettext as _
+
 from hadara_ai.providers.base import AIResponse
 from hadara_ai.providers.registry import ProviderRegistry
 
@@ -27,7 +29,7 @@ def get_ai_response(
     """Facade unifiée pour les appels IA."""
     provider = _registry.get_provider(model)
     if not provider:
-        raise ValueError(f"Provider non disponible pour le modèle: {model}")
+        raise ValueError(_("Provider non disponible pour le modèle: %(model)s") % {"model": model})
 
     if json_mode:
         return provider.chat_json(messages, **kwargs)
@@ -137,14 +139,14 @@ def _get_fallback_ai(pricing_result: dict, reason: str) -> dict:
         "complexite_percue": pricing_result.get("score_complexite", 5),
         "decision_recommandee": "ACCEPTER SOUS RÉSERVE",
         "raison_decision": (
-            f"Analyse IA indisponible ({reason}). "
-            "Le moteur métier a été appliqué avec succès."
+            _("Analyse IA indisponible (%(reason)s). Le moteur métier a été appliqué avec succès.")
+            % {"reason": reason}
         ),
         "informations_manquantes": [
-            "Vérification manuelle requise (IA hors-ligne)"
+            _("Vérification manuelle requise (IA hors-ligne)")
         ],
         "questions_client": [],
-        "risques": ["Analyse de risques indisponible"],
+        "risques": [_("Analyse de risques indisponible")],
         "niveau_priorite": "Normal",
         "brouillon_whatsapp": "",
     }

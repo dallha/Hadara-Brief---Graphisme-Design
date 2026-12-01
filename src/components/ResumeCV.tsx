@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { HadaraLogo } from './HadaraLogo';
+import { useTranslation } from 'react-i18next';
 import { 
   User, 
   Briefcase, 
@@ -16,22 +16,15 @@ import {
   Bot, 
   Printer, 
   CheckCircle2, 
-  ExternalLink, 
   MessageSquare, 
-  ChevronRight, 
   Download,
   Star,
   Layers,
   Megaphone,
-  BookOpen,
   Monitor,
-  Film,
   Heart,
   Target,
   Check,
-  QrCode,
-  Lightbulb,
-  Clock
 } from 'lucide-react';
 
 import heroArtistImg from '../assets/hero-artist.jpg';
@@ -41,251 +34,107 @@ interface ResumeCVProps {
   onGoToPortfolio?: () => void;
 }
 
+const EXPERTISE_META = [
+  { icon: Palette, color: 'from-amber-500/20 to-amber-950/40 border-amber-500/40 text-amber-400' },
+  { icon: Megaphone, color: 'from-emerald-500/20 to-emerald-950/40 border-emerald-500/40 text-emerald-400' },
+  { icon: Layers, color: 'from-blue-500/20 to-blue-950/40 border-blue-500/40 text-blue-400' },
+  { icon: Globe, color: 'from-purple-500/20 to-purple-950/40 border-purple-500/40 text-purple-400' },
+  { icon: Video, color: 'from-rose-500/20 to-rose-950/40 border-rose-500/40 text-rose-400' },
+  { icon: Monitor, color: 'from-teal-500/20 to-teal-950/40 border-teal-500/40 text-teal-400' },
+];
+
+const ADOBE_META = [
+  { stars: 5, badgeBg: 'bg-amber-400/20 text-amber-300 border-amber-400/40' },
+  { stars: 5, badgeBg: 'bg-amber-400/20 text-amber-300 border-amber-400/40' },
+  { stars: 4, badgeBg: 'bg-emerald-400/20 text-emerald-300 border-emerald-400/40' },
+  { stars: 4, badgeBg: 'bg-emerald-400/20 text-emerald-300 border-emerald-400/40' },
+  { stars: 3, badgeBg: 'bg-blue-400/20 text-blue-300 border-blue-400/40' },
+  { stars: 4, badgeBg: 'bg-emerald-400/20 text-emerald-300 border-emerald-400/40' },
+  { stars: 2, badgeBg: 'bg-purple-400/20 text-purple-300 border-purple-400/40' },
+];
+
+const CERTIFICATIONS = [
+  {
+    title: 'Interactive Files in Adobe InDesign',
+    org: 'Khayal Academy',
+    year: '2021',
+    file: 'mrniass-Interactive-Files-In-Indesign-Khayal-Academy-Certificate-Khayal-Academy.pdf'
+  },
+  {
+    title: 'Adobe Photoshop 2021',
+    org: 'Khayal Academy',
+    year: '2022',
+    file: 'Certificat Adobe Photoshop 2021'
+  },
+  {
+    title: 'Graphs in Adobe Illustrator',
+    org: 'Khayal Academy',
+    year: '2022',
+    file: 'mrniass-Graphs-in-Adobe-Illustrator-Khayal-Academy-Certificate-Khayal-Academy.pdf'
+  },
+  {
+    title: 'Script in Adobe Illustrator',
+    org: 'Khayal Academy',
+    year: '2024',
+    file: 'alskrybt-fy-alalystrytwr-__-Script-in-illustrator-certificate.pdf'
+  },
+  {
+    title: 'Learn Basics of Adobe After Effects CC 2022 for Beginners',
+    org: 'Udemy',
+    year: '2022',
+    file: 'basic adobe after effe CD.pdf'
+  },
+  {
+    title: 'American English Language and Accent (13,5 Heures)',
+    org: 'Udemy',
+    year: '2022',
+    file: 'UC-516f7ea7-89d3-4026-84f0-171371943e12.pdf'
+  }
+];
+
 export const ResumeCV: React.FC<ResumeCVProps> = ({ onGoToBrief, onGoToPortfolio }) => {
+  const { t } = useTranslation('brief');
   const [viewMode, setViewMode] = useState<'interactive' | 'ats'>('interactive');
   const [activeTab, setActiveTab] = useState<'expertise' | 'experience' | 'education' | 'qualities'>('expertise');
 
-  const expertiseDomains = [
-    {
-      category: 'Identité Visuelle & Branding',
-      icon: Palette,
-      color: 'from-amber-500/20 to-amber-950/40 border-amber-500/40 text-amber-400',
-      items: ['Création de logos', 'Branding & Identité de marque', 'Charte graphique complète', 'Régénération d’identité']
-    },
-    {
-      category: 'Communication Événementielle',
-      icon: Megaphone,
-      color: 'from-emerald-500/20 to-emerald-950/40 border-emerald-500/40 text-emerald-400',
-      items: ['Affiches d’impact', 'Flyers & Dépliants', 'Brochures & Magazines', 'Programmes & Invitations', 'Certificats & Diplômes']
-    },
-    {
-      category: 'Supports Publicitaires Grand Format',
-      icon: Layers,
-      color: 'from-blue-500/20 to-blue-950/40 border-blue-500/40 text-blue-400',
-      items: ['Bâches grand format (Ziarra, Gamou, Magal)', 'Roll-up & Kakémonos', 'Panneaux & Enseignes', 'Signalétique événementielle']
-    },
-    {
-      category: 'Communication Digitale & Social Media',
-      icon: Globe,
-      color: 'from-purple-500/20 to-purple-950/40 border-purple-500/40 text-purple-400',
-      items: ['Visuels Facebook, Instagram, LinkedIn', 'Stories dynamiques', 'Bannières de couverture', 'Miniatures YouTube d’impact']
-    },
-    {
-      category: 'Création Audiovisuelle & Montage',
-      icon: Video,
-      color: 'from-rose-500/20 to-rose-950/40 border-rose-500/40 text-rose-400',
-      items: ['Montage vidéo (Premiere Pro)', 'Sous-titrage dynamique', 'Habillage graphique', 'Formatage réseaux (Reels, TikTok)']
-    },
-    {
-      category: 'Création de Sites Web via IA',
-      icon: Monitor,
-      color: 'from-teal-500/20 to-teal-950/40 border-teal-500/40 text-teal-400',
-      items: ['Sites vitrines modernes', 'Pages de présentation', 'Interfaces épurées', 'Conception assistée par l’IA']
-    }
-  ];
+  const expertiseDomainsText = t('cv.expertiseDomains', { returnObjects: true }) as Array<{ category: string; items: string[] }>;
+  const expertiseDomains = EXPERTISE_META.map((meta, idx) => ({
+    ...meta,
+    category: expertiseDomainsText[idx]?.category || '',
+    items: expertiseDomainsText[idx]?.items || [],
+  }));
 
-  const adobeSkills = [
-    { 
-      name: 'Adobe Photoshop', 
-      badge: 'Expert', 
-      stars: 5, 
-      badgeBg: 'bg-amber-400/20 text-amber-300 border-amber-400/40', 
-      desc: 'Retouche photo HD, affiches d’impact, bâches grand format & photomontage' 
-    },
-    { 
-      name: 'Adobe Illustrator', 
-      badge: 'Expert', 
-      stars: 5, 
-      badgeBg: 'bg-amber-400/20 text-amber-300 border-amber-400/40', 
-      desc: 'Logos, identité visuelle, illustrations vectorielles & chartes graphiques' 
-    },
-    { 
-      name: 'Adobe InDesign', 
-      badge: 'Maîtrise avancée', 
-      stars: 4, 
-      badgeBg: 'bg-emerald-400/20 text-emerald-300 border-emerald-400/40', 
-      desc: 'Brochures, magazines, catalogues, mises en page & documents interactifs' 
-    },
-    { 
-      name: 'Adobe Premiere Pro', 
-      badge: 'Maîtrise avancée', 
-      stars: 4, 
-      badgeBg: 'bg-emerald-400/20 text-emerald-300 border-emerald-400/40', 
-      desc: 'Montage vidéo professionnel, formats réseaux sociaux (Reels, TikTok) & sous-titres' 
-    },
-    { 
-      name: 'Adobe Lightroom', 
-      badge: 'Bonne maîtrise', 
-      stars: 3, 
-      badgeBg: 'bg-blue-400/20 text-blue-300 border-blue-400/40', 
-      desc: 'Colorimétrie, étalonnage & développement photo' 
-    },
-    { 
-      name: 'Adobe Acrobat Pro', 
-      badge: 'Maîtrise avancée', 
-      stars: 4, 
-      badgeBg: 'bg-emerald-400/20 text-emerald-300 border-emerald-400/40', 
-      desc: 'Pré-presse, contrôle PDF imprimeur, vérification HD & BAT' 
-    },
-    { 
-      name: 'Adobe After Effects', 
-      badge: 'Notions', 
-      stars: 2, 
-      badgeBg: 'bg-purple-400/20 text-purple-300 border-purple-400/40', 
-      desc: 'Animations simples & motion design de base' 
-    }
-  ];
+  const adobeSkillsText = t('cv.adobeSkills', { returnObjects: true }) as Array<{ name: string; badge: string; desc: string }>;
+  const adobeSkills = ADOBE_META.map((meta, idx) => ({
+    ...meta,
+    name: adobeSkillsText[idx]?.name || '',
+    badge: adobeSkillsText[idx]?.badge || '',
+    desc: adobeSkillsText[idx]?.desc || '',
+  }));
 
-  const aiSkills = [
-    'Création graphique & génération d’images (Midjourney, DALL-E)',
-    'Conception de sites web vitrines assistée par l’IA',
-    'Rédaction de contenus & prompt engineering (ChatGPT, Gemini)',
-    'Optimisation du processus créatif & automatisation des briefs'
-  ];
+  const aiSkills = t('cv.aiSkills', { returnObjects: true }) as string[];
+  const experiences = t('cv.experiences', { returnObjects: true }) as Array<{
+    role: string;
+    company: string;
+    period: string;
+    location: string;
+    highlights: string[];
+  }>;
+  const education = t('cv.education', { returnObjects: true }) as Array<{
+    title: string;
+    institution: string;
+    year: string;
+    desc: string;
+  }>;
+  const languages = t('cv.languages', { returnObjects: true }) as Array<{ name: string; level: string; score: string }>;
+  const qualities = t('cv.qualities', { returnObjects: true }) as string[];
+  const interests = t('cv.interests', { returnObjects: true }) as string[];
 
-  const experiences = [
-    {
-      role: 'Graphiste & Designer Visuel',
-      company: 'Institut AlMouyassar Litahfizil Alqur',
-      period: 'Poste Actuel / Employé',
-      location: 'Dakar, Sénégal',
-      badge: 'Institutionnel',
-      highlights: [
-        'Conception des identités visuelles, affiches, diplômes, certificats et supports de communication de l’institut.',
-        'Mise en page des publications institutionnelles et des supports pédagogiques coraniques.',
-        'Supervision de la charte graphique et de la présence digitale de l’institut.'
-      ]
-    },
-    {
-      role: 'Graphiste Freelance',
-      company: 'Le Graphiste de la Hadara',
-      period: '2020 – Présent',
-      location: 'Dakar, Sénégal / International',
-      badge: 'Activité Principale',
-      highlights: [
-        'Création d’identités visuelles professionnelles et chartes graphiques sur-mesure.',
-        'Conception d’affiches d’impact et bâches grand format (Ziarra, Gamou, Magal, événements institutionnels).',
-        'Réalisation de supports publicitaires imprimés (flyers, brochures, kakémonos, diplômes).',
-        'Communication visuelle globale alliant tradition et modernité pour événements religieux, culturels et entreprises.',
-        'Création de contenus captivants pour les réseaux sociaux (visuels & vidéos).',
-        'Préparation rigoureuse des fichiers HD destinés à l’impression professionnelle.',
-        'Accompagnement personnalisé des clients de la conception à la livraison finale.'
-      ]
-    },
-    {
-      role: 'Gérant Multiservices',
-      company: 'Point Service & Commerce Digital',
-      period: '2014 – 2017',
-      location: 'Sénégal',
-      badge: 'Gestion & Service Client',
-      highlights: [
-        'Gestion complète d’un point multiservices de proximité.',
-        'Paiement de factures et opérations de transferts d’argent.',
-        'Gestion de la relation clientèle, accueil et fidélisation.',
-        'Gestion administrative et suivi financier quotidien.'
-      ]
-    }
-  ];
-
-  const education = [
-    {
-      title: 'Diplôme d’Imam',
-      institution: 'Institut Mohammed VI pour la Formation des Imams, Mourchidines et Mourchidates',
-      year: '2020',
-      desc: 'Formation académique et religieuse d’excellence.'
-    },
-    {
-      title: 'Formation en Informatique, Maintenance & Bureautique',
-      institution: 'Centre de Formation Professionnelle',
-      year: '2013',
-      desc: 'Bureautique avancée, maintenance système et bases informatiques.'
-    },
-    {
-      title: 'Baccalauréat',
-      institution: 'École Al-Azhar (Le Caire, Égypte)',
-      year: '2013',
-      desc: 'Diplôme de fin d’études secondaires.'
-    },
-    {
-      title: 'Brevet de Fin d’Études Moyennes (BFEM)',
-      institution: 'Al-Azhar (Le Caire, Égypte)',
-      year: '2008',
-      desc: 'Études secondaires de premier cycle.'
-    },
-    {
-      title: 'Diplôme de Fin d’Études Élémentaires (CFEE)',
-      institution: 'Institut Islamique Franco-Arabe (Sénégal)',
-      year: '2005',
-      desc: 'Enseignement primaire franco-arabe.'
-    }
-  ];
-
-  const certifications = [
-    {
-      title: 'Interactive Files in Adobe InDesign',
-      org: 'Khayal Academy',
-      year: '2021',
-      file: 'mrniass-Interactive-Files-In-Indesign-Khayal-Academy-Certificate-Khayal-Academy.pdf'
-    },
-    {
-      title: 'Adobe Photoshop 2021',
-      org: 'Khayal Academy',
-      year: '2022',
-      file: 'Certificat Adobe Photoshop 2021'
-    },
-    {
-      title: 'Graphs in Adobe Illustrator',
-      org: 'Khayal Academy',
-      year: '2022',
-      file: 'mrniass-Graphs-in-Adobe-Illustrator-Khayal-Academy-Certificate-Khayal-Academy.pdf'
-    },
-    {
-      title: 'Script in Adobe Illustrator',
-      org: 'Khayal Academy',
-      year: '2024',
-      file: 'alskrybt-fy-alalystrytwr-__-Script-in-illustrator-certificate.pdf'
-    },
-    {
-      title: 'Learn Basics of Adobe After Effects CC 2022 for Beginners',
-      org: 'Udemy',
-      year: '2022',
-      file: 'basic adobe after effe CD.pdf'
-    },
-    {
-      title: 'American English Language and Accent (13,5 Heures)',
-      org: 'Udemy',
-      year: '2022',
-      file: 'UC-516f7ea7-89d3-4026-84f0-171371943e12.pdf'
-    }
-  ];
-
-  const languages = [
-    { name: 'Wolof', level: 'Langue Maternelle', score: '100%' },
-    { name: 'Arabe', level: 'Langue Secondaire (Calligraphie & Textes Religieux)', score: '90%' },
-    { name: 'Français', level: 'Langue Principale (Communication & Rédaction)', score: '80%' },
-    { name: 'Anglais', level: 'Niveau Très Débutant (Notions de base)', score: '25%' },
-  ];
-
-  const qualities = [
-    'Créativité & Innovation',
-    'Sens aigu du détail & esthétique',
-    'Organisation & Rigueur',
-    'Esprit d’analyse & Écoute client',
-    'Gestion du temps & Respect des délais',
-    'Autonomie & Esprit d’équipe',
-    'Capacité d’adaptation rapide',
-    'Apprentissage continu (Autoformation)'
-  ];
-
-  const interests = [
-    'Lecture et étude du Saint Coran',
-    'Design graphique & Typographie',
-    'Communication visuelle & Branding',
-    'Technologies numériques & Innovation',
-    'Intelligence artificielle créative',
-    'Montage vidéo & Cinéma',
-    'Football'
-  ];
+  const atsExpertiseItems = t('cv.ats.expertiseItems', { returnObjects: true }) as Array<{ label: string; text: string }>;
+  const atsExp1Bullets = t('cv.ats.exp1Bullets', { returnObjects: true }) as string[];
+  const atsExp2Bullets = t('cv.ats.exp2Bullets', { returnObjects: true }) as string[];
+  const atsEduList = t('cv.ats.eduList', { returnObjects: true }) as Array<{ label: string; text: string }>;
+  const atsCertList = t('cv.ats.certList', { returnObjects: true }) as Array<{ label: string; text: string }>;
 
   const handlePrint = () => {
     window.print();
@@ -304,10 +153,10 @@ export const ResumeCV: React.FC<ResumeCVProps> = ({ onGoToBrief, onGoToPortfolio
           </div>
           <div>
             <h1 className="text-base font-bold text-slate-100">
-              CV & Profil Professionnel — El Hadji Abdoulaye Mouhamed Lamine Niass
+              {t('cv.toolbarTitle')}
             </h1>
             <p className="text-xs text-slate-400">
-              Le Graphiste de la Hadara | Design Graphique, Adobe CC, Montage Vidéo & Web IA
+              {t('cv.toolbarSubtitle')}
             </p>
           </div>
         </div>
@@ -322,7 +171,7 @@ export const ResumeCV: React.FC<ResumeCVProps> = ({ onGoToBrief, onGoToPortfolio
             }`}
           >
             <Sparkles className="w-4 h-4" />
-            <span>Mini-Site CV Interactif</span>
+            <span>{t('cv.interactiveBtn')}</span>
           </button>
 
           <button
@@ -334,7 +183,7 @@ export const ResumeCV: React.FC<ResumeCVProps> = ({ onGoToBrief, onGoToPortfolio
             }`}
           >
             <Printer className="w-4 h-4" />
-            <span>Format Classique ATS / Imprimable</span>
+            <span>{t('cv.atsBtn')}</span>
           </button>
         </div>
       </div>
@@ -363,7 +212,7 @@ export const ResumeCV: React.FC<ResumeCVProps> = ({ onGoToBrief, onGoToPortfolio
                 <span dir="rtl" lang="ar" className="inline-block">﴿وَمَا تَوْفِيقِي إِلَّا بِاللَّهِ﴾</span>
               </p>
               <p className="text-amber-200/90 text-xs italic font-serif">
-                « Ma réussite ne dépend que d’Allah. » (Sourate Hûd, verset 88)
+                {t('cv.verseTranslation')}
               </p>
             </div>
 
@@ -371,11 +220,11 @@ export const ResumeCV: React.FC<ResumeCVProps> = ({ onGoToBrief, onGoToPortfolio
               {/* Profile Portrait Showcase */}
               <div className="relative shrink-0 group">
                 <div className="w-36 h-36 sm:w-44 sm:h-44 rounded-3xl p-1 bg-gradient-to-b from-amber-400 to-amber-600 border border-amber-400/60 shadow-2xl overflow-hidden transition-transform duration-500 group-hover:scale-105">
-                  <img src={heroArtistImg} alt="El Hadji Abdoulaye Niass" className="w-full h-full object-cover rounded-[20px]" />
+                  <img src={heroArtistImg} alt={t('cv.fullName')} className="w-full h-full object-cover rounded-[20px]" />
                 </div>
                 <div className="absolute -bottom-2 -right-2 px-3 py-1 rounded-full bg-emerald-500 text-slate-950 text-[10px] font-black uppercase tracking-wider shadow-lg flex items-center space-x-1">
                   <CheckCircle2 className="w-3.5 h-3.5 text-slate-950" />
-                  <span>Disponible</span>
+                  <span>{t('cv.availableBadge')}</span>
                 </div>
               </div>
 
@@ -383,26 +232,26 @@ export const ResumeCV: React.FC<ResumeCVProps> = ({ onGoToBrief, onGoToPortfolio
               <div className="space-y-4 text-center md:text-left flex-1">
                 <div className="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-emerald-950 border border-emerald-800 text-emerald-300 text-xs font-bold">
                   <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-                  <span>Le Graphiste de la Hadara</span>
+                  <span>{t('cv.brandBadge')}</span>
                 </div>
 
                 <h1 className="text-2xl sm:text-4xl font-serif font-extrabold text-slate-100 tracking-tight">
-                  El Hadji Abdoulaye Mouhamed Lamine Niass
+                  {t('cv.fullName')}
                 </h1>
 
                 <p className="text-amber-400 font-semibold text-xs sm:text-base leading-snug">
-                  Graphiste | Créateur d’identités visuelles | Monteur vidéo | Créateur de sites web assisté par l’IA
+                  {t('cv.headline')}
                 </p>
 
                 <p className="text-slate-300 text-xs sm:text-sm max-w-3xl leading-relaxed">
-                  Graphiste créatif spécialisé dans la conception d’identités visuelles, la communication événementielle (affiches & bâches grand format) et les supports publicitaires. J'accompagne les entreprises, associations et institutions avec la suite Adobe et l'intelligence artificielle.
+                  {t('cv.bioShort')}
                 </p>
 
                 {/* Contact Pills */}
                 <div className="pt-2 flex flex-wrap items-center justify-center md:justify-start gap-2.5 text-xs text-slate-300">
                   <span className="flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-slate-900/90 border border-slate-800">
                     <MapPin className="w-3.5 h-3.5 text-amber-400" />
-                    <span>Dakar, Sénégal</span>
+                    <span>{t('cv.location')}</span>
                   </span>
 
                   <a 
@@ -439,17 +288,17 @@ export const ResumeCV: React.FC<ResumeCVProps> = ({ onGoToBrief, onGoToPortfolio
                     className="px-5 py-3 rounded-xl font-bold text-slate-950 text-xs bg-amber-400 hover:bg-amber-300 transition-all flex items-center space-x-2 shadow-lg"
                   >
                     <Download className="w-4 h-4" />
-                    <span>Télécharger / Imprimer CV (ATS)</span>
+                    <span>{t('cv.downloadAtsBtn')}</span>
                   </button>
 
                   <a
-                    href="https://wa.me/221776232741?text=Bonjour%20El%20Hadji%20Abdoulaye%20Niass,%20je%20souhaite%20discuter%20d'un%20projet."
+                    href={t('cv.whatsappGreetingUrl')}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="px-5 py-3 rounded-xl font-bold text-emerald-300 text-xs bg-emerald-950 hover:bg-emerald-900 border border-emerald-700 transition-all flex items-center space-x-2 shadow-lg"
                   >
                     <MessageSquare className="w-4 h-4 text-emerald-400" />
-                    <span>WhatsApp Direct</span>
+                    <span>{t('cv.whatsappDirect')}</span>
                   </a>
 
                   {onGoToPortfolio && (
@@ -458,7 +307,7 @@ export const ResumeCV: React.FC<ResumeCVProps> = ({ onGoToBrief, onGoToPortfolio
                       className="px-5 py-3 rounded-xl font-semibold text-slate-200 text-xs bg-slate-900 hover:bg-slate-800 border border-slate-700 transition-all flex items-center space-x-2"
                     >
                       <Palette className="w-4 h-4 text-amber-400" />
-                      <span>Découvrir le Portfolio</span>
+                      <span>{t('cv.discoverPortfolio')}</span>
                     </button>
                   )}
                 </div>
@@ -471,20 +320,20 @@ export const ResumeCV: React.FC<ResumeCVProps> = ({ onGoToBrief, onGoToPortfolio
             <div className="p-6 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-3">
               <div className="flex items-center space-x-2 text-amber-400 font-bold text-sm">
                 <User className="w-5 h-5" />
-                <span>À Propos & Résumé du Profil</span>
+                <span>{t('cv.aboutTitle')}</span>
               </div>
               <p className="text-xs text-slate-300 leading-relaxed">
-                Graphiste créatif spécialisé dans la conception d’identités visuelles, la communication événementielle et les supports publicitaires. J’accompagne les entreprises, associations, institutions et organisateurs d’événements dans la création de visuels élégants, stratégiques et adaptés à leurs objectifs. Je réalise également des montages vidéo et conçois des sites web vitrines avec l’assistance de l’IA.
+                {t('cv.aboutText')}
               </p>
             </div>
 
             <div className="p-6 rounded-2xl bg-gradient-to-b from-emerald-950/60 to-slate-900/90 border border-emerald-700/60 space-y-3">
               <div className="flex items-center space-x-2 text-emerald-300 font-bold text-sm">
                 <Target className="w-5 h-5" />
-                <span>Objectif Professionnel</span>
+                <span>{t('cv.objectiveTitle')}</span>
               </div>
               <p className="text-xs text-slate-200 leading-relaxed italic">
-                « Mettre mes compétences en design graphique, communication visuelle et création de contenus au service de projets ambitieux, tout en contribuant à valoriser les marques, les institutions et les événements grâce à des créations modernes, élégantes et porteuses de sens. »
+                {t('cv.objectiveText')}
               </p>
             </div>
           </div>
@@ -500,7 +349,7 @@ export const ResumeCV: React.FC<ResumeCVProps> = ({ onGoToBrief, onGoToPortfolio
               }`}
             >
               <Sparkles className="w-4 h-4" />
-              <span>Domaines d’Expertise & Logiciels</span>
+              <span>{t('cv.tabs.expertise')}</span>
             </button>
 
             <button
@@ -512,7 +361,7 @@ export const ResumeCV: React.FC<ResumeCVProps> = ({ onGoToBrief, onGoToPortfolio
               }`}
             >
               <Briefcase className="w-4 h-4" />
-              <span>Expériences Professionnelles</span>
+              <span>{t('cv.tabs.experience')}</span>
             </button>
 
             <button
@@ -524,7 +373,7 @@ export const ResumeCV: React.FC<ResumeCVProps> = ({ onGoToBrief, onGoToPortfolio
               }`}
             >
               <GraduationCap className="w-4 h-4" />
-              <span>Formations & Certifications</span>
+              <span>{t('cv.tabs.education')}</span>
             </button>
 
             <button
@@ -536,7 +385,7 @@ export const ResumeCV: React.FC<ResumeCVProps> = ({ onGoToBrief, onGoToPortfolio
               }`}
             >
               <Award className="w-4 h-4" />
-              <span>Langues, Qualités & Intérêts</span>
+              <span>{t('cv.tabs.qualities')}</span>
             </button>
           </div>
 
@@ -557,7 +406,7 @@ export const ResumeCV: React.FC<ResumeCVProps> = ({ onGoToBrief, onGoToPortfolio
               <div className="space-y-4">
                 <h3 className="text-lg font-serif font-bold text-slate-100 flex items-center space-x-2">
                   <Palette className="w-5 h-5 text-amber-400" />
-                  <span>6 Domaines d’Expertise Globale</span>
+                  <span>{t('cv.expertiseSectionTitle')}</span>
                 </h3>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -595,7 +444,7 @@ export const ResumeCV: React.FC<ResumeCVProps> = ({ onGoToBrief, onGoToPortfolio
                 <div className="p-6 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-5">
                   <div className="flex items-center space-x-2 text-amber-400 font-bold text-sm">
                     <Palette className="w-5 h-5" />
-                    <span>Adobe Creative Cloud</span>
+                    <span>{t('cv.adobeTitle')}</span>
                   </div>
 
                   <div className="space-y-4">
@@ -631,11 +480,11 @@ export const ResumeCV: React.FC<ResumeCVProps> = ({ onGoToBrief, onGoToPortfolio
                 <div className="p-6 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-5">
                   <div className="flex items-center space-x-2 text-emerald-400 font-bold text-sm">
                     <Bot className="w-5 h-5" />
-                    <span>Intelligence Artificielle & Digital</span>
+                    <span>{t('cv.aiTitle')}</span>
                   </div>
 
                   <p className="text-xs text-slate-300 leading-relaxed">
-                    Utilisation professionnelle et éthique de l’IA pour optimiser les flux de création, accélérer la production et proposer des fonctionnalités innovantes :
+                    {t('cv.aiIntro')}
                   </p>
 
                   <ul className="space-y-3">
@@ -648,9 +497,9 @@ export const ResumeCV: React.FC<ResumeCVProps> = ({ onGoToBrief, onGoToPortfolio
                   </ul>
 
                   <div className="pt-2 p-4 rounded-xl bg-emerald-950/50 border border-emerald-800/60 text-xs text-emerald-300 space-y-1">
-                    <span className="font-bold">Processus Hybride Gagnant :</span>
+                    <span className="font-bold">{t('cv.aiHybridTitle')}</span>
                     <p className="text-[11px] text-slate-300">
-                      L'IA génère les idées et prototypes rapides, tandis que ma maîtrise d'Adobe Photoshop et Illustrator garantit une finition professionnelle de qualité impression HD.
+                      {t('cv.aiHybridDesc')}
                     </p>
                   </div>
                 </div>
@@ -672,7 +521,7 @@ export const ResumeCV: React.FC<ResumeCVProps> = ({ onGoToBrief, onGoToPortfolio
               >
               <h3 className="text-lg font-serif font-bold text-slate-100 flex items-center space-x-2">
                 <Briefcase className="w-5 h-5 text-amber-400" />
-                <span>Expériences Professionnelles</span>
+                <span>{t('cv.experienceSectionTitle')}</span>
               </h3>
 
               <div className="space-y-6 relative border-l-2 border-emerald-800/80 pl-6 ml-2">
@@ -726,7 +575,7 @@ export const ResumeCV: React.FC<ResumeCVProps> = ({ onGoToBrief, onGoToPortfolio
               <div className="space-y-4">
                 <h3 className="text-lg font-serif font-bold text-slate-100 flex items-center space-x-2">
                   <GraduationCap className="w-5 h-5 text-amber-400" />
-                  <span>Formations & Diplômes</span>
+                  <span>{t('cv.educationSectionTitle')}</span>
                 </h3>
 
                 <div className="space-y-3">
@@ -749,11 +598,11 @@ export const ResumeCV: React.FC<ResumeCVProps> = ({ onGoToBrief, onGoToPortfolio
               <div className="space-y-4">
                 <h3 className="text-lg font-serif font-bold text-slate-100 flex items-center space-x-2">
                   <Award className="w-5 h-5 text-amber-400" />
-                  <span>Certifications Professionnelles (Adobe & Udemy)</span>
+                  <span>{t('cv.certificationsSectionTitle')}</span>
                 </h3>
 
                 <div className="space-y-3">
-                  {certifications.map((cert, idx) => (
+                  {CERTIFICATIONS.map((cert, idx) => (
                     <div key={idx} className="p-4 rounded-xl bg-slate-900/90 border border-slate-800 space-y-1">
                       <div className="flex items-center justify-between text-xs">
                         <span className="font-bold text-emerald-400">{cert.org}</span>
@@ -762,7 +611,7 @@ export const ResumeCV: React.FC<ResumeCVProps> = ({ onGoToBrief, onGoToPortfolio
                       <h4 className="text-xs font-bold text-slate-100">{cert.title}</h4>
                       <p className="text-[10px] text-slate-400 flex items-center space-x-1">
                         <Star className="w-3 h-3 text-amber-400" />
-                        <span>Certificat officiel vérifié ({cert.file})</span>
+                        <span>{t('cv.verifiedCertPrefix', { file: cert.file })}</span>
                       </p>
                     </div>
                   ))}
@@ -787,7 +636,7 @@ export const ResumeCV: React.FC<ResumeCVProps> = ({ onGoToBrief, onGoToPortfolio
               <div className="p-6 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-4">
                 <div className="flex items-center space-x-2 text-amber-400 font-bold text-sm">
                   <Globe className="w-5 h-5" />
-                  <span>Langues Parlées</span>
+                  <span>{t('cv.languagesTitle')}</span>
                 </div>
 
                 <div className="space-y-3">
@@ -807,7 +656,7 @@ export const ResumeCV: React.FC<ResumeCVProps> = ({ onGoToBrief, onGoToPortfolio
               <div className="p-6 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-4">
                 <div className="flex items-center space-x-2 text-emerald-400 font-bold text-sm">
                   <Award className="w-5 h-5" />
-                  <span>Qualités & Soft Skills</span>
+                  <span>{t('cv.qualitiesTitle')}</span>
                 </div>
 
                 <ul className="space-y-2">
@@ -824,7 +673,7 @@ export const ResumeCV: React.FC<ResumeCVProps> = ({ onGoToBrief, onGoToPortfolio
               <div className="p-6 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-4">
                 <div className="flex items-center space-x-2 text-purple-400 font-bold text-sm">
                   <Heart className="w-5 h-5" />
-                  <span>Centres d’Intérêt</span>
+                  <span>{t('cv.interestsTitle')}</span>
                 </div>
 
                 <ul className="space-y-2">
@@ -860,14 +709,14 @@ export const ResumeCV: React.FC<ResumeCVProps> = ({ onGoToBrief, onGoToPortfolio
           <div className="flex items-center justify-between bg-slate-900 p-4 rounded-2xl border border-slate-800 print:hidden">
             <div className="flex items-center space-x-2 text-xs text-slate-300">
               <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-              <span>Format classique ATS épuré — Cliquez sur Imprimer pour sauvegarder en PDF</span>
+              <span>{t('cv.ats.banner')}</span>
             </div>
             <button
               onClick={handlePrint}
               className="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs flex items-center space-x-2 shadow-lg"
             >
               <Printer className="w-4 h-4" />
-              <span>Imprimer / Exporter PDF</span>
+              <span>{t('cv.ats.printBtn')}</span>
             </button>
           </div>
 
@@ -880,20 +729,20 @@ export const ResumeCV: React.FC<ResumeCVProps> = ({ onGoToBrief, onGoToPortfolio
                 <span dir="rtl" lang="ar" className="inline-block">﴿وَمَا تَوْفِيقِي إِلَّا بِاللَّهِ﴾</span>
               </p>
               <p className="text-[10px] text-slate-700 italic">
-                « Ma réussite ne dépend que d’Allah. » (Sourate Hûd, verset 88)
+                {t('cv.verseTranslation')}
               </p>
             </div>
 
             {/* Header */}
             <div className="border-b-2 border-slate-800 pb-3 space-y-1.5 text-center sm:text-left avoid-break-print">
               <h1 className="text-xl font-bold uppercase tracking-wider text-slate-950 font-serif">
-                EL HADJI ABDOULAYE MOUHAMED LAMINE NIASS
+                {t('cv.fullName')}
               </h1>
               <p className="text-xs font-bold text-slate-800">
-                Graphiste | Créateur d’identités visuelles | Monteur vidéo | Créateur de sites web assisté par l’IA
+                {t('cv.headline')}
               </p>
               <div className="flex flex-wrap items-center justify-center sm:justify-start gap-3 text-[10px] text-slate-700 pt-0.5">
-                <span>📍 Dakar, Sénégal</span>
+                <span>📍 {t('cv.location')}</span>
                 <span>•</span>
                 <span>📞 +221 77 623 27 41</span>
                 <span>•</span>
@@ -904,68 +753,63 @@ export const ResumeCV: React.FC<ResumeCVProps> = ({ onGoToBrief, onGoToPortfolio
             {/* Profil */}
             <div className="space-y-1 avoid-break-print">
               <h2 className="text-xs font-bold uppercase tracking-wider text-slate-950 border-b border-slate-300 pb-0.5">
-                PROFIL
+                {t('cv.ats.profileHeading')}
               </h2>
               <p className="text-slate-800 text-[10px] leading-relaxed pt-0.5">
-                Graphiste créatif spécialisé dans la conception d’identités visuelles, la communication événementielle et les supports publicitaires. J’accompagne les entreprises, associations, institutions et organisateurs d’événements dans la création de visuels élégants, stratégiques et adaptés à leurs objectifs. Je réalise également des montages vidéo et conçois des sites web vitrines avec l’assistance des technologies d’intelligence artificielle afin de proposer des solutions modernes, rapides et efficaces.
+                {t('cv.ats.profileText')}
               </p>
             </div>
 
             {/* Domaines d'Expertise */}
             <div className="space-y-1.5 avoid-break-print">
               <h2 className="text-xs font-bold uppercase tracking-wider text-slate-950 border-b border-slate-300 pb-0.5">
-                DOMAINES D’EXPERTISE
+                {t('cv.ats.expertiseHeading')}
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[10px] text-slate-800">
-                <div><strong>Identité visuelle:</strong> Logos, Branding, Charte graphique, Identité de marque</div>
-                <div><strong>Communication événementielle:</strong> Affiches, Flyers, Dépliants, Brochures, Magazines, Invitations, Certificats</div>
-                <div><strong>Supports publicitaires:</strong> Bâches grand format, Roll-up, Kakémonos, Panneaux, Signalétique</div>
-                <div><strong>Communication digitale:</strong> Publications Facebook, Instagram, LinkedIn, Stories, Bannières, Miniatures YouTube</div>
-                <div><strong>Création audiovisuelle:</strong> Montage vidéo, Sous-titrage, Habillage graphique, Formats réseaux sociaux</div>
-                <div><strong>Création de sites web:</strong> Sites vitrines, Pages de présentation, Interfaces modernes, Conception assistée par l’IA</div>
+                {atsExpertiseItems.map((item, idx) => (
+                  <div key={idx}><strong>{item.label}</strong> {item.text}</div>
+                ))}
               </div>
             </div>
 
             {/* Compétences Techniques */}
             <div className="space-y-1.5 avoid-break-print">
               <h2 className="text-xs font-bold uppercase tracking-wider text-slate-950 border-b border-slate-300 pb-0.5">
-                COMPÉTENCES TECHNIQUES
+                {t('cv.ats.skillsHeading')}
               </h2>
               <div className="text-[10px] text-slate-800 space-y-0.5">
-                <p><strong>Adobe Creative Cloud:</strong> Photoshop (Expert), Illustrator (Expert), InDesign (Avancé), Premiere Pro (Avancé), Lightroom (Bonne maîtrise), Acrobat Pro (Avancé), After Effects (Notions)</p>
-                <p><strong>Intelligence Artificielle:</strong> Création graphique, génération d’images (Midjourney, DALL-E, Firefly), rédaction de contenus, conception de sites web, automatisation</p>
+                <p><strong>{t('cv.ats.adobeLineLabel')}</strong> {t('cv.ats.adobeLineText')}</p>
+                <p><strong>{t('cv.ats.aiLineLabel')}</strong> {t('cv.ats.aiLineText')}</p>
               </div>
             </div>
 
             {/* Expérience Professionnelle */}
             <div className="space-y-2 avoid-break-print">
               <h2 className="text-xs font-bold uppercase tracking-wider text-slate-950 border-b border-slate-300 pb-0.5">
-                EXPÉRIENCE PROFESSIONNELLE
+                {t('cv.ats.experienceHeading')}
               </h2>
 
               <div className="space-y-0.5">
                 <div className="flex justify-between items-baseline font-bold text-slate-950 text-[11px]">
-                  <span>Graphiste Freelance — Le Graphiste de la Hadara</span>
-                  <span>2020 – Présent</span>
+                  <span>{t('cv.ats.exp1Title')}</span>
+                  <span>{t('cv.ats.exp1Period')}</span>
                 </div>
                 <ul className="list-disc list-inside text-slate-800 text-[10px] space-y-0.5">
-                  <li>Création d’identités visuelles professionnelles et chartes graphiques sur-mesure.</li>
-                  <li>Conception d’affiches et de bâches grand format (Gamou, Magal, Ziarra, événements).</li>
-                  <li>Réalisation de supports publicitaires imprimés (flyers, brochures, kakémonos, diplômes).</li>
-                  <li>Communication visuelle pour événements religieux, institutionnels et culturels.</li>
-                  <li>Création de contenus pour les réseaux sociaux & préparation des fichiers HD d'impression.</li>
-                  <li>Accompagnement des clients de la conception jusqu’à la livraison finale.</li>
+                  {atsExp1Bullets.map((b, idx) => (
+                    <li key={idx}>{b}</li>
+                  ))}
                 </ul>
               </div>
 
               <div className="space-y-0.5 pt-1">
                 <div className="flex justify-between items-baseline font-bold text-slate-950 text-[11px]">
-                  <span>Gérant Multiservices — Sénégal</span>
-                  <span>2014 – 2017</span>
+                  <span>{t('cv.ats.exp2Title')}</span>
+                  <span>{t('cv.ats.exp2Period')}</span>
                 </div>
                 <ul className="list-disc list-inside text-slate-800 text-[10px] space-y-0.5">
-                  <li>Gestion d’un point multiservices, paiement de factures, transferts d’argent.</li>
-                  <li>Relation clientèle, gestion administrative et financière.</li>
+                  {atsExp2Bullets.map((b, idx) => (
+                    <li key={idx}>{b}</li>
+                  ))}
                 </ul>
               </div>
             </div>
@@ -974,24 +818,23 @@ export const ResumeCV: React.FC<ResumeCVProps> = ({ onGoToBrief, onGoToPortfolio
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 avoid-break-print">
               <div className="space-y-1">
                 <h2 className="text-xs font-bold uppercase tracking-wider text-slate-950 border-b border-slate-300 pb-0.5">
-                  FORMATIONS
+                  {t('cv.ats.educationHeading')}
                 </h2>
                 <div className="text-[10px] text-slate-800 space-y-0.5 pt-0.5">
-                  <p><strong>Diplôme d’Imam:</strong> Institut Mohammed VI (2020)</p>
-                  <p><strong>Informatique & Bureautique:</strong> Formation (2013)</p>
-                  <p><strong>Baccalauréat:</strong> École Al-Azhar, Le Caire (2013)</p>
-                  <p><strong>BFEM:</strong> Al-Azhar, Le Caire (2008)</p>
-                  <p><strong>CFEE:</strong> Institut islamique franco-arabe (2005)</p>
+                  {atsEduList.map((e, idx) => (
+                    <p key={idx}><strong>{e.label}</strong> {e.text}</p>
+                  ))}
                 </div>
               </div>
 
               <div className="space-y-1">
                 <h2 className="text-xs font-bold uppercase tracking-wider text-slate-950 border-b border-slate-300 pb-0.5">
-                  CERTIFICATIONS PROFESSIONNELLES
+                  {t('cv.ats.certificationsHeading')}
                 </h2>
                 <div className="text-[10px] text-slate-800 space-y-0.5 pt-0.5">
-                  <p><strong>Khayal Academy:</strong> Interactive Files in InDesign (2021), Photoshop 2021 (2022), Graphs in Illustrator (2022), Script in Illustrator (2024)</p>
-                  <p><strong>Udemy:</strong> Adobe After Effects CC 2022, American English Language & Accent (13,5h)</p>
+                  {atsCertList.map((c, idx) => (
+                    <p key={idx}><strong>{c.label}</strong> {c.text}</p>
+                  ))}
                 </div>
               </div>
             </div>
@@ -1000,26 +843,26 @@ export const ResumeCV: React.FC<ResumeCVProps> = ({ onGoToBrief, onGoToPortfolio
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 avoid-break-print">
               <div className="space-y-1">
                 <h2 className="text-xs font-bold uppercase tracking-wider text-slate-950 border-b border-slate-300 pb-0.5">
-                  LANGUES
+                  {t('cv.ats.languagesHeading')}
                 </h2>
                 <p className="text-[10px] text-slate-800 pt-0.5">
-                  Wolof (Maternelle - 100%) • Arabe (Secondaire - 90%) • Français (Principale - 80%) • Anglais (Débutant - 25%)
+                  {t('cv.ats.languagesSummary')}
                 </p>
               </div>
 
               <div className="space-y-1">
                 <h2 className="text-xs font-bold uppercase tracking-wider text-slate-950 border-b border-slate-300 pb-0.5">
-                  QUALITÉS & INTÉRÊTS
+                  {t('cv.ats.qualitiesHeading')}
                 </h2>
                 <p className="text-[10px] text-slate-800 pt-0.5">
-                  Créativité, Sens du détail, Organisation, Autonomie • Étude du Coran, Design, IA, Montage vidéo, Football
+                  {t('cv.ats.qualitiesSummary')}
                 </p>
               </div>
             </div>
 
             {/* Footer ATS */}
             <div className="border-t border-slate-300 pt-2 text-center text-[9px] text-slate-600 avoid-break-print">
-              <p>CV Officiel de El Hadji Abdoulaye Mouhamed Lamine Niass — Le Graphiste de la Hadara • Dakar, Sénégal</p>
+              <p>{t('cv.ats.footer')}</p>
             </div>
 
           </div>

@@ -4,6 +4,8 @@ import logging
 import uuid
 from typing import Any
 
+from django.utils.translation import gettext as _
+
 from hadara_ai.agents.communication_agent import (
     COMMUNICATION_AGENT_SYSTEM_PROMPT,
     build_communication_context,
@@ -38,7 +40,7 @@ class CommunicationAgentService:
         try:
             brief_data = brief_get({"brief_id": brief_id}, context)
         except ValueError:
-            return _get_communication_fallback(f"Brief introuvable: {brief_id}")
+            return _get_communication_fallback(_("Brief introuvable: %(brief_id)s") % {"brief_id": brief_id})
 
         comm_context = build_communication_context(
             brief_data, analyst_result, pricing_result, creative_result

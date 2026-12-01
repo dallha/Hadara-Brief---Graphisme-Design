@@ -67,6 +67,7 @@ INSTALLED_APPS = [
     'corsheaders',
     'api',
     'hadara_ai',
+    'printshops',
 ]
 
 MIDDLEWARE = [
@@ -75,6 +76,7 @@ MIDDLEWARE = [
     'django.contrib.sessions.middleware.SessionMiddleware',
     'corsheaders.middleware.CorsMiddleware',
     'django.middleware.common.CommonMiddleware',
+    'hadara_project.i18n_middleware.QueryLangMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
@@ -152,11 +154,23 @@ AUTH_PASSWORD_VALIDATORS = [
 
 LANGUAGE_CODE = 'fr'
 
-TIME_ZONE = 'UTC'
+LANGUAGES = [
+    ('fr', 'Français'),
+    ('ar', 'العربية'),
+    ('wo', 'Wolof'),
+]
+
+LOCALE_PATHS = [
+    os.path.join(BASE_DIR, 'locale'),
+]
+
+TIME_ZONE = 'Africa/Dakar'
 
 USE_I18N = True
 
 USE_TZ = True
+
+PRIVATE_MEDIA_ROOT = os.path.join(BASE_DIR, 'private_media')
 
 
 # Static files (CSS, JavaScript, Images)

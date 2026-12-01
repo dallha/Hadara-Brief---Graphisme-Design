@@ -1,0 +1,417 @@
+{
+  "shared": {
+    "brandName": "GraphistePrint",
+    "poweredBy": "Hadara Design moo ko defar",
+    "colorModes": {
+      "bw": "Ñuul ak Weex",
+      "color": "Kulëer"
+    },
+    "sides": {
+      "single": "Benn wet",
+      "double": "Ñaari wet"
+    },
+    "status": {
+      "new": "Bees",
+      "reviewing": "Ñu ngi koy seet",
+      "quoted": "Yonnee nañu njëg gi",
+      "approved": "Nangu nañu ko",
+      "printing": "Ñu ngi koy móol",
+      "ready": "Pare na",
+      "completed": "Joxe nañu ko",
+      "cancelled": "Neenal nañu ko"
+    },
+    "statuses": {
+      "new": "Bees",
+      "to_verify": "Ñu ngi koy seet",
+      "awaiting_quote": "Mi ngi xaar njëg",
+      "quote_sent": "Yonnee nañu njëg gi",
+      "awaiting_validation": "Mi ngi xaar nangu",
+      "awaiting_payment": "Mi ngi xaar fay",
+      "validated": "Nangu nañu ko",
+      "in_production": "Ñu ngi koy móol",
+      "quality_check": "Seet baaxaay bi",
+      "completed": "Jeex na",
+      "ready_for_pickup": "Pare na ngir jël",
+      "delivered": "Joxe nañu ko",
+      "cancelled": "Neenal nañu ko"
+    },
+    "quoteStatuses": {
+      "draft": "Nataal bu njëkk",
+      "sent": "Yonnee nañu ko",
+      "accepted": "Nangu nañu ko",
+      "rejected": "Baň nañu ko"
+    },
+    "roles": {
+      "owner": "Boroom",
+      "manager": "Saytukat",
+      "operator": "Liggéeykat"
+    },
+    "units": {
+      "mb": "Mo",
+      "kb": "Ko",
+      "bytes": "octets",
+      "copies": "yoon"
+    },
+    "defaults": {
+      "docTypes": [
+        "Flyer",
+        "Kàrtu liggéey",
+        "Afis",
+        "Brochure / Kàtalog",
+        "Ràppoor / Mémoire",
+        "Otòkollan",
+        "Yeneen"
+      ],
+      "formats": [
+        "A0",
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A6",
+        "85x55mm",
+        "10x15cm",
+        "Naka-mu-neex"
+      ],
+      "paperTypes": [
+        "80g bu ñepp",
+        "135g bu melax",
+        "170g bu mat",
+        "300g karton",
+        "350g pelliculé"
+      ],
+      "finishings": [
+        "Pelliculage mat",
+        "Pelliculage melax",
+        "Takku spirale",
+        "Agrafage livret",
+        "Lem",
+        "Dagg massicot"
+      ]
+    }
+  },
+  "publicOrder": {
+    "pageTitle": "Santaane sa móol",
+    "subtitle": "Yónneel say fise, tànnal ni nga ko bëggee te jot sa màndarga ngir topp ko te soxlawul kont.",
+    "noAccountBadge": "Soxlawul bindu",
+    "branch": {
+      "address": "Màkkaan",
+      "phone": "Telefon",
+      "openingHours": "Waxtu liggéey",
+      "loading": "Ñu ngi yeb xibaari màggasin bi...",
+      "notFoundTitle": "Gisuñu màggasin bi",
+      "notFoundDescription": "Lii QR du jëm ci benn màggasin bu uy liggéey. Seetal bu baax walla jokkook móolukat bi.",
+      "retry": "Jéemaat"
+    },
+    "files": {
+      "sectionTitle": "1. Say fise yuy móol",
+      "sectionHint": "Yokkal benn walla ay fise yu pare ngir móol.",
+      "dropzoneTitle": "Tëral fii say fise walla bësal ngir tànn",
+      "dropzoneSubtitle": "Man ngaa tànn ay fise yu bare",
+      "browseButton": "Tànn ay fise",
+      "acceptedInfo": "Fise yi ñu nangu : {{formats}} · Dayo bi gën a rëy : {{maxSize}} Mo ci fise",
+      "removeFile": "Dindi fise bi",
+      "uploadProgress": "Yónnee fise yi : {{percent}}%",
+      "emptyFiles": "Tànnagoo benn fise (man ngaa indi say fise ci boppam).",
+      "errors": {
+        "invalidFormat": "Melo wi « {{name}} » nanguwuñu ko. Yi ñu nangu : {{formats}}.",
+        "fileTooLarge": "Fise bi « {{name}} » dafa weesu {{maxSize}} Mo.",
+        "duplicate": "Fise bi « {{name}} » nekk na ci lim bi ba noppi."
+      }
+    },
+    "items": {
+      "sectionTitle": "2. Naka lañu koy móole",
+      "sectionHint": "Defaral benn walla ay mbir yuy móol ci li màggasin bi am.",
+      "itemTitle": "Mbir #{{index}}",
+      "addItem": "Yokku beneen mbir",
+      "removeItem": "Dindi mbir mii",
+      "documentType": "Xeetu kayit",
+      "documentTypePlaceholder": "Tànnal xeet",
+      "format": "Dayo",
+      "formatPlaceholder": "Tànnal dayo",
+      "customFormat": "Dayo bu la neex",
+      "customFormatPlaceholder": "Misaal : 21x21 cm, 120x80 cm...",
+      "customFormatKey": "Naka-mu-neex",
+      "colorMode": "Kulëer",
+      "sides": "Wet yi",
+      "paperType": "Xeetu kayit (papier)",
+      "paperTypePlaceholder": "Tànnal kayit",
+      "finishings": "Njàggale yi",
+      "finishingsHint": "Man ngaa tànn ay yoon yu bare",
+      "quantity": "Lim bi",
+      "instructions": "Tektal ci mbir mii",
+      "instructionsPlaceholder": "Misaal : wet yi, takk bi, xët yi ñuy móol...",
+      "noOptions": "Amul tànneef bu ñu joxe"
+    },
+    "customer": {
+      "sectionTitle": "3. Say xibaar",
+      "sectionHint": "Ngir ñu man laa yëgal bu sa njëg walla sa santaane paree.",
+      "name": "Tur ak sant",
+      "namePlaceholder": "Misaal : Aminata Diallo",
+      "phone": "Telefon / WhatsApp",
+      "phonePlaceholder": "Misaal : +221 77 000 00 00",
+      "email": "Email (su la neexee)",
+      "emailPlaceholder": "Misaal : client@exemple.com",
+      "globalInstructions": "Yeneen tektal (su la neexee)",
+      "globalInstructionsPlaceholder": "Waxtu wi nga ko bëgg walla ni nga koy jëlee..."
+    },
+    "submit": {
+      "button": "Yónnee santaane bi",
+      "submitting": "Ñu ngi yónnee...",
+      "uploading": "Ñu ngi yeb fise yi ({{percent}}%)..."
+    },
+    "validation": {
+      "fixErrors": "Jubalal li juum bala ngay yónnee.",
+      "customerNameRequired": "Tur ak sant fàww nga bind ko.",
+      "customerPhoneRequired": "Nimero telefon fàww nga bind ko.",
+      "customerEmailInvalid": "Email bi baaxul.",
+      "atLeastOneItem": "Yokkal benn mbir buy móol.",
+      "itemDocTypeRequired": "Tànnal xeetu kayit.",
+      "itemFormatRequired": "Tànnal dayo bi.",
+      "itemCustomFormatRequired": "Bindal dayo bi la neex.",
+      "itemQuantityInvalid": "Lim bi war na mat 1 walla lu ko ëpp.",
+      "uploadFailed": "Santaane bi demul. Jéemaatal.",
+      "networkError": "Njumte ci internet bi. Seetal sa jokkoo."
+    },
+    "confirmation": {
+      "badge": "Santaane bi bindu na",
+      "title": "Jërejëf ! Jot nañu sa santaane.",
+      "subtitle": "Téeyal sa màndarga ak sa koodu topp ngir gis fu liggéey bi tollu ak nangu njëg gi.",
+      "referenceLabel": "Màndargay santaane",
+      "tokenLabel": "Koodu topp",
+      "copyReference": "Duppi màndarga bi",
+      "copyToken": "Duppi kood bi",
+      "copied": "Duppi nañu ko !",
+      "filesSummary": "{{count}} fise yónnee nañu ko",
+      "itemsSummary": "{{count}} mbir pare na",
+      "trackButton": "Topp sama santaane",
+      "newOrderButton": "Defaat beneen santaane",
+      "saveNote": "Xelal : jëlal nataal walla ubil xëtu topp bi ci suuf."
+    }
+  },
+  "tracking": {
+    "header": {
+      "title": "Topp sa santaane"
+    },
+    "lookup": {
+      "title": "Toppal sa santaane móol",
+      "subtitle": "Bindal sa màndarga ak sa koodu topp ngir gis fu liggéey bi tollu te tontu njëg gi.",
+      "referenceLabel": "Màndargay santaane",
+      "referencePlaceholder": "Misaal : GP-2026-0001",
+      "tokenLabel": "Koodu topp",
+      "tokenPlaceholder": "Misaal : abc123xyz...",
+      "submit": "Seet santaane bi",
+      "changeOrder": "Topp beneen santaane"
+    },
+    "errors": {
+      "title": "Manuñoo yeb santaane bi",
+      "notFound": "Gisuñu santaane bi walla kood bi baaxul. Seetal li nga bind."
+    },
+    "order": {
+      "referenceLabel": "Màndarga",
+      "totalAmount": "Njëg gi lépp",
+      "branchLabel": "Màggasin",
+      "customerLabel": "Kiliyaan",
+      "createdAtLabel": "Bindu na ci",
+      "updatedAtLabel": "Yeesal nañu ko"
+    },
+    "quote": {
+      "title": "Njëg gi ñu joxe",
+      "validUntil": "Baax na ba {{date}}",
+      "columns": {
+        "designation": "Mbir mi",
+        "quantity": "Lim",
+        "unitPrice": "Njëg benn",
+        "lineTotal": "Mboolem"
+      },
+      "notesLabel": "Tektali njëg gi",
+      "discount": "Wàññi",
+      "extraFees": "Yeneen fay",
+      "total": "Mboolem lépp",
+      "acceptButton": "Nangu njëg gi",
+      "rejectButton": "Baň njëg gi",
+      "acceptedSuccess": "Nangu nga njëg gi ! Sa santaane dina dem ci nangu.",
+      "rejectedSuccess": "Baň nga njëg gi. Yëgal nañu móolukat bi.",
+      "responseError": "Tontu bi demul. Jéemaatal."
+    },
+    "timeline": {
+      "title": "Jaar-jaaru liggéey bi",
+      "empty": "Amagul benn soppi ci liggéey bi."
+    },
+    "items": {
+      "title": "Mbir yi ñu laaj",
+      "empty": "Amul benn mbir.",
+      "quantityLabel": "{{count}} yoon"
+    },
+    "files": {
+      "title": "Fise yi ñu yónnee",
+      "empty": "Amul benn fise.",
+      "sizeBytes": "{{size}} octets",
+      "sizeKb": "{{size}} Ko",
+      "sizeMb": "{{size}} Mo"
+    }
+  },
+  "dashboard": {
+    "header": {
+      "title": "Bërëbu Móolukat GraphistePrint",
+      "subtitle": "Saytu santaane yi, njëg yi, màggasin QR yi ak liggéeykat yi",
+      "logout": "Génn",
+      "refresh": "Yeesal",
+      "demoBadge": "Nattu bu bare ay liggéey"
+    },
+    "auth": {
+      "title": "Duggu ci Móolukat bi",
+      "subtitle": "Duggal ak sa kontu Boroom, Saytukat walla Liggéeykat ngir saytu santaane yi.",
+      "usernameLabel": "Tur",
+      "usernamePlaceholder": "Misaal : gp_owner",
+      "passwordLabel": "Baatu jàll",
+      "passwordPlaceholder": "••••••••",
+      "submit": "Duggu",
+      "submitting": "Mi ngi duggu...",
+      "invalidCredentials": "Tur walla baatu jàll bi baaxul.",
+      "networkError": "Manuñoo jokkook serwëer bi.",
+      "demoTitle": "Konti nattu yu gaaw",
+      "demoHint": "Bësal benn ngir duggal xibaar yi ci saa si :",
+      "roles": {
+        "owner": "Boroom (gp_owner)",
+        "manager": "Saytukat (gp_manager)",
+        "operator": "Liggéeykat (gp_operator)"
+      },
+      "sessionChecking": "Mi ngi seet sa duggu..."
+    },
+    "tabs": {
+      "orders": "Santaane yi",
+      "quotes": "Njëg & Faktir",
+      "branches": "Màggasin & QR Codes",
+      "team": "Liggéeykat yi"
+    },
+    "stats": {
+      "totalOrders": "Mboolem santaane yi",
+      "pendingOrders": "Yi ñuy xaar / Njëg",
+      "inProduction": "Ñu ngi koy móol",
+      "readyOrders": "Pare nañu / Joxe nañu"
+    },
+    "orders": {
+      "title": "Limu santaane yi",
+      "searchPlaceholder": "Seetal ci màndarga, tur walla telefon...",
+      "allStatuses": "Lépp",
+      "allBranches": "Màggasin yépp",
+      "empty": "Amul benn santaane bu méngook li nga seet.",
+      "loading": "Mi ngi yeb santaane yi...",
+      "columns": {
+        "reference": "Màndarga",
+        "customer": "Kiliyaan",
+        "branch": "Màggasin",
+        "status": "Tolluwaay",
+        "total": "Njëg",
+        "date": "Bés",
+        "actions": "Jëf"
+      },
+      "viewDetails": "Xool",
+      "detailTitle": "Li nekk ci santaane bi",
+      "closeDetail": "Tëj",
+      "customerInfo": "Xibaari kiliyaan bi",
+      "phone": "Telefon",
+      "email": "Email",
+      "notes": "Tektali kiliyaan bi",
+      "itemsTitle": "Naka lañu koy móole",
+      "filesTitle": "Fise yi ñu jot",
+      "noFiles": "Amul benn fise.",
+      "downloadFile": "Yebbi",
+      "downloadingFile": "Mi ngi defar lënk bi...",
+      "fileError": "Manuñoo jot lënk bi.",
+      "transitionTitle": "Soppi tolluwaay bi",
+      "nextStatusLabel": "Tolluwaay bu bees",
+      "transitionNoteLabel": "Tektal (su la neexee)",
+      "transitionNotePlaceholder": "Misaal : Fise bi baax na, pare na ngir móol...",
+      "applyTransition": "Yeesal tolluwaay bi",
+      "transitionSuccess": "Tolluwaay bi soppiku na.",
+      "transitionError": "Soppi gi antuwul.",
+      "whatsappButton": "Yëgal ci WhatsApp",
+      "whatsappError": "Manuñoo defar lënk WhatsApp bi.",
+      "quotesTitle": "Njëg yi ñu defar",
+      "noQuotes": "Defaragoo benn njëg ci santaane mii.",
+      "createQuoteForOrder": "Defar ab njëg"
+    },
+    "quotes": {
+      "title": "Njëg ak Faktir",
+      "subtitle": "Defaral ay njëg te soppi yi ñu nangu ci ay faktir.",
+      "selectOrderLabel": "Santaane bi",
+      "selectOrderPlaceholder": "Tànnal benn santaane...",
+      "noOrderSelected": "Tànnal benn santaane ngir gis ay njëgam walla defar bu bees.",
+      "orderQuotesTitle": "Njëgi santaane bi",
+      "createTitle": "Njëg bu bees",
+      "designation": "Mbir mi",
+      "designationPlaceholder": "Misaal : 500 Flyers A5 135g R/V",
+      "quantity": "Lim",
+      "unitPrice": "Njëg benn",
+      "addLine": "Yokk rëdd",
+      "removeLine": "Dindi",
+      "discount": "Wàññi",
+      "extraFees": "Yeneen fay",
+      "validUntil": "Baax na ba",
+      "notes": "Tektali njëg gi",
+      "notesPlaceholder": "Waxtu liggéey bi, avans bi...",
+      "subtotal": "Mboolem bu njëkk",
+      "total": "Mboolem lépp",
+      "submitQuote": "Defar te yónnee njëg gi",
+      "submitting": "Mi ngi defar njëg gi...",
+      "quoteCreated": "Njëg gi pare na te yónnee nañu ko.",
+      "quoteError": "Njumte ci defar njëg gi.",
+      "convertToInvoice": "Soppi ci faktir",
+      "converting": "Mi ngi soppi...",
+      "convertedSuccess": "Faktir bi pare na.",
+      "convertError": "Soppi gi ci faktir antuwul.",
+      "invoiceBadge": "Faktir pare na",
+      "invoiceNumber": "N° {{number}}"
+    },
+    "branches": {
+      "title": "Màggasin & QR Codes",
+      "subtitle": "Defaral te móol QR codes yi ngir kiliyaan yi man a santaane ci saa si.",
+      "createTitle": "Yokk màggasin bu bees",
+      "nameLabel": "Turu màggasin bi",
+      "namePlaceholder": "Misaal : Màggasin Plateau",
+      "addressLabel": "Màkkaan",
+      "addressPlaceholder": "Misaal : Avenue Lamine Guèye, Dakar",
+      "phoneLabel": "Telefon",
+      "phonePlaceholder": "Misaal : +221 77 123 45 67",
+      "hoursLabel": "Waxtu liggéey",
+      "hoursPlaceholder": "Misaal : Altine-Gaawu 08h30 - 19h00",
+      "createButton": "Defar màggasin bi",
+      "creating": "Mi ngi defar...",
+      "createdSuccess": "Màggasin bi pare na ak QR code am.",
+      "createError": "Defar gi antuwul.",
+      "empty": "Amul benn màggasin.",
+      "qrTitle": "QR Code santaane",
+      "qrSubtitle": "Skàneel ngir santaane te soxlawul kont",
+      "copyLink": "Duppi lënk bi",
+      "copied": "Lënk bi duppi na !",
+      "openOrderPage": "Ubbi xët wi",
+      "printQr": "Móol kàrtu QR bi",
+      "slugLabel": "Màndarga : {{slug}}"
+    },
+    "team": {
+      "title": "Saytu liggéeykat yi",
+      "subtitle": "Yokkal ay saytukat ak liggéeykat te jox leen màggasin.",
+      "ownerOnly": "Boroom bi rekk moo man a gis fii.",
+      "addTitle": "Yokk liggéeykat",
+      "usernameLabel": "Tur",
+      "usernamePlaceholder": "Misaal : operateur_dakar",
+      "emailLabel": "Email",
+      "emailPlaceholder": "Misaal : membre@imprimerie.sn",
+      "passwordLabel": "Baatu jàll bu njëkk",
+      "passwordPlaceholder": "8 araf yu gën a néew",
+      "roleLabel": "Liggéey",
+      "branchLabel": "Màggasin bi",
+      "allBranchesOption": "Màggasin yépp",
+      "addButton": "Yokk ko",
+      "adding": "Mi ngi yokk...",
+      "addedSuccess": "Yokk nañu ko ci liggéeykat yi.",
+      "addError": "Yokk gi antuwul.",
+      "empty": "Amul benn liggéeykat.",
+      "activeBadge": "Mi ngi liggéey",
+      "inactiveBadge": "Taxaw na"
+    }
+  }
+}

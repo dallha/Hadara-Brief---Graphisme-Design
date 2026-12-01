@@ -1,0 +1,38 @@
+{
+  "language": {
+    "switcherLabel": "Làkk",
+    "names": {
+      "fr": "Français",
+      "ar": "العربية",
+      "wo": "Wolof"
+    },
+    "short": {
+      "fr": "FR",
+      "ar": "AR",
+      "wo": "WO"
+    }
+  },
+  "actions": {
+    "save": "Denc",
+    "cancel": "Neenal",
+    "delete": "Màbb",
+    "edit": "Soppi",
+    "close": "Tëj",
+    "back": "Dellu",
+    "next": "Ci kanam",
+    "submit": "Yónne",
+    "download": "Yebbi",
+    "copy": "Duppi",
+    "copied": "Duppi nañu ko",
+    "search": "Wut",
+    "refresh": "Yeesal",
+    "loading": "Mi ngi yeb...",
+    "confirm": "Dëggal"
+  },
+  "errors": {
+    "generic": "Am na njumte. Jéemaatal.",
+    "network": "Jafe-jafe jokkoo ci serwëer bi.",
+    "unauthorized": "Amoo sañ-sañu dugg fi.",
+    "notFound": "Gisuñu ko."
+  }
+}

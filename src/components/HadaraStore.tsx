@@ -1,14 +1,13 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import { 
   ShoppingBag, 
   Search, 
-  Sparkles, 
   Send, 
   CheckCircle2, 
   Clock, 
   XCircle, 
-  Tag, 
   Laptop,
   Printer,
   Palette,
@@ -17,26 +16,26 @@ import {
   ShieldCheck,
   BadgeCheck,
   Truck,
-  Check,
   X,
   Target,
-  Award
 } from 'lucide-react';
 import { StoreProduct, StockStatus } from '../types';
+import { formatCurrency } from '../i18n';
 
 interface HadaraStoreProps {
   products: StoreProduct[];
 }
 
-const CATEGORIES = [
-  { id: 'all', label: 'Tous les produits', icon: ShoppingBag },
-  { id: 'Accessoires', label: 'Accessoires', icon: Laptop },
-  { id: 'Impression', label: 'Impression', icon: Printer },
-  { id: 'Graphisme', label: 'Graphisme', icon: Palette },
-  { id: 'Électronique', label: 'Électronique', icon: Zap },
-];
+const CATEGORY_DEFS = [
+  { id: 'all', icon: ShoppingBag },
+  { id: 'Accessoires', icon: Laptop },
+  { id: 'Impression', icon: Printer },
+  { id: 'Graphisme', icon: Palette },
+  { id: 'Électronique', icon: Zap },
+] as const;
 
 export const HadaraStore: React.FC<HadaraStoreProps> = ({ products }) => {
+  const { t } = useTranslation(['brief', 'common']);
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [activeModalProduct, setActiveModalProduct] = useState<StoreProduct | null>(null);
@@ -60,28 +59,28 @@ export const HadaraStore: React.FC<HadaraStoreProps> = ({ products }) => {
         return (
           <span className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 text-[11px] font-bold backdrop-blur-md shadow-md">
             <CheckCircle2 className="w-3.5 h-3.5" />
-            <span>En stock</span>
+            <span>{t('brief:store.stock.in_stock')}</span>
           </span>
         );
       case 'available_24_48h':
         return (
           <span className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full bg-blue-500/15 text-blue-300 border border-blue-500/40 text-[11px] font-bold backdrop-blur-md shadow-md">
             <Truck className="w-3.5 h-3.5" />
-            <span>Dispo 24–48h</span>
+            <span>{t('brief:store.stock.available_24_48h')}</span>
           </span>
         );
       case 'on_order':
         return (
           <span className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/40 text-[11px] font-bold backdrop-blur-md shadow-md">
             <Clock className="w-3.5 h-3.5" />
-            <span>Sur commande</span>
+            <span>{t('brief:store.stock.on_order')}</span>
           </span>
         );
       case 'unavailable':
         return (
           <span className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full bg-rose-500/15 text-rose-300 border border-rose-500/40 text-[11px] font-bold backdrop-blur-md shadow-md">
             <XCircle className="w-3.5 h-3.5" />
-            <span>Indisponible</span>
+            <span>{t('brief:store.stock.unavailable')}</span>
           </span>
         );
       default:
@@ -90,29 +89,17 @@ export const HadaraStore: React.FC<HadaraStoreProps> = ({ products }) => {
   };
 
   const getStockText = (status: StockStatus) => {
-    switch (status) {
-      case 'in_stock': return 'En Stock';
-      case 'available_24_48h': return 'Disponible sous 24–48h';
-      case 'on_order': return 'Sur Commande';
-      case 'unavailable': return 'Indisponible';
-    }
+    return t(`brief:store.stock.text_${status}`, { defaultValue: status });
   };
 
   const generateWhatsAppUrl = (product: StoreProduct) => {
     const phone = '221776232741';
-    const message = `Bonjour El Hadji Abdoulaye Niass,
-
-Je souhaite obtenir des informations concernant :
-🛍️ *Produit* : ${product.name}${product.brand ? ` (${product.brand})` : ''}
-🏷️ *Catégorie* : ${product.category}
-📦 *Statut* : ${getStockText(product.status)}
-
-Merci de me communiquer :
-• Le prix actuel
-• La disponibilité exacte
-• Les modalités de livraison
-
-Merci.`;
+    const message = t('brief:store.whatsappMessage', {
+      name: product.name,
+      brand: product.brand ? ` (${product.brand})` : '',
+      category: product.category,
+      status: getStockText(product.status),
+    });
 
     return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
   };
@@ -131,32 +118,32 @@ Merci.`;
       >
         <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-bold uppercase tracking-widest shadow-lg">
           <ShoppingBag className="w-4 h-4 text-amber-400" />
-          <span>Hadara Store — Équipements Créatifs & Tech</span>
+          <span>{t('brief:store.badge')}</span>
         </div>
 
         <h1 className="text-3xl sm:text-5xl font-serif font-extrabold text-slate-100 tracking-tight">
-          Équipements & <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-amber-600">Accessoires Pro</span>
+          {t('brief:store.titlePrefix')} <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-amber-600">{t('brief:store.titleHighlight')}</span>
         </h1>
 
         <p className="text-slate-300 text-xs sm:text-base leading-relaxed max-w-2xl mx-auto font-light">
-          Des accessoires et équipements sélectionnés avec soin pour accompagner votre activité numérique et créative au quotidien.
+          {t('brief:store.subtitle')}
         </p>
 
         {/* Guarantees Reassurance Bar */}
         <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-6 py-2.5 px-4 rounded-2xl bg-slate-900/80 border border-slate-800 text-slate-300 text-xs font-medium max-w-2xl mx-auto shadow-inner">
           <span className="flex items-center space-x-1.5 text-emerald-400 font-semibold">
             <ShieldCheck className="w-4 h-4 shrink-0" />
-            <span>Garantie fournisseur</span>
+            <span>{t('brief:store.guarantees.warranty')}</span>
           </span>
           <span className="hidden sm:inline text-slate-700">•</span>
           <span className="flex items-center space-x-1.5 text-amber-400 font-semibold">
             <BadgeCheck className="w-4 h-4 shrink-0" />
-            <span>Produits neufs</span>
+            <span>{t('brief:store.guarantees.new')}</span>
           </span>
           <span className="hidden sm:inline text-slate-700">•</span>
           <span className="flex items-center space-x-1.5 text-blue-400 font-semibold">
             <CheckCircle2 className="w-4 h-4 shrink-0" />
-            <span>Vérifié avant livraison</span>
+            <span>{t('brief:store.guarantees.checked')}</span>
           </span>
         </div>
 
@@ -167,7 +154,7 @@ Merci.`;
             <Search className="w-4 h-4 text-slate-400 absolute left-4 top-3.5" />
             <input
               type="text"
-              placeholder="Rechercher un produit ou marque (Logitech, Kingston, SSD...)"
+              placeholder={t('brief:store.searchPlaceholder')}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="w-full pl-11 pr-4 py-3 rounded-2xl bg-slate-900/90 border border-slate-800 text-slate-100 text-xs sm:text-sm focus:border-amber-400 focus:outline-none shadow-xl transition-all"
@@ -184,7 +171,7 @@ Merci.`;
 
           {/* Category Tabs */}
           <div className="flex flex-wrap items-center justify-center gap-2 pt-2">
-            {CATEGORIES.map(({ id, label, icon: Icon }) => (
+            {CATEGORY_DEFS.map(({ id, icon: Icon }) => (
               <button
                 key={id}
                 onClick={() => setSelectedCategory(id)}
@@ -195,7 +182,7 @@ Merci.`;
                 }`}
               >
                 <Icon className="w-3.5 h-3.5" />
-                <span>{label}</span>
+                <span>{t(`brief:store.categories.${id}`)}</span>
               </button>
             ))}
           </div>
@@ -206,8 +193,8 @@ Merci.`;
       {filteredProducts.length === 0 ? (
         <div className="p-12 text-center rounded-3xl bg-slate-900/50 border border-slate-800 max-w-md mx-auto space-y-3">
           <ShoppingBag className="w-12 h-12 text-slate-600 mx-auto" />
-          <h3 className="text-lg font-serif font-bold text-slate-300">Aucun produit trouvé</h3>
-          <p className="text-xs text-slate-500">Essayez de modifier votre recherche ou de changer de catégorie.</p>
+          <h3 className="text-lg font-serif font-bold text-slate-300">{t('brief:store.emptyTitle')}</h3>
+          <p className="text-xs text-slate-500">{t('brief:store.emptySubtitle')}</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-6 relative z-10">
@@ -241,7 +228,7 @@ Merci.`;
                   <div className="absolute top-3 right-3 z-10">
                     <span className="px-2.5 py-1 rounded-full bg-gradient-to-r from-amber-500 to-amber-400 text-slate-950 text-[10px] font-black shadow-lg flex items-center space-x-1">
                       <Target className="w-3 h-3 text-slate-950" />
-                      <span>Sélection Hadara</span>
+                      <span>{t('brief:store.hadaraSelection')}</span>
                     </span>
                   </div>
                 ) : null}
@@ -257,7 +244,7 @@ Merci.`;
                       </span>
                     )}
                     <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 font-mono">
-                      {product.category}
+                      {t(`brief:store.categories.${product.category}`, { defaultValue: product.category })}
                     </span>
                   </div>
 
@@ -273,10 +260,10 @@ Merci.`;
                 {/* Price & Action */}
                 <div className="pt-3 border-t border-slate-800/80 space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs text-slate-400 font-medium">Tarif :</span>
-	                    <span className="text-xs font-bold text-amber-400 bg-amber-400/10 px-3 py-1 rounded-full border border-amber-400/30">
-	                      {product.price && product.price > 0 ? `${product.price.toLocaleString('fr-FR')} FCFA` : 'Prix sur demande'}
-	                    </span>
+                    <span className="text-xs text-slate-400 font-medium">{t('brief:store.priceLabel')}</span>
+                    <span className="text-xs font-bold text-amber-400 bg-amber-400/10 px-3 py-1 rounded-full border border-amber-400/30">
+                      {product.price && product.price > 0 ? formatCurrency(product.price) : t('brief:store.priceOnRequest')}
+                    </span>
                   </div>
 
                   <div className="flex items-center gap-2">
@@ -287,13 +274,13 @@ Merci.`;
                       className="flex-1 py-3 px-3 rounded-xl font-bold text-slate-950 text-xs bg-gradient-to-r from-emerald-400 to-emerald-300 hover:from-emerald-300 hover:to-emerald-200 transition-all flex items-center justify-center space-x-1.5 shadow-md shadow-emerald-400/10 active:scale-95"
                     >
                       <Send className="w-3.5 h-3.5" />
-                      <span>Commander sur WhatsApp</span>
+                      <span>{t('brief:store.orderWhatsApp')}</span>
                     </a>
 
                     <button
                       onClick={() => setActiveModalProduct(product)}
                       className="p-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors shrink-0"
-                      title="Détails du produit"
+                      title={t('brief:store.detailsTitle')}
                     >
                       <Info className="w-4 h-4" />
                     </button>
@@ -324,7 +311,9 @@ Merci.`;
                         {activeModalProduct.brand}
                       </span>
                     )}
-                    <span className="text-xs text-slate-400 font-mono font-bold">{activeModalProduct.category}</span>
+                    <span className="text-xs text-slate-400 font-mono font-bold">
+                      {t(`brief:store.categories.${activeModalProduct.category}`, { defaultValue: activeModalProduct.category })}
+                    </span>
                   </div>
                   <h3 className="text-xl font-serif font-bold text-slate-100 pt-1">{activeModalProduct.name}</h3>
                 </div>
@@ -346,12 +335,12 @@ Merci.`;
               {activeModalProduct.featured && (
                 <div className="p-3 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center space-x-2.5 text-xs text-amber-300 font-medium">
                   <Target className="w-5 h-5 text-amber-400 shrink-0" />
-                  <span><strong>Sélection Hadara Studio</strong> : équipement validé par notre équipe créative.</span>
+                  <span><strong>{t('brief:store.modal.selectionTitle')}</strong> : {t('brief:store.modal.selectionDesc')}</span>
                 </div>
               )}
 
               <div className="space-y-2">
-                <p className="text-xs font-bold text-slate-400 uppercase tracking-wider">Description & Spécifications :</p>
+                <p className="text-xs font-bold text-slate-400 uppercase tracking-wider">{t('brief:store.modal.descriptionLabel')}</p>
                 <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-light">{activeModalProduct.description}</p>
               </div>
 
@@ -359,24 +348,24 @@ Merci.`;
               <div className="grid grid-cols-3 gap-2 p-3 rounded-2xl bg-slate-950 border border-slate-800 text-[11px] text-center text-slate-300 font-medium">
                 <div className="space-y-1">
                   <ShieldCheck className="w-4 h-4 text-emerald-400 mx-auto" />
-                  <span>Garantie fournisseur</span>
+                  <span>{t('brief:store.guarantees.warranty')}</span>
                 </div>
                 <div className="space-y-1">
                   <BadgeCheck className="w-4 h-4 text-amber-400 mx-auto" />
-                  <span>Produit neuf</span>
+                  <span>{t('brief:store.guarantees.new')}</span>
                 </div>
                 <div className="space-y-1">
                   <CheckCircle2 className="w-4 h-4 text-blue-400 mx-auto" />
-                  <span>Contrôlé avant envoi</span>
+                  <span>{t('brief:store.guarantees.checkedShort')}</span>
                 </div>
               </div>
 
               <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800 flex items-center justify-between">
-                <span className="text-xs text-slate-400">Tarification :</span>
+                <span className="text-xs text-slate-400">{t('brief:store.modal.pricingLabel')}</span>
                 <span className="text-sm font-bold text-amber-400">
                   {activeModalProduct.price && activeModalProduct.price > 0
-                    ? `${activeModalProduct.price.toLocaleString('fr-FR')} FCFA`
-                    : 'Prix sur demande'}
+                    ? formatCurrency(activeModalProduct.price)
+                    : t('brief:store.priceOnRequest')}
                 </span>
               </div>
 
@@ -385,7 +374,7 @@ Merci.`;
                   onClick={() => setActiveModalProduct(null)}
                   className="px-4 py-3 rounded-xl text-xs font-medium text-slate-400 hover:text-white"
                 >
-                  Fermer
+                  {t('common:actions.close')}
                 </button>
 
                 <a
@@ -395,7 +384,7 @@ Merci.`;
                   className="px-6 py-3.5 rounded-xl font-bold text-slate-950 text-xs bg-gradient-to-r from-emerald-400 to-emerald-300 hover:from-emerald-300 hover:to-emerald-200 transition-all flex items-center space-x-2 shadow-xl shadow-emerald-400/20"
                 >
                   <Send className="w-4 h-4" />
-                  <span>Obtenir les informations sur WhatsApp</span>
+                  <span>{t('brief:store.modal.whatsappInfoBtn')}</span>
                 </a>
               </div>
             </motion.div>

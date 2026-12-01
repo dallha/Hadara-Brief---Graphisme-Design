@@ -16,7 +16,9 @@ import {
   FileText,
   Sparkles
 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { BriefData } from '../types';
+import { formatDate } from '../i18n';
 
 interface BriefConfirmationProps {
   brief: BriefData;
@@ -31,38 +33,56 @@ export const BriefConfirmation: React.FC<BriefConfirmationProps> = ({
   onViewAllBriefs,
   onPrintBrief,
 }) => {
+  const { t } = useTranslation(['brief', 'common']);
   const [copied, setCopied] = useState(false);
+
+  const formattedDeliveryDate =
+    formatDate(brief.desiredDeliveryDate, { year: 'numeric', month: 'short', day: 'numeric' }) ||
+    brief.desiredDeliveryDate;
+
+  const projectTypeLabel = t(`brief:constants.projectTypes.${brief.projectType}.label`, {
+    defaultValue: brief.projectType.charAt(0).toUpperCase() + brief.projectType.slice(1),
+  });
+
+  const formatLabel = t(`brief:constants.formats.${brief.technicalFormat}.label`, {
+    defaultValue: brief.technicalFormat,
+  });
+
+  const budgetLabel = t(`brief:constants.budgets.${brief.budgetRange}.label`, {
+    defaultValue: brief.budgetRange,
+  });
 
   const whatsappNumber = "+221776232741";
   const formattedWhatsAppText = encodeURIComponent(
-    `ASSALAMOU 'ALAYKOUM,\n\n` +
-    `Je vous informe avoir soumis un nouveau brief créatif sur votre plateforme. Vous trouverez ci-dessous les informations relatives à ma demande :\n\n` +
-    `• N° de dossier : ${brief.id}\n` +
-    `• Client : ${brief.clientName} (${brief.organization || 'Particulier'})\n` +
-    `• Type de projet : ${brief.projectType.charAt(0).toUpperCase() + brief.projectType.slice(1)}\n` +
-    `• Intitulé : « ${brief.mainTitle} »\n` +
-    `• Formats souhaités : ${brief.technicalFormat}\n` +
-    `• Date de livraison souhaitée : ${brief.desiredDeliveryDate}\n\n` +
-    `Je vous serais reconnaissant de bien vouloir prendre en charge cette demande et de me transmettre votre devis dans les meilleurs délais.\n\n` +
-    `Je reste disponible pour toute information complémentaire.\n\n` +
-    `Cordialement,`
+    t('brief:confirmation.whatsappMessage', {
+      id: brief.id,
+      clientName: brief.clientName,
+      org: brief.organization || t('brief:confirmation.individual'),
+      projectType: projectTypeLabel,
+      mainTitle: brief.mainTitle,
+      technicalFormat: formatLabel,
+      deliveryDate: formattedDeliveryDate,
+    })
   );
 
   const whatsappUrl = `https://wa.me/${whatsappNumber.replace(/[^0-9]/g, '')}?text=${formattedWhatsAppText}`;
 
-  const fullTextSummary = `--- BRIEF DE CONCEPTION — GRAPHISTE DE LA HADARA ---
-N° de Dossier  : ${brief.id}
-Client         : ${brief.clientName} (${brief.organization || 'N/A'})
-WhatsApp       : ${brief.whatsapp}
-Email          : ${brief.email || 'N/A'}
-Projet         : ${brief.projectType}
-Intitulé       : ${brief.mainTitle}
-Contexte       : ${brief.contextDescription}
-Texte visuel   : ${brief.fullTextContent}
-Styles         : ${brief.stylePreferences.join(', ')}
-Format         : ${brief.technicalFormat} ${brief.customDimensions || ''}
-Budget         : ${brief.budgetRange}
-Livraison      : ${brief.desiredDeliveryDate}`;
+  const fullTextSummary = t('brief:confirmation.copyTemplate', {
+    id: brief.id,
+    clientName: brief.clientName,
+    org: brief.organization || 'N/A',
+    whatsapp: brief.whatsapp,
+    email: brief.email || 'N/A',
+    projectType: projectTypeLabel,
+    mainTitle: brief.mainTitle,
+    context: brief.contextDescription,
+    fullText: brief.fullTextContent,
+    styles: brief.stylePreferences.join(', '),
+    format: formatLabel,
+    dimensions: brief.customDimensions || '',
+    budget: budgetLabel,
+    delivery: formattedDeliveryDate,
+  });
 
   const handleCopyText = () => {
     navigator.clipboard.writeText(fullTextSummary);
@@ -71,19 +91,18 @@ Livraison      : ${brief.desiredDeliveryDate}`;
   };
 
   const summaryFields = [
-    { icon: User,       label: 'Client',          value: brief.clientName,                   sub: brief.organization || 'Particulier' },
-    { icon: Phone,      label: 'WhatsApp',         value: brief.whatsapp,                     sub: brief.email || 'Email non renseigné', accent: 'text-emerald-400' },
-    { icon: Layers,     label: 'Type de projet',   value: brief.projectType.charAt(0).toUpperCase() + brief.projectType.slice(1), sub: `Format : ${brief.technicalFormat}`, accent: 'text-amber-300' },
-    { icon: DollarSign, label: 'Budget',           value: brief.budgetRange,                  sub: '' },
-    { icon: Calendar,   label: 'Livraison',        value: brief.desiredDeliveryDate,           sub: brief.criticalDeadline ? `Délai critique : ${brief.criticalDeadline}` : '', accent: 'text-sky-300' },
+    { icon: User,       label: t('brief:confirmation.fields.client'),      value: brief.clientName,   sub: brief.organization || t('brief:confirmation.individual') },
+    { icon: Phone,      label: t('brief:confirmation.fields.whatsapp'),    value: brief.whatsapp,     sub: brief.email || t('brief:confirmation.noEmail'), accent: 'text-emerald-400' },
+    { icon: Layers,     label: t('brief:confirmation.fields.projectType'), value: projectTypeLabel,   sub: t('brief:confirmation.formatPrefix', { format: formatLabel }), accent: 'text-amber-300' },
+    { icon: DollarSign, label: t('brief:confirmation.fields.budget'),      value: budgetLabel,        sub: '' },
+    { icon: Calendar,   label: t('brief:confirmation.fields.delivery'),    value: formattedDeliveryDate, sub: brief.criticalDeadline ? t('brief:confirmation.criticalDeadlinePrefix', { deadline: brief.criticalDeadline }) : '', accent: 'text-sky-300' },
   ];
 
-  const workflowSteps = [
-    { n: '01', title: 'Analyse du brief',      desc: 'Le Graphiste de la Hadara examine votre dossier et vos fichiers joints.' },
-    { n: '02', title: 'Envoi du devis',        desc: 'Vous recevez par WhatsApp un devis détaillé avec le tarif exact en FCFA.' },
-    { n: '03', title: 'Démarrage création',    desc: "Après versement de l'acompte (50%), la création graphique démarre immédiatement." },
-    { n: '04', title: 'Livraison des fichiers', desc: 'Une fois le visuel validé et le solde réglé, vous recevez vos fichiers HD prêts pour l\'imprimeur.' },
-  ];
+  const workflowSteps = ['01', '02', '03', '04'].map((n) => ({
+    n,
+    title: t(`brief:confirmation.workflow.${n}.title`),
+    desc: t(`brief:confirmation.workflow.${n}.desc`),
+  }));
 
   return (
     <div className="max-w-3xl mx-auto space-y-6 pb-24 pt-8">
@@ -100,7 +119,7 @@ Livraison      : ${brief.desiredDeliveryDate}`;
         {/* Badge */}
         <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-emerald-950 border border-emerald-700/60 text-emerald-300 text-xs font-bold">
           <Sparkles className="w-3 h-3 text-amber-400" />
-          <span>Brief enregistré avec succès</span>
+          <span>{t('brief:confirmation.badge')}</span>
         </div>
 
         {/* Icon */}
@@ -111,12 +130,12 @@ Livraison      : ${brief.desiredDeliveryDate}`;
         {/* Title & subtitle */}
         <div className="space-y-2">
           <h1 className="text-3xl sm:text-4xl font-serif font-bold text-slate-100">
-            Merci, {brief.clientName} !
+            {t('brief:confirmation.thankYou', { name: brief.clientName })}
           </h1>
           <p className="text-slate-400 text-sm max-w-md mx-auto leading-relaxed">
-            Votre dossier a été enregistré sous la référence{' '}
+            {t('brief:confirmation.savedUnderRef')}{' '}
             <span className="text-amber-400 font-mono font-bold">{brief.id}</span>.
-            <br />Nous analyserons votre brief sous <strong className="text-slate-200">24 heures</strong>.
+            <br />{t('brief:confirmation.analysisTime')} <strong className="text-slate-200">{t('brief:confirmation.hours24')}</strong>.
           </p>
         </div>
 
@@ -129,10 +148,10 @@ Livraison      : ${brief.desiredDeliveryDate}`;
             className="w-full py-4 px-6 rounded-2xl bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-slate-950 font-extrabold text-sm shadow-lg shadow-emerald-500/20 transition-all flex items-center justify-center space-x-3"
           >
             <Send className="w-4 h-4" />
-            <span>Confirmer par WhatsApp</span>
+            <span>{t('brief:confirmation.confirmWhatsApp')}</span>
           </a>
           <p className="text-[11px] text-slate-500 text-center">
-            Ouvre WhatsApp avec votre brief pré-rempli pour un contact direct.
+            {t('brief:confirmation.whatsAppHint')}
           </p>
         </div>
       </motion.div>
@@ -147,8 +166,8 @@ Livraison      : ${brief.desiredDeliveryDate}`;
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-slate-800 bg-slate-900">
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-widest text-amber-400">Fiche de synthèse</p>
-            <h2 className="text-base font-bold text-slate-100 mt-0.5">Récapitulatif du dossier</h2>
+            <p className="text-[10px] font-bold uppercase tracking-widest text-amber-400">{t('brief:confirmation.summaryEyebrow')}</p>
+            <h2 className="text-base font-bold text-slate-100 mt-0.5">{t('brief:confirmation.summaryTitle')}</h2>
           </div>
           <span className="px-3 py-1.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-mono font-bold">
             {brief.id}
@@ -176,7 +195,7 @@ Livraison      : ${brief.desiredDeliveryDate}`;
               <FileText className="w-4 h-4 text-slate-400" />
             </div>
             <div className="min-w-0 flex-1">
-              <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Intitulé & contenu</p>
+              <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">{t('brief:confirmation.fields.titleAndContent')}</p>
               <p className="text-sm font-bold text-slate-100">« {brief.mainTitle} »</p>
               {brief.fullTextContent && (
                 <p className="text-xs text-slate-400 mt-1.5 whitespace-pre-wrap leading-relaxed font-mono">
@@ -195,7 +214,7 @@ Livraison      : ${brief.desiredDeliveryDate}`;
               className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold transition-all flex items-center space-x-2"
             >
               {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
-              <span className={copied ? 'text-emerald-400' : ''}>{copied ? 'Copié !' : 'Copier le brief'}</span>
+              <span className={copied ? 'text-emerald-400' : ''}>{copied ? t('brief:confirmation.copied') : t('brief:confirmation.copyBrief')}</span>
             </button>
 
             {onPrintBrief && (
@@ -204,7 +223,7 @@ Livraison      : ${brief.desiredDeliveryDate}`;
                 className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold transition-all flex items-center space-x-2"
               >
                 <Printer className="w-3.5 h-3.5 text-amber-400" />
-                <span>Imprimer PDF</span>
+                <span>{t('brief:confirmation.printPdf')}</span>
               </button>
             )}
           </div>
@@ -213,7 +232,7 @@ Livraison      : ${brief.desiredDeliveryDate}`;
             onClick={onNewBrief}
             className="px-5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold transition-all flex items-center space-x-2 active:scale-95"
           >
-            <span>Nouveau Brief</span>
+            <span>{t('brief:confirmation.newBrief')}</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </div>
@@ -228,7 +247,7 @@ Livraison      : ${brief.desiredDeliveryDate}`;
       >
         <div className="flex items-center space-x-2 mb-2">
           <Clock className="w-4 h-4 text-amber-400" />
-          <h3 className="text-sm font-bold text-slate-200">Prochaines étapes</h3>
+          <h3 className="text-sm font-bold text-slate-200">{t('brief:confirmation.nextStepsTitle')}</h3>
         </div>
 
         <div className="space-y-3">

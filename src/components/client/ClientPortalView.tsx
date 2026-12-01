@@ -1,22 +1,20 @@
 import React, { useState, useEffect } from 'react';
-import { BriefData, DeliverableVersion } from '../../types';
+import { useTranslation } from 'react-i18next';
+import { BriefData } from '../../types';
 import API_BASE from '../../config';
+import { formatCurrency, formatDate } from '../../i18n';
 import { 
   CheckCircle2, 
   Clock, 
   Download, 
-  ExternalLink, 
   MessageSquare, 
   FileText, 
   Phone, 
-  ShieldCheck, 
   Sparkles, 
   AlertCircle, 
   Check, 
-  ChevronRight, 
   Layers, 
   User,
-  Image as ImageIcon,
   X,
   CreditCard,
   Send,
@@ -29,14 +27,14 @@ interface ClientPortalViewProps {
   onClosePortal?: () => void;
 }
 
-const WORKFLOW_STEPS = [
-  { key: 'nouveau', label: 'Brief Reçu', desc: 'Commande enregistrée par le studio' },
-  { key: 'devis_envoye', label: 'Devis Transmis', desc: 'Tarif officiel validé' },
-  { key: 'acompte_recu', label: 'Acompte Validé (50%)', desc: 'Paiement de démarrage reçu' },
-  { key: 'en_creation', label: 'En Création', desc: 'Direction artistique & maquette' },
-  { key: 'validation', label: 'Révision Client', desc: 'Ajustements & retours' },
-  { key: 'termine', label: 'Livraison HD', desc: 'Fichiers HD imprimables téléchargeables' },
-];
+const WORKFLOW_KEYS = [
+  'nouveau',
+  'devis_envoye',
+  'acompte_recu',
+  'en_creation',
+  'validation',
+  'termine',
+] as const;
 
 function isImageUrl(url?: string): boolean {
   if (!url) return false;
@@ -50,6 +48,14 @@ export const ClientPortalView: React.FC<ClientPortalViewProps> = ({
   onUpdateBriefEnriched,
   onClosePortal,
 }) => {
+  const { t } = useTranslation(['brief', 'common']);
+
+  const workflowSteps = WORKFLOW_KEYS.map((key) => ({
+    key,
+    label: t(`brief:clientPortal.workflow.${key}.label`),
+    desc: t(`brief:clientPortal.workflow.${key}.desc`),
+  }));
+
   const [clientPhoneInput, setClientPhoneInput] = useState('');
   const [authenticatedPhone, setAuthenticatedPhone] = useState<string | null>(() => {
     return localStorage.getItem('hadara_client_phone') || null;
@@ -105,7 +111,7 @@ export const ClientPortalView: React.FC<ClientPortalViewProps> = ({
       });
       const data = await res.json();
       if (!res.ok) {
-        setLoginError(data.error || 'Numéro non trouvé. Vérifiez votre numéro WhatsApp.');
+        setLoginError(data.error || t('brief:clientPortal.login.notFoundError'));
         setIsLoggingIn(false);
         return;
       }
@@ -116,7 +122,7 @@ export const ClientPortalView: React.FC<ClientPortalViewProps> = ({
       setClientToken(token);
       await fetchClientBriefs(token);
     } catch {
-      setLoginError('Erreur de connexion. Vérifiez votre connexion internet.');
+      setLoginError(t('brief:clientPortal.login.networkError'));
     } finally {
       setIsLoggingIn(false);
     }
@@ -144,17 +150,17 @@ export const ClientPortalView: React.FC<ClientPortalViewProps> = ({
       activityLog: [
         {
           id: `log-${Date.now()}`,
-          timestamp: new Date().toLocaleString('fr-FR'),
+          timestamp: formatDate(new Date()),
           user: activeBrief.clientName,
           userRole: 'client',
-          action: 'Version livrable approuvée par le client ! ✅'
+          action: t('brief:clientPortal.logs.versionApproved')
         },
         ...(activeBrief.activityLog || [])
       ]
     };
 
     await onUpdateBriefEnriched(updatedBrief);
-    alert('Merci ! La version a été officiellement approuvée.');
+    alert(t('brief:clientPortal.alerts.versionApproved'));
   };
 
   const handleRequestRevision = async (versionId: string) => {
@@ -165,6 +171,7 @@ export const ClientPortalView: React.FC<ClientPortalViewProps> = ({
         v.id === versionId ? { ...v, status: 'rejected' as const, notes: revisionNote } : v
       );
 
+      const nowStr = formatDate(new Date());
       const updatedBrief: BriefData = {
         ...activeBrief,
         status: 'en_creation',
@@ -175,17 +182,17 @@ export const ClientPortalView: React.FC<ClientPortalViewProps> = ({
             id: `comm-${Date.now()}`,
             author: activeBrief.clientName,
             authorRole: 'client',
-            text: `Demande de modification : ${revisionNote}`,
-            createdAt: new Date().toLocaleString('fr-FR')
+            text: t('brief:clientPortal.logs.revisionComment', { note: revisionNote }),
+            createdAt: nowStr
           }
         ],
         activityLog: [
           {
             id: `log-${Date.now()}`,
-            timestamp: new Date().toLocaleString('fr-FR'),
+            timestamp: nowStr,
             user: activeBrief.clientName,
             userRole: 'client',
-            action: `Demande de modification envoyée par le client : "${revisionNote}"`
+            action: t('brief:clientPortal.logs.revisionLog', { note: revisionNote })
           },
           ...(activeBrief.activityLog || [])
         ]
@@ -193,7 +200,7 @@ export const ClientPortalView: React.FC<ClientPortalViewProps> = ({
 
       await onUpdateBriefEnriched(updatedBrief);
       setRevisionNote('');
-      alert('Votre demande de modification a bien été envoyée au graphiste.');
+      alert(t('brief:clientPortal.alerts.revisionSent'));
     } finally {
       setIsSubmittingRevision(false);
     }
@@ -207,20 +214,20 @@ export const ClientPortalView: React.FC<ClientPortalViewProps> = ({
       activityLog: [
         {
           id: `log-${Date.now()}`,
-          timestamp: new Date().toLocaleString('fr-FR'),
+          timestamp: formatDate(new Date()),
           user: activeBrief.clientName,
           userRole: 'client',
-          action: 'Devis officiel accepté par le client ! Acompte en cours. 💳'
+          action: t('brief:clientPortal.logs.quoteAccepted')
         },
         ...(activeBrief.activityLog || [])
       ]
     };
     await onUpdateBriefEnriched(updatedBrief);
-    alert('Merci ! Devis officiel accepté avec succès. Le studio démarre votre création.');
+    alert(t('brief:clientPortal.alerts.quoteAccepted'));
   };
 
   const getStepIndex = (status: string) => {
-    const idx = WORKFLOW_STEPS.findIndex(s => s.key === status);
+    const idx = workflowSteps.findIndex(s => s.key === status);
     return idx >= 0 ? idx : 0;
   };
 
@@ -236,10 +243,10 @@ export const ClientPortalView: React.FC<ClientPortalViewProps> = ({
 
           <div className="space-y-1">
             <span className="px-3 py-1 rounded-full bg-amber-400/10 text-amber-400 text-[10px] font-bold uppercase tracking-widest border border-amber-400/30">
-              HADARA SUITE PORTAL
+              {t('brief:clientPortal.login.badge')}
             </span>
-            <h2 className="text-2xl font-serif font-bold text-slate-100 pt-2">Suivi Client & Maquettes</h2>
-            <p className="text-xs text-slate-400">Accédez au suivi en temps réel de vos commandes et téléchargez vos visuels HD.</p>
+            <h2 className="text-2xl font-serif font-bold text-slate-100 pt-2">{t('brief:clientPortal.login.title')}</h2>
+            <p className="text-xs text-slate-400">{t('brief:clientPortal.login.subtitle')}</p>
           </div>
 
           <form onSubmit={handleLogin} className="space-y-4 pt-2">
@@ -247,7 +254,7 @@ export const ClientPortalView: React.FC<ClientPortalViewProps> = ({
               <Phone className="w-4 h-4 text-slate-500 absolute left-4 top-4" />
               <input
                 type="text"
-                placeholder="Numéro WhatsApp"
+                placeholder={t('brief:clientPortal.login.phonePlaceholder')}
                 value={clientPhoneInput}
                 onChange={(e) => setClientPhoneInput(e.target.value)}
                 className="w-full bg-slate-950/50 border border-slate-800 text-slate-200 rounded-xl pl-11 pr-4 py-3 text-sm focus:outline-none focus:border-amber-400/50 focus:ring-1 focus:ring-amber-400/50 transition-all placeholder:text-slate-600"
@@ -263,13 +270,13 @@ export const ClientPortalView: React.FC<ClientPortalViewProps> = ({
               disabled={isLoggingIn}
               className="w-full bg-amber-400 hover:bg-amber-500 text-slate-950 font-bold text-sm py-3 px-4 rounded-xl transition-all shadow-[0_0_20px_rgba(251,191,36,0.2)] hover:shadow-[0_0_30px_rgba(251,191,36,0.4)] disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              {isLoggingIn ? "Connexion en cours..." : "Accéder à mon espace"}
+              {isLoggingIn ? t('brief:clientPortal.login.loggingIn') : t('brief:clientPortal.login.submit')}
             </button>
           </form>
 
           {onClosePortal && (
             <button onClick={onClosePortal} className="text-xs text-slate-500 hover:text-slate-300 transition-colors pt-2 block mx-auto">
-              ← Retour au site principal
+              {t('brief:clientPortal.login.backToSite')}
             </button>
           )}
         </div>
@@ -287,31 +294,31 @@ export const ClientPortalView: React.FC<ClientPortalViewProps> = ({
         <div className="space-y-1">
           <div className="flex items-center space-x-2">
             <span className="px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 text-[10px] font-bold uppercase tracking-wider border border-emerald-500/30">
-              Espace Client Sécurisé
+              {t('brief:clientPortal.header.badge')}
             </span>
-            <span className="text-xs font-mono text-slate-400">Sénégal & International</span>
+            <span className="text-xs font-mono text-slate-400">{t('brief:clientPortal.header.region')}</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-serif font-bold text-slate-100">
-            Portail de Suivi Client — Hadara Studio
+            {t('brief:clientPortal.header.title')}
           </h1>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
           <a
-            href={`https://wa.me/221776232741?text=Bonjour%20Hadara%20Studio,%20je%20suis%20connect%C3%A9%20sur%20mon%20espace%20client%20pour%20le%20projet%20${activeBrief?.id || ''}`}
+            href={`https://wa.me/221776232741?text=${encodeURIComponent(t('brief:clientPortal.header.whatsappGreeting', { id: activeBrief?.id || '' }))}`}
             target="_blank"
             rel="noopener noreferrer"
             className="px-4 py-2.5 rounded-xl bg-emerald-950 border border-emerald-800 text-emerald-300 hover:bg-emerald-900 transition-all text-xs font-bold flex items-center space-x-2"
           >
             <MessageSquare className="w-4 h-4 text-emerald-400" />
-            <span className="hidden sm:inline">WhatsApp Studio</span>
+            <span className="hidden sm:inline">{t('brief:clientPortal.header.whatsappStudio')}</span>
           </a>
 
           <button
             onClick={handleLogout}
             className="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold transition-all"
           >
-            Déconnexion ({authenticatedPhone})
+            {t('brief:clientPortal.header.logout', { phone: authenticatedPhone })}
           </button>
         </div>
       </div>
@@ -319,9 +326,9 @@ export const ClientPortalView: React.FC<ClientPortalViewProps> = ({
       {clientBriefs.length === 0 ? (
         <div className="p-12 rounded-3xl bg-slate-900 border border-slate-800 text-center space-y-4 shadow-xl">
           <AlertCircle className="w-12 h-12 text-amber-400 mx-auto" />
-          <h3 className="text-xl font-serif font-bold">Aucun projet trouvé</h3>
+          <h3 className="text-xl font-serif font-bold">{t('brief:clientPortal.empty.title')}</h3>
           <p className="text-xs text-slate-400 max-w-md mx-auto">
-            Aucune commande n'est associée au numéro <span className="font-mono text-amber-400 font-bold">{authenticatedPhone}</span>. Assurez-vous d'utiliser le numéro WhatsApp indiqué lors de votre brief.
+            {t('brief:clientPortal.empty.description', { phone: authenticatedPhone })}
           </p>
         </div>
       ) : (
@@ -331,7 +338,7 @@ export const ClientPortalView: React.FC<ClientPortalViewProps> = ({
           <div className="space-y-4">
             <div className="flex items-center justify-between">
               <h3 className="text-xs font-serif font-bold uppercase tracking-wider text-slate-400">
-                Vos Projets en Cours ({clientBriefs.length})
+                {t('brief:clientPortal.ordersList.title', { count: clientBriefs.length })}
               </h3>
             </div>
 
@@ -351,11 +358,13 @@ export const ClientPortalView: React.FC<ClientPortalViewProps> = ({
                     <span className={`px-2 py-0.5 rounded-full text-[9px] font-bold uppercase ${
                       b.status === 'termine' ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30' : 'bg-amber-400/10 text-amber-300 border border-amber-400/30'
                     }`}>
-                      {b.status === 'termine' ? 'Livré HD' : b.status}
+                      {b.status === 'termine' ? t('brief:clientPortal.ordersList.deliveredBadge') : t(`brief:clientPortal.workflow.${b.status}.label`, { defaultValue: b.status })}
                     </span>
                   </div>
                   <h4 className="font-bold text-slate-100 text-sm line-clamp-1">"{b.mainTitle}"</h4>
-                  <p className="text-[11px] text-slate-400 mt-1 capitalize font-mono">{b.projectType} • {b.createdAt}</p>
+                  <p className="text-[11px] text-slate-400 mt-1 capitalize font-mono">
+                    {t(`brief:constants.projectTypes.${b.projectType}.label`, { defaultValue: b.projectType })} • {formatDate(b.createdAt) || b.createdAt}
+                  </p>
                 </button>
               ))}
             </div>
@@ -370,7 +379,7 @@ export const ClientPortalView: React.FC<ClientPortalViewProps> = ({
                 <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
                   <div className="space-y-1">
                     <span className="px-3 py-1 rounded-lg bg-amber-400/10 text-amber-400 font-mono text-xs font-bold border border-amber-400/30">
-                      ID : {activeBrief.id}
+                      {t('brief:clientPortal.orderDetail.idLabel', { id: activeBrief.id })}
                     </span>
                     <h2 className="text-xl sm:text-2xl font-serif font-bold text-slate-100 mt-1">
                       "{activeBrief.mainTitle}"
@@ -379,9 +388,9 @@ export const ClientPortalView: React.FC<ClientPortalViewProps> = ({
 
                   <div className="text-left sm:text-right shrink-0 flex flex-col sm:items-end gap-2">
                     <div>
-                      <p className="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Tarif Officiel Devisé</p>
+                      <p className="text-[10px] uppercase font-bold text-slate-400 tracking-wider">{t('brief:clientPortal.orderDetail.officialQuoteLabel')}</p>
                       <p className="text-xl font-black font-mono text-emerald-400">
-                        {activeBrief.quotedPriceFCFA ? `${activeBrief.quotedPriceFCFA.toLocaleString('fr-FR')} FCFA` : 'Sur devis (en étude)'}
+                        {activeBrief.quotedPriceFCFA ? formatCurrency(activeBrief.quotedPriceFCFA) : t('brief:clientPortal.orderDetail.quotePending')}
                       </p>
                     </div>
                     {activeBrief.id && (
@@ -392,7 +401,7 @@ export const ClientPortalView: React.FC<ClientPortalViewProps> = ({
                         className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-amber-500/10 text-amber-400 hover:bg-amber-500/20 border border-amber-500/30 text-xs font-bold transition-colors w-fit"
                       >
                         <FileText className="w-3.5 h-3.5" />
-                        <span>Télécharger le Devis PDF</span>
+                        <span>{t('brief:clientPortal.orderDetail.downloadQuotePdf')}</span>
                       </a>
                     )}
                   </div>
@@ -400,9 +409,9 @@ export const ClientPortalView: React.FC<ClientPortalViewProps> = ({
 
                 {/* Workflow Timeline Tracker */}
                 <div className="p-4 sm:p-6 rounded-3xl bg-slate-900 border border-slate-800 space-y-4 shadow-xl">
-                  <h3 className="text-sm font-serif font-bold text-slate-200 uppercase tracking-wider">Avancement du Projet</h3>
+                  <h3 className="text-sm font-serif font-bold text-slate-200 uppercase tracking-wider">{t('brief:clientPortal.orderDetail.progressTitle')}</h3>
                   <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 sm:gap-3">
-                    {WORKFLOW_STEPS.map((step, idx) => {
+                    {workflowSteps.map((step, idx) => {
                       const isPast = idx < currentStepIdx;
                       const isCurrent = idx === currentStepIdx;
                       return (
@@ -436,13 +445,23 @@ export const ClientPortalView: React.FC<ClientPortalViewProps> = ({
                     <div className="flex items-center justify-between">
                       <div className="space-y-1">
                         <span className="px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-bold uppercase tracking-wider border border-amber-400/30">
-                          💰 Devis Officiel Disponible
+                          {t('brief:clientPortal.orderDetail.quoteBanner.badge')}
                         </span>
-                        <h3 className="text-lg font-serif font-bold text-slate-100">Votre devis pour {activeBrief.projectType} est prêt !</h3>
+                        <h3 className="text-lg font-serif font-bold text-slate-100">
+                          {t('brief:clientPortal.orderDetail.quoteBanner.title', {
+                            projectType: t(`brief:constants.projectTypes.${activeBrief.projectType}.label`, { defaultValue: activeBrief.projectType }),
+                          })}
+                        </h3>
                       </div>
                       <div className="text-right font-mono">
-                        <span className="text-2xl font-black text-amber-300">{activeBrief.quotedPriceFCFA ? activeBrief.quotedPriceFCFA.toLocaleString('fr-FR') : '50 000'} FCFA</span>
-                        <span className="text-[10px] text-slate-400 block font-sans">Acompte 50% : {activeBrief.quotedPriceFCFA ? Math.round(activeBrief.quotedPriceFCFA * 0.5).toLocaleString('fr-FR') : '25 000'} FCFA</span>
+                        <span className="text-2xl font-black text-amber-300">
+                          {formatCurrency(activeBrief.quotedPriceFCFA || 50000)}
+                        </span>
+                        <span className="text-[10px] text-slate-400 block font-sans">
+                          {t('brief:clientPortal.orderDetail.quoteBanner.depositLabel', {
+                            amount: formatCurrency(activeBrief.quotedPriceFCFA ? Math.round(activeBrief.quotedPriceFCFA * 0.5) : 25000),
+                          })}
+                        </span>
                       </div>
                     </div>
 
@@ -452,16 +471,16 @@ export const ClientPortalView: React.FC<ClientPortalViewProps> = ({
                         className="px-6 py-3 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs uppercase tracking-wider shadow-lg shadow-amber-400/20 flex items-center space-x-2 transition-all"
                       >
                         <CheckCircle2 className="w-4 h-4" />
-                        <span>✓ Valider & Accepter le Devis</span>
+                        <span>{t('brief:clientPortal.orderDetail.quoteBanner.acceptBtn')}</span>
                       </button>
                       <button
                         onClick={() => {
-                          const note = prompt("Détaillez votre remarque sur le devis :");
+                          const note = prompt(t('brief:clientPortal.orderDetail.quoteBanner.adjustPrompt'));
                           if (note) setRevisionNote(note);
                         }}
                         className="px-5 py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs flex items-center space-x-2"
                       >
-                        <span>✕ Demander un Ajustement Devis</span>
+                        <span>{t('brief:clientPortal.orderDetail.quoteBanner.adjustBtn')}</span>
                       </button>
                     </div>
                   </div>
@@ -470,19 +489,21 @@ export const ClientPortalView: React.FC<ClientPortalViewProps> = ({
                 {/* Specifications Grid */}
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 p-4 rounded-2xl bg-slate-950 border border-slate-800 text-xs">
                   <div>
-                    <span className="text-[10px] text-slate-500 uppercase font-bold block">Type de Visuel</span>
+                    <span className="text-[10px] text-slate-500 uppercase font-bold block">{t('brief:clientPortal.orderDetail.specs.type')}</span>
                     <span className="font-bold text-slate-200 capitalize">{activeBrief.projectType}</span>
                   </div>
                   <div>
-                    <span className="text-[10px] text-slate-500 uppercase font-bold block">Format Technique</span>
+                    <span className="text-[10px] text-slate-500 uppercase font-bold block">{t('brief:clientPortal.orderDetail.specs.format')}</span>
                     <span className="font-bold text-slate-200">{activeBrief.technicalFormat}</span>
                   </div>
                   <div>
-                    <span className="text-[10px] text-slate-500 uppercase font-bold block">Date de Livraison</span>
-                    <span className="font-bold text-amber-400 font-mono">{activeBrief.desiredDeliveryDate || 'À convenir'}</span>
+                    <span className="text-[10px] text-slate-500 uppercase font-bold block">{t('brief:clientPortal.orderDetail.specs.delivery')}</span>
+                    <span className="font-bold text-amber-400 font-mono">
+                      {(activeBrief.desiredDeliveryDate && (formatDate(activeBrief.desiredDeliveryDate, { year: 'numeric', month: 'short', day: 'numeric' }) || activeBrief.desiredDeliveryDate)) || t('brief:clientPortal.orderDetail.specs.toBeAgreed')}
+                    </span>
                   </div>
                   <div>
-                    <span className="text-[10px] text-slate-500 uppercase font-bold block">Usage Prévu</span>
+                    <span className="text-[10px] text-slate-500 uppercase font-bold block">{t('brief:clientPortal.orderDetail.specs.usage')}</span>
                     <span className="font-bold text-slate-200 capitalize">{activeBrief.usageType}</span>
                   </div>
                 </div>
@@ -496,10 +517,10 @@ export const ClientPortalView: React.FC<ClientPortalViewProps> = ({
                   <div className="p-6 rounded-3xl bg-slate-900 border border-slate-800 space-y-5 shadow-2xl">
                     <div className="flex items-center justify-between">
                       <h3 className="text-base font-serif font-bold text-slate-100 flex items-center gap-2">
-                        <Layers className="w-5 h-5 text-amber-400" /> Maquettes & Fichiers HD à Valider
+                        <Layers className="w-5 h-5 text-amber-400" /> {t('brief:clientPortal.deliverables.title')}
                       </h3>
                       <span className="text-xs text-slate-400 font-mono">
-                        {versions.length} version(s)
+                        {t('brief:clientPortal.deliverables.count', { count: versions.length })}
                       </span>
                     </div>
 
@@ -508,147 +529,147 @@ export const ClientPortalView: React.FC<ClientPortalViewProps> = ({
                         <div className="p-8 rounded-2xl bg-slate-950 border border-slate-800 text-center space-y-2">
                           <Sparkles className="w-8 h-8 text-amber-400/60 mx-auto" />
                           <p className="text-xs text-slate-400 font-medium">
-                            Le graphiste prépare actuellement votre première maquette. Elle apparaîtra ici dès sa publication !
+                            {t('brief:clientPortal.deliverables.empty')}
                           </p>
                         </div>
                       ) : (
                         versions.map((ver) => {
                           const isImg = isImageUrl(ver.fileUrl);
-                      return (
-                        <div key={ver.id} className="p-5 rounded-2xl bg-slate-950 border border-slate-800 space-y-4 shadow-md">
-                          <div className="flex items-center justify-between">
-                            <div className="space-y-0.5">
-                              <span className="font-bold text-amber-400 text-sm block">🎨 Maquette V{ver.versionNumber} — Prévisualisation</span>
-                              <span className="text-xs font-semibold text-slate-200 block">{ver.title}</span>
-                              <span className="text-[10px] text-slate-500 font-mono">Publié le {ver.createdAt}</span>
-                            </div>
+                          return (
+                            <div key={ver.id} className="p-5 rounded-2xl bg-slate-950 border border-slate-800 space-y-4 shadow-md">
+                              <div className="flex items-center justify-between">
+                                <div className="space-y-0.5">
+                                  <span className="font-bold text-amber-400 text-sm block">{t('brief:clientPortal.deliverables.versionTitle', { num: ver.versionNumber })}</span>
+                                  <span className="text-xs font-semibold text-slate-200 block">{ver.title}</span>
+                                  <span className="text-[10px] text-slate-500 font-mono">{t('brief:clientPortal.deliverables.publishedOn', { date: formatDate(ver.createdAt) || ver.createdAt })}</span>
+                                </div>
 
-                            <span className={`px-3 py-1 rounded-full text-[10px] font-bold uppercase ${
-                              ver.status === 'approved'
-                                ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'
-                                : 'bg-amber-400/20 text-amber-300 border border-amber-400/30'
-                            }`}>
-                              {ver.status === 'approved' ? '🟢 Version Validée' : '🟡 En attente validation client'}
-                            </span>
-                          </div>
+                                <span className={`px-3 py-1 rounded-full text-[10px] font-bold uppercase ${
+                                  ver.status === 'approved'
+                                    ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'
+                                    : 'bg-amber-400/20 text-amber-300 border border-amber-400/30'
+                                }`}>
+                                  {ver.status === 'approved' ? t('brief:clientPortal.deliverables.statusApproved') : t('brief:clientPortal.deliverables.statusPending')}
+                                </span>
+                              </div>
 
-                          {/* Image Thumbnail Preview & Lightbox Button */}
-                          {isImg && (
-                            <div className="relative rounded-2xl overflow-hidden border border-slate-800 group bg-slate-900 max-h-72 flex items-center justify-center">
-                              <img
-                                src={ver.previewUrl || ver.fileUrl}
-                                alt={ver.title}
-                                className="w-full h-full object-contain max-h-72 transition-transform duration-300 group-hover:scale-105"
-                              />
-                              <div className="absolute inset-0 bg-slate-950/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-3">
-                                <button
-                                  onClick={() => setPreviewImage({ url: ver.previewUrl || ver.fileUrl, title: ver.title })}
-                                  className="px-4 py-2 rounded-xl bg-amber-400 text-slate-950 font-bold text-xs flex items-center space-x-1.5 shadow-lg"
-                                >
-                                  <ZoomIn className="w-4 h-4" />
-                                  <span>🔍 Agrandir l'Aperçu</span>
-                                </button>
-                                {ver.status === 'approved' && (
-                                  <a
-                                    href={ver.originalFileUrl || ver.fileUrl}
-                                    target="_blank"
-                                    rel="noreferrer"
-                                    download
-                                    className="px-4 py-2 rounded-xl bg-emerald-600 text-slate-950 font-extrabold text-xs flex items-center space-x-1.5 shadow-lg"
+                              {/* Image Thumbnail Preview & Lightbox Button */}
+                              {isImg && (
+                                <div className="relative rounded-2xl overflow-hidden border border-slate-800 group bg-slate-900 max-h-72 flex items-center justify-center">
+                                  <img
+                                    src={ver.previewUrl || ver.fileUrl}
+                                    alt={ver.title}
+                                    className="w-full h-full object-contain max-h-72 transition-transform duration-300 group-hover:scale-105"
+                                  />
+                                  <div className="absolute inset-0 bg-slate-950/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-3">
+                                    <button
+                                      onClick={() => setPreviewImage({ url: ver.previewUrl || ver.fileUrl, title: ver.title })}
+                                      className="px-4 py-2 rounded-xl bg-amber-400 text-slate-950 font-bold text-xs flex items-center space-x-1.5 shadow-lg"
+                                    >
+                                      <ZoomIn className="w-4 h-4" />
+                                      <span>{t('brief:clientPortal.deliverables.zoomPreview')}</span>
+                                    </button>
+                                    {ver.status === 'approved' && (
+                                      <a
+                                        href={ver.originalFileUrl || ver.fileUrl}
+                                        target="_blank"
+                                        rel="noreferrer"
+                                        download
+                                        className="px-4 py-2 rounded-xl bg-emerald-600 text-slate-950 font-extrabold text-xs flex items-center space-x-1.5 shadow-lg"
+                                      >
+                                        <Download className="w-4 h-4" />
+                                        <span>{t('brief:clientPortal.deliverables.downloadHd')}</span>
+                                      </a>
+                                    )}
+                                  </div>
+                                </div>
+                              )}
+
+                              <div className="flex flex-wrap items-center gap-3 pt-1">
+                                {isImg && (
+                                  <button
+                                    onClick={() => setPreviewImage({ url: ver.fileUrl, title: ver.title })}
+                                    className="px-4 py-2.5 rounded-xl bg-amber-400/10 border border-amber-400/30 text-amber-300 hover:bg-amber-400/20 text-xs font-bold flex items-center space-x-1.5"
                                   >
-                                    <Download className="w-4 h-4" />
-                                    <span>📥 Télécharger HD</span>
-                                  </a>
+                                    <ZoomIn className="w-4 h-4" />
+                                    <span>{t('brief:clientPortal.deliverables.zoomBtn')}</span>
+                                  </button>
+                                )}
+
+                                {ver.status !== 'approved' ? (
+                                  <button
+                                    onClick={() => handleApproveVersion(ver.id)}
+                                    className="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs shadow-lg transition-all"
+                                  >
+                                    {t('brief:clientPortal.deliverables.approveBtn')}
+                                  </button>
+                                ) : (
+                                  <div className="px-4 py-2 rounded-xl bg-emerald-950 border border-emerald-800 text-emerald-400 text-xs font-bold flex items-center gap-2">
+                                    <Check className="w-4 h-4" /> {t('brief:clientPortal.deliverables.unlockedBadge')}
+                                  </div>
                                 )}
                               </div>
+
+                              {ver.status !== 'approved' && (
+                                <div className="pt-3 border-t border-slate-800 space-y-2">
+                                  <label className="text-[11px] font-bold text-slate-400">{t('brief:clientPortal.deliverables.revisionLabel')}</label>
+                                  <div className="flex gap-2">
+                                    <input
+                                      type="text"
+                                      placeholder={t('brief:clientPortal.deliverables.revisionPlaceholder')}
+                                      value={revisionNote}
+                                      onChange={(e) => setRevisionNote(e.target.value)}
+                                      className="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-slate-100 focus:border-amber-400 focus:outline-none"
+                                    />
+                                    <button
+                                      onClick={() => handleRequestRevision(ver.id)}
+                                      disabled={isSubmittingRevision}
+                                      className="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-400 font-bold text-xs shrink-0 flex items-center space-x-1"
+                                    >
+                                      <Send className="w-3.5 h-3.5" />
+                                      <span>{t('brief:clientPortal.deliverables.sendRevision')}</span>
+                                    </button>
+                                  </div>
+                                </div>
+                              )}
                             </div>
-                          )}
-
-                          <div className="flex flex-wrap items-center gap-3 pt-1">
-                            {isImg && (
-                              <button
-                                onClick={() => setPreviewImage({ url: ver.fileUrl, title: ver.title })}
-                                className="px-4 py-2.5 rounded-xl bg-amber-400/10 border border-amber-400/30 text-amber-300 hover:bg-amber-400/20 text-xs font-bold flex items-center space-x-1.5"
-                              >
-                                <ZoomIn className="w-4 h-4" />
-                                <span>🔍 Agrandir / Aperçu</span>
-                              </button>
-                            )}
-
-                            {ver.status !== 'approved' ? (
-                              <button
-                                onClick={() => handleApproveVersion(ver.id)}
-                                className="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs shadow-lg transition-all"
-                              >
-                                ✓ Valider cette version
-                              </button>
-                            ) : (
-                              <div className="px-4 py-2 rounded-xl bg-emerald-950 border border-emerald-800 text-emerald-400 text-xs font-bold flex items-center gap-2">
-                                <Check className="w-4 h-4" /> 📦 Livraison HD Débloquée
-                              </div>
-                            )}
-                          </div>
-
-                          {ver.status !== 'approved' && (
-                            <div className="pt-3 border-t border-slate-800 space-y-2">
-                              <label className="text-[11px] font-bold text-slate-400">Demander des retours ou ajustements au graphiste :</label>
-                              <div className="flex gap-2">
-                                <input
-                                  type="text"
-                                  placeholder="Détaillez vos ajustements (ex: modifier la couleur du titre)..."
-                                  value={revisionNote}
-                                  onChange={(e) => setRevisionNote(e.target.value)}
-                                  className="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-slate-100 focus:border-amber-400 focus:outline-none"
-                                />
-                                <button
-                                  onClick={() => handleRequestRevision(ver.id)}
-                                  disabled={isSubmittingRevision}
-                                  className="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-400 font-bold text-xs shrink-0 flex items-center space-x-1"
-                                >
-                                  <Send className="w-3.5 h-3.5" />
-                                  <span>Envoyer</span>
-                                </button>
-                              </div>
-                            </div>
-                          )}
-                        </div>
-                      );
-                    })
-                  )}
-                </div>
-              </div>
-            );
-          })()}
+                          );
+                        })
+                      )}
+                    </div>
+                  </div>
+                );
+              })()}
 
               {/* Financial Summary & Payment Instructions */}
               {activeBrief.quotedPriceFCFA && (
                 <div className="p-6 rounded-3xl bg-slate-900 border border-slate-800 space-y-4 shadow-2xl">
                   <h3 className="text-base font-serif font-bold text-slate-100 flex items-center gap-2">
-                    <CreditCard className="w-5 h-5 text-emerald-400" /> Règlement & Factures
+                    <CreditCard className="w-5 h-5 text-emerald-400" /> {t('brief:clientPortal.payment.title')}
                   </h3>
 
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800">
-                      <span className="text-[10px] text-slate-500 uppercase font-bold block">Montant Total</span>
-                      <span className="text-lg font-black font-mono text-slate-100">{activeBrief.quotedPriceFCFA.toLocaleString('fr-FR')} FCFA</span>
+                      <span className="text-[10px] text-slate-500 uppercase font-bold block">{t('brief:clientPortal.payment.totalAmount')}</span>
+                      <span className="text-lg font-black font-mono text-slate-100">{formatCurrency(activeBrief.quotedPriceFCFA)}</span>
                     </div>
 
                     <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800">
-                      <span className="text-[10px] text-amber-400 uppercase font-bold block">Acompte Devisé (50%)</span>
-                      <span className="text-lg font-black font-mono text-amber-300">{Math.round(activeBrief.quotedPriceFCFA * 0.5).toLocaleString('fr-FR')} FCFA</span>
+                      <span className="text-[10px] text-amber-400 uppercase font-bold block">{t('brief:clientPortal.payment.deposit50')}</span>
+                      <span className="text-lg font-black font-mono text-amber-300">{formatCurrency(Math.round(activeBrief.quotedPriceFCFA * 0.5))}</span>
                     </div>
 
                     <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800">
-                      <span className="text-[10px] text-emerald-400 uppercase font-bold block">Solde Restant à la livraison</span>
-                      <span className="text-lg font-black font-mono text-emerald-300">{Math.round(activeBrief.quotedPriceFCFA * 0.5).toLocaleString('fr-FR')} FCFA</span>
+                      <span className="text-[10px] text-emerald-400 uppercase font-bold block">{t('brief:clientPortal.payment.remainingBalance')}</span>
+                      <span className="text-lg font-black font-mono text-emerald-300">{formatCurrency(Math.round(activeBrief.quotedPriceFCFA * 0.5))}</span>
                     </div>
                   </div>
 
                   <div className="p-4 rounded-2xl bg-slate-950/80 border border-emerald-900/40 text-xs space-y-2">
-                    <p className="font-bold text-emerald-400">Modes de règlement acceptés par Hadara Studio :</p>
+                    <p className="font-bold text-emerald-400">{t('brief:clientPortal.payment.methodsTitle')}</p>
                     <div className="flex flex-col gap-2 text-slate-300">
-                      <span>📲 Wave Sénégal & 🍊 Orange Money : <strong className="font-mono text-emerald-300">+221 77 623 27 41</strong></span>
-                      <span>📲 Wave Sénégal uniquement : <strong className="font-mono text-emerald-300">+221 76 375 63 63</strong></span>
+                      <span>{t('brief:clientPortal.payment.waveOm')} <strong className="font-mono text-emerald-300">+221 77 623 27 41</strong></span>
+                      <span>{t('brief:clientPortal.payment.waveOnly')} <strong className="font-mono text-emerald-300">+221 76 375 63 63</strong></span>
                     </div>
                   </div>
                 </div>
@@ -659,23 +680,23 @@ export const ClientPortalView: React.FC<ClientPortalViewProps> = ({
                 <div className="p-6 rounded-3xl bg-gradient-to-r from-amber-500/10 via-emerald-950/20 to-slate-900 border border-amber-500/30 space-y-4 shadow-2xl">
                   <div className="flex items-center space-x-2">
                     <span className="text-xl">⭐</span>
-                    <h3 className="text-base font-serif font-bold text-amber-300">Votre Avis sur cette Collaboration</h3>
+                    <h3 className="text-base font-serif font-bold text-amber-300">{t('brief:clientPortal.csat.title')}</h3>
                   </div>
 
                   <p className="text-xs text-slate-300">
-                    Projet livré HD avec succès ! Votre retour est essentiel pour nous aider à améliorer Hadara Studio.
+                    {t('brief:clientPortal.csat.subtitle')}
                   </p>
 
                   <div className="space-y-3 pt-2">
                     <div>
                       <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block mb-1">
-                        Note globale de satisfaction (/10) :
+                        {t('brief:clientPortal.csat.ratingLabel')}
                       </label>
                       <div className="flex items-center space-x-1 overflow-x-auto pb-1">
                         {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((score) => (
                           <button
                             key={score}
-                            onClick={() => alert(`Merci ! Note enregistrée : ${score}/10`)}
+                            onClick={() => alert(t('brief:clientPortal.csat.ratingAlert', { score }))}
                             className="w-8 h-8 rounded-xl bg-slate-950 hover:bg-amber-400 hover:text-slate-950 border border-slate-800 text-xs font-bold font-mono text-slate-200 transition-colors shrink-0"
                           >
                             {score}
@@ -687,21 +708,21 @@ export const ClientPortalView: React.FC<ClientPortalViewProps> = ({
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                       <input
                         type="text"
-                        placeholder="Qu'avez-vous le plus apprécié ?"
+                        placeholder={t('brief:clientPortal.csat.likedPlaceholder')}
                         className="px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-100 focus:border-amber-400 focus:outline-none"
                       />
                       <input
                         type="text"
-                        placeholder="Qu'aurait-on pu simplifier ?"
+                        placeholder={t('brief:clientPortal.csat.improvePlaceholder')}
                         className="px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-100 focus:border-amber-400 focus:outline-none"
                       />
                     </div>
 
                     <button
-                      onClick={() => alert("Merci infiniment pour vos retours précieux !")}
+                      onClick={() => alert(t('brief:clientPortal.csat.submitAlert'))}
                       className="px-5 py-2.5 rounded-xl font-bold text-slate-950 text-xs bg-amber-400 hover:bg-amber-300 shadow-md transition-all"
                     >
-                      Transmettre mon avis au Studio Hadara
+                      {t('brief:clientPortal.csat.submitBtn')}
                     </button>
                   </div>
                 </div>
@@ -739,7 +760,7 @@ export const ClientPortalView: React.FC<ClientPortalViewProps> = ({
               className="px-6 py-3 rounded-2xl bg-amber-400 text-slate-950 font-black text-xs shadow-xl flex items-center space-x-2"
             >
               <Download className="w-4 h-4" />
-              <span>Télécharger l'image HD</span>
+              <span>{t('brief:clientPortal.deliverables.downloadHdImage')}</span>
             </a>
           </div>
         </div>

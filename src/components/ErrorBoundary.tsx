@@ -1,16 +1,19 @@
 import React, { Component, ReactNode } from 'react';
+import { withTranslation, WithTranslation } from 'react-i18next';
 
-interface Props {
+interface OwnProps {
   children: ReactNode;
   fallbackLabel?: string;
 }
+
+type Props = OwnProps & WithTranslation;
 
 interface State {
   hasError: boolean;
   error: Error | null;
 }
 
-export class ErrorBoundary extends Component<Props, State> {
+class ErrorBoundaryInner extends Component<Props, State> {
   public state: State = { hasError: false, error: null };
 
   constructor(props: Props) {
@@ -26,12 +29,13 @@ export class ErrorBoundary extends Component<Props, State> {
   }
 
   render() {
+    const { t } = this.props;
     if (this.state.hasError) {
       return (
         <div className="min-h-[60vh] flex items-center justify-center p-8">
           <div className="bg-red-950/50 border border-red-500/40 rounded-3xl p-8 max-w-2xl w-full space-y-4">
             <h2 className="text-xl font-bold text-red-400">
-              Erreur dans {this.props.fallbackLabel || 'le composant'}
+              {t('errorBoundary.title', { label: this.props.fallbackLabel || t('errorBoundary.defaultLabel') })}
             </h2>
             <p className="text-sm text-slate-300 font-mono bg-slate-900/80 p-4 rounded-xl overflow-auto whitespace-pre-wrap">
               {this.state.error?.message}
@@ -43,7 +47,7 @@ export class ErrorBoundary extends Component<Props, State> {
               onClick={() => this.setState({ hasError: false, error: null })}
               className="px-5 py-2.5 rounded-xl bg-red-500/20 text-red-300 hover:bg-red-500/30 font-bold transition-colors"
             >
-              Réessayer
+              {t('errorBoundary.retry')}
             </button>
           </div>
         </div>
@@ -52,3 +56,5 @@ export class ErrorBoundary extends Component<Props, State> {
     return this.props.children;
   }
 }
+
+export const ErrorBoundary = withTranslation('app')(ErrorBoundaryInner);

@@ -4,6 +4,7 @@ from rest_framework import status
 import os
 from django.core.signing import TimestampSigner, BadSignature, SignatureExpired
 from django.core.cache import cache
+from django.utils.translation import gettext as _
 
 # Single-Admin Authentication using Django's TimestampSigner.
 # Expiration is set to 2 hours (7200 seconds).
@@ -28,7 +29,7 @@ class AdminLoginView(APIView):
         
         if attempts >= MAX_ATTEMPTS:
             return Response(
-                {"error": "Trop de tentatives. Veuillez réessayer plus tard."}, 
+                {"error": _("Trop de tentatives. Veuillez réessayer plus tard.")}, 
                 status=status.HTTP_429_TOO_MANY_REQUESTS
             )
 
@@ -41,7 +42,7 @@ class AdminLoginView(APIView):
 
         if not admin_password:
             return Response(
-                {"error": "Server misconfiguration: ADMIN_PASSWORD environment variable is not set."},
+                {"error": _("Server misconfiguration: ADMIN_PASSWORD environment variable is not set.")},
                 status=status.HTTP_500_INTERNAL_SERVER_ERROR,
             )
 
@@ -55,16 +56,16 @@ class AdminLoginView(APIView):
             # Generate a signed token containing the admin identity
             cache.delete(cache_key)
             token = signer.sign("admin_user")
-            return Response({"token": token, "message": "Connexion réussie"}, status=status.HTTP_200_OK)
+            return Response({"token": token, "message": _("Connexion réussie")}, status=status.HTTP_200_OK)
         else:
             cache.set(cache_key, attempts + 1, LOCKOUT_TIME)
-            return Response({"error": "Identifiants incorrects"}, status=status.HTTP_401_UNAUTHORIZED)
+            return Response({"error": _("Identifiants incorrects")}, status=status.HTTP_401_UNAUTHORIZED)
 
 class AdminVerifyView(APIView):
     def get(self, request):
         auth_header = request.headers.get("Authorization", "")
         if not auth_header.startswith("Bearer "):
-            return Response({"error": "Jeton manquant"}, status=status.HTTP_401_UNAUTHORIZED)
+            return Response({"error": _("Jeton manquant")}, status=status.HTTP_401_UNAUTHORIZED)
             
         token = auth_header.split(" ")[1]
         
@@ -72,13 +73,13 @@ class AdminVerifyView(APIView):
             # Verify the token with a max_age of 2 hours
             value = signer.unsign(token, max_age=7200)
             if value == "admin_user":
-                return Response({"message": "Jeton valide"}, status=status.HTTP_200_OK)
+                return Response({"message": _("Jeton valide")}, status=status.HTTP_200_OK)
         except SignatureExpired:
-            return Response({"error": "Jeton expiré"}, status=status.HTTP_401_UNAUTHORIZED)
+            return Response({"error": _("Jeton expiré")}, status=status.HTTP_401_UNAUTHORIZED)
         except BadSignature:
-            return Response({"error": "Jeton invalide"}, status=status.HTTP_401_UNAUTHORIZED)
+            return Response({"error": _("Jeton invalide")}, status=status.HTTP_401_UNAUTHORIZED)
             
-        return Response({"error": "Non autorisé"}, status=status.HTTP_401_UNAUTHORIZED)
+        return Response({"error": _("Non autorisé")}, status=status.HTTP_401_UNAUTHORIZED)
 
 # Utility function to check token in other views
 def verify_admin_token(request):
@@ -101,18 +102,18 @@ class ClientLoginView(APIView):
         
         if attempts >= MAX_ATTEMPTS:
             return Response(
-                {"error": "Trop de tentatives. Veuillez réessayer plus tard."}, 
+                {"error": _("Trop de tentatives. Veuillez réessayer plus tard.")}, 
                 status=status.HTTP_429_TOO_MANY_REQUESTS
             )
 
         whatsapp = request.data.get("whatsapp", "").strip()
         if not whatsapp:
-            return Response({"error": "Numéro WhatsApp requis"}, status=status.HTTP_400_BAD_REQUEST)
+            return Response({"error": _("Numéro WhatsApp requis")}, status=status.HTTP_400_BAD_REQUEST)
             
         # We just sign the whatsapp number as the identity
         cache.delete(cache_key)
         token = signer.sign(f"client_{whatsapp}")
-        return Response({"token": token, "message": "Connexion réussie", "whatsapp": whatsapp}, status=status.HTTP_200_OK)
+        return Response({"token": token, "message": _("Connexion réussie"), "whatsapp": whatsapp}, status=status.HTTP_200_OK)
 
 def verify_client_token(request):
     """Returns the whatsapp number if valid, False otherwise"""

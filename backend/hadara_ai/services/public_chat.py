@@ -33,6 +33,8 @@ from dataclasses import dataclass
 from enum import Enum
 from typing import Optional
 
+from django.utils.translation import gettext as _
+
 from hadara_ai.brand.profile import PROFILE, Service
 from hadara_ai.services.conversation import (
     ConversationContext,
@@ -379,15 +381,18 @@ class ResponseGenerator:
     """Génère les réponses du chatbot en fonction de l'intention détectée."""
 
     def generate_greeting(self) -> str:
-        return (
-            f"Bonjour ! 👋 Je suis {PROFILE.identity.assistant_name}, "
-            f"{PROFILE.identity.assistant_role}.\n\n"
+        return _(
+            "Bonjour ! 👋 Je suis %(assistant_name)s, "
+            "%(assistant_role)s.\n\n"
             "Je peux vous renseigner sur nos services et vous donner "
             "une estimation pour votre projet.\n\n"
             "Que recherchez-vous ?\n\n"
             "💡 **Exemples** : « Je veux un logo », « Prix d'une bâche », "
             "« Où êtes-vous ? »"
-        )
+        ) % {
+            "assistant_name": PROFILE.identity.assistant_name,
+            "assistant_role": PROFILE.identity.assistant_role,
+        }
 
     def generate_service_request(
         self, service: Service, extra_info: Optional[dict] = None
@@ -404,10 +409,10 @@ class ResponseGenerator:
 
     def _ask_clarification_questions(self, service: Service) -> str:
         """Pose des questions ciblées pour un service."""
-        return (
-            f"**{service.name}** — excellent choix !\n\n"
-            f"Fourchette de base : **{service.price_min:,} à {service.price_max:,} FCFA**\n"
-            f"Délai estimé : {service.delay_min_days} à {service.delay_max_days} jours\n\n"
+        return _(
+            "**%(name)s** — excellent choix !\n\n"
+            "Fourchette de base : **%(price_min)s à %(price_max)s FCFA**\n"
+            "Délai estimé : %(delay_min)s à %(delay_max)s jours\n\n"
             "Pour affiner l'estimation, précisez-moi :\n\n"
             "1️⃣ **Dimensions** : quelle taille ? (ex: 3x2m)\n"
             "2️⃣ **Quantité** : combien d'exemplaires ?\n"
@@ -415,7 +420,13 @@ class ResponseGenerator:
             "💬 *Répondez avec les dimensions ou la quantité, "
             "je calculerai automatiquement !*\n\n"
             "📋 Ou [remplissez notre brief](/brief) pour un devis complet."
-        )
+        ) % {
+            "name": service.name,
+            "price_min": f"{service.price_min:,}",
+            "price_max": f"{service.price_max:,}",
+            "delay_min": service.delay_min_days,
+            "delay_max": service.delay_max_days,
+        }
 
     def generate_pricing(
         self, service: Optional[Service], extra_info: Optional[dict] = None
@@ -438,38 +449,51 @@ class ResponseGenerator:
         delay_max = estimate["delay_max"]
         service_name = estimate["service_name"]
 
-        response = (
-            f"**Estimation pour {service_name}**\n\n"
-            f"💰 **Prix estimé : {price_min:,} à {price_max:,} FCFA**\n"
-            f"📅 **Délai : {delay_min} à {delay_max} jours ouvrables**\n\n"
-        )
+        response = _(
+            "**Estimation pour %(service_name)s**\n\n"
+            "💰 **Prix estimé : %(price_min)s à %(price_max)s FCFA**\n"
+            "📅 **Délai : %(delay_min)s à %(delay_max)s jours ouvrables**\n\n"
+        ) % {
+            "service_name": service_name,
+            "price_min": f"{price_min:,}",
+            "price_max": f"{price_max:,}",
+            "delay_min": delay_min,
+            "delay_max": delay_max,
+        }
 
         if extra_info:
             if extra_info.get("urgency") == "tres_urgent":
-                response += (
+                response += _(
                     "⚠️ Pour un projet urgent (< 48h), des majorations "
                     "peuvent s'appliquer.\n\n"
                 )
             if extra_info.get("dimension"):
-                response += f"📏 Format détecté : {extra_info['dimension']}\n\n"
+                response += _("📏 Format détecté : %(dimension)s\n\n") % {
+                    "dimension": extra_info["dimension"]
+                }
             if extra_info.get("quantity"):
-                response += f"📦 Quantité : {extra_info['quantity']} exemplaire(s)\n\n"
+                response += _("📦 Quantité : %(quantity)s exemplaire(s)\n\n") % {
+                    "quantity": extra_info["quantity"]
+                }
 
-        response += (
+        response += _(
             "Ces tarifs sont indicatifs et peuvent varier selon les "
             "spécifications exactes.\n\n"
             "📋 **Pour un devis définitif** :\n"
             "• [Remplissez notre brief](/brief)\n"
-            f"• 📞 WhatsApp : [{PROFILE.contacts.phone_primary}]"
-            f"(https://wa.me/{PROFILE.contacts.whatsapp_primary.replace('+', '')})\n\n"
+            "• 📞 WhatsApp : [%(phone)s]"
+            "(https://wa.me/%(whatsapp)s)\n\n"
             "💬 *Autre question ? Je suis là !*"
-        )
+        ) % {
+            "phone": PROFILE.contacts.phone_primary,
+            "whatsapp": PROFILE.contacts.whatsapp_primary.replace("+", ""),
+        }
 
         return response
 
     def _ask_for_service_type(self) -> str:
         """Demande de préciser le type de service."""
-        return (
+        return _(
             "Je peux vous donner une estimation ! "
             "Quel type de projet recherchez-vous ?\n\n"
             "🎨 **Identité visuelle** : logo, charte, branding\n"
@@ -481,16 +505,23 @@ class ResponseGenerator:
     def generate_services_list(self, service: Optional[Service] = None) -> str:
         """Retourne la liste des services ou un service spécifique."""
         if service:
-            return (
-                f"**{service.name}**\n\n"
-                f"{service.description}\n\n"
-                f"💰 Fourchette : {service.price_min:,} - {service.price_max:,} FCFA\n"
-                f"📅 Délai : {service.delay_min_days} à {service.delay_max_days} jours\n\n"
+            return _(
+                "**%(name)s**\n\n"
+                "%(description)s\n\n"
+                "💰 Fourchette : %(price_min)s - %(price_max)s FCFA\n"
+                "📅 Délai : %(delay_min)s à %(delay_max)s jours\n\n"
                 "Souhaitez-vous une estimation ?"
-            )
+            ) % {
+                "name": service.name,
+                "description": service.description,
+                "price_min": f"{service.price_min:,}",
+                "price_max": f"{service.price_max:,}",
+                "delay_min": service.delay_min_days,
+                "delay_max": service.delay_max_days,
+            }
 
         categories = PROFILE.services.get_categories()
-        response = "**Nos services**\n\n"
+        response = _("**Nos services**\n\n")
 
         for category, services in categories.items():
             response += f"**{category}**\n"
@@ -498,56 +529,76 @@ class ResponseGenerator:
                 response += f"• {s.name} ({s.price_min:,} - {s.price_max:,} FCFA)\n"
             response += "\n"
 
-        response += "Pour un devis, demandez-moi une estimation !"
+        response += _("Pour un devis, demandez-moi une estimation !")
         return response
 
     def generate_about_studio(self) -> str:
         """Informations sur le Studio Hadara."""
-        return (
-            f"**{PROFILE.identity.brand_name}**\n\n"
-            f"📍 {PROFILE.location.city}, {PROFILE.location.country}\n"
-            f"🎨 {PROFILE.identity.public_title} — {PROFILE.identity.owner_name}\n\n"
+        return _(
+            "**%(brand_name)s**\n\n"
+            "📍 %(city)s, %(country)s\n"
+            "🎨 %(public_title)s — %(owner_name)s\n\n"
             "Spécialisés dans :\n"
             "• Identité visuelle et branding\n"
             "• Supports publicitaires grand format\n"
             "• Solutions digitales et web\n\n"
-            f"« {PROFILE.identity.tagline} »"
-        )
+            "« %(tagline)s »"
+        ) % {
+            "brand_name": PROFILE.identity.brand_name,
+            "city": PROFILE.location.city,
+            "country": PROFILE.location.country,
+            "public_title": PROFILE.identity.public_title,
+            "owner_name": PROFILE.identity.owner_name,
+            "tagline": PROFILE.identity.tagline,
+        }
 
     def generate_location(self) -> str:
         """Localisation du studio."""
-        return (
-            f"📍 **{PROFILE.location.city}, {PROFILE.location.country}**\n\n"
+        return _(
+            "📍 **%(city)s, %(country)s**\n\n"
             "Nous travaillons avec des clients de toute l'Afrique de l'Ouest.\n"
             "Les projets se font principalement à distance, "
             "avec possibilité de rendez-vous à Dakar."
-        )
+        ) % {
+            "city": PROFILE.location.city,
+            "country": PROFILE.location.country,
+        }
 
     def generate_contact(self) -> str:
         """Coordonnées du studio."""
-        return (
+        return _(
             "**Contactez-nous**\n\n"
-            f"📱 **WhatsApp** : [{PROFILE.contacts.phone_primary}]"
-            f"(https://wa.me/{PROFILE.contacts.whatsapp_primary.replace('+', '')})\n"
-            f"📱 **WhatsApp secondaire** : [{PROFILE.contacts.phone_secondary}]"
-            f"(https://wa.me/{PROFILE.contacts.whatsapp_secondary.replace('+', '')})\n"
-            f"✉️ **Email** : {PROFILE.contacts.email}\n"
-            f"🎨 **Behance** : {PROFILE.contacts.behance}\n\n"
+            "📱 **WhatsApp** : [%(phone_primary)s]"
+            "(https://wa.me/%(whatsapp_primary)s)\n"
+            "📱 **WhatsApp secondaire** : [%(phone_secondary)s]"
+            "(https://wa.me/%(whatsapp_secondary)s)\n"
+            "✉️ **Email** : %(email)s\n"
+            "🎨 **Behance** : %(behance)s\n\n"
             "💬 *Envoyez-nous un message sur WhatsApp pour une réponse rapide !*"
-        )
+        ) % {
+            "phone_primary": PROFILE.contacts.phone_primary,
+            "whatsapp_primary": PROFILE.contacts.whatsapp_primary.replace("+", ""),
+            "phone_secondary": PROFILE.contacts.phone_secondary,
+            "whatsapp_secondary": PROFILE.contacts.whatsapp_secondary.replace("+", ""),
+            "email": PROFILE.contacts.email,
+            "behance": PROFILE.contacts.behance,
+        }
 
     def generate_human_contact(self) -> str:
         """Contact humain."""
-        return (
+        return _(
             " Je vous connecte immédiatement à notre équipe.\n\n"
-            f"📱 **WhatsApp** : [{PROFILE.contacts.phone_primary}]"
-            f"(https://wa.me/{PROFILE.contacts.whatsapp_primary.replace('+', '')})\n\n"
+            "📱 **WhatsApp** : [%(phone)s]"
+            "(https://wa.me/%(whatsapp)s)\n\n"
             "💬 *Cliquez sur le lien pour démarrer une conversation !*"
-        )
+        ) % {
+            "phone": PROFILE.contacts.phone_primary,
+            "whatsapp": PROFILE.contacts.whatsapp_primary.replace("+", ""),
+        }
 
     def generate_brief(self) -> str:
         """Encourage le formulaire de brief."""
-        return (
+        return _(
             "📋 **Soumettez votre brief**\n\n"
             "Rendez-vous sur [notre formulaire](/brief) pour nous décrire "
             "votre projet. C'est gratuit et sans engagement !\n\n"
@@ -565,15 +616,15 @@ class ResponseGenerator:
                 if question.lower() in q.lower() or q.lower() in question.lower():
                     return a
 
-        return (
+        return _(
             "Je peux vous renseigner sur :\n\n"
             "• Nos **services** (logo, affiche, bâche, site web...)\n"
             "• Nos **tarifs** (estimations par type de projet)\n"
             "• Notre **studio** (localisation, équipe)\n"
             "• Comment **soumettre un brief**\n\n"
             "Ou vous pouvez "
-            f"[nous contacter directement](https://wa.me/{PROFILE.contacts.whatsapp_primary})."
-        )
+            "[nous contacter directement](https://wa.me/%(whatsapp)s)."
+        ) % {"whatsapp": PROFILE.contacts.whatsapp_primary}
 
     def generate_fallback(self) -> str:
         """Réponse par défaut."""
@@ -688,7 +739,7 @@ class PublicChatService:
     ) -> str:
         """Gère les clarifications dans la conversation."""
         if not detected.extracted_info:
-            return "Pouvez-vous préciser votre demande ?"
+            return _("Pouvez-vous préciser votre demande ?")
 
         # Fusionner les nouvelles entities avec le contexte
         new_entities = ConversationEntities(
@@ -715,7 +766,7 @@ class PublicChatService:
                     ctx.entities.service
                 )
 
-        return "Pouvez-vous me dire quel service vous intéresse ?"
+        return _("Pouvez-vous me dire quel service vous intéresse ?")
 
     def _update_context(
         self, ctx: ConversationContext, detected: DetectedIntent
@@ -736,7 +787,7 @@ class PublicChatService:
         elif detected.intent == Intent.SERVICE_REQUEST:
             if not detected.extracted_info:
                 ctx.mark_clarification_needed([
-                    "dimensions", "quantité", "délai"
+                    _("dimensions"), _("quantité"), _("délai")
                 ])
         elif detected.intent == Intent.CLARIFICATION:
             # Si on a assez d'infos, on peut passer au pricing

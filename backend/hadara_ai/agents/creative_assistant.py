@@ -4,6 +4,8 @@ import json
 import logging
 from typing import Any
 
+from django.utils.translation import gettext as _
+
 from hadara_ai.brand.dna import get_brand_context_for_prompt
 
 logger = logging.getLogger(__name__)
@@ -126,7 +128,7 @@ def parse_creative_response(response_content: str) -> dict[str, Any]:
         parsed = json.loads(response_content)
     except json.JSONDecodeError:
         logger.error("Réponse Creative Assistant non-JSON: %s", response_content[:200])
-        return _get_creative_fallback("Réponse IA non-JSON")
+        return _get_creative_fallback(_("Réponse IA non-JSON"))
 
     for field in ["direction_artistique", "concepts_visuels", "conseils_production", "livrables_recommandes"]:
         if field not in parsed:
@@ -138,7 +140,7 @@ def parse_creative_response(response_content: str) -> dict[str, Any]:
 def _get_creative_fallback(reason: str) -> dict[str, Any]:
     return {
         "direction_artistique": {
-            "concept_directeur": "Analyse creative indisponible",
+            "concept_directeur": _("Analyse creative indisponible"),
             "ambiance": reason,
             "palette": [],
             "typographies": [],

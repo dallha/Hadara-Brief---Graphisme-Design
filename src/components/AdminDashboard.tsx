@@ -1,4 +1,5 @@
 import React, { useState, lazy, Suspense } from 'react';
+import { useTranslation } from 'react-i18next';
 import { BriefData, BriefStatus, UserRole } from '../types';
 import { KanbanTab } from './admin/KanbanTab';
 import { Project360Modal } from './admin/Project360Modal';
@@ -19,6 +20,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   onUpdateStatus,
   onLogout,
 }) => {
+  const { t } = useTranslation('billing');
   const [userRole] = useState<UserRole>('admin');
   const [selected360Brief, setSelected360Brief] = useState<BriefData | null>(null);
   const [activeTab, setActiveTab] = useState<'kanban' | 'billing' | 'migration' | 'analytics'>('kanban');
@@ -42,13 +44,13 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
             </div>
             <div>
               <h1 className="text-base sm:text-lg font-black text-[#F5F5DC] tracking-tight flex items-center space-x-2">
-                <span>Hadara Studio</span>
+                <span>{t('adminDashboard.brandName')}</span>
                 <span className="text-[10px] uppercase font-bold tracking-widest bg-[#335A79]/30 text-[#D4C9BF] px-2 py-0.5 rounded-full border border-[#335A79]/50">
-                  {activeTab === 'kanban' ? 'Projets & Briefs' : activeTab === 'billing' ? 'Facturation' : 'Migration'}
+                  {activeTab === 'kanban' ? t('adminDashboard.tabs.kanban') : activeTab === 'billing' ? t('adminDashboard.tabs.billingShort') : activeTab === 'analytics' ? t('adminDashboard.tabs.analytics') : t('adminDashboard.tabs.migration')}
                 </span>
               </h1>
               <p className="text-[10px] sm:text-xs text-[#D4C9BF]/70 font-mono">
-                {activeTab === 'kanban' ? 'Production et suivi' : activeTab === 'billing' ? 'Revenus et documents financiers' : 'Outil de rapprochement'}
+                {t(`adminDashboard.subtitles.${activeTab}`)}
               </p>
             </div>
           </div>
@@ -60,28 +62,28 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 className={`px-3 py-1 flex items-center space-x-1.5 text-xs font-bold rounded-md transition-colors ${activeTab === 'kanban' ? 'bg-amber-500 text-slate-900' : 'text-slate-400 hover:text-slate-200'}`}
               >
                 <Briefcase className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">Projets & Briefs</span>
+                <span className="hidden sm:inline">{t('adminDashboard.tabs.kanban')}</span>
               </button>
               <button 
                 onClick={() => setActiveTab('billing')}
                 className={`px-3 py-1 flex items-center space-x-1.5 text-xs font-bold rounded-md transition-colors ${activeTab === 'billing' ? 'bg-amber-500 text-slate-900' : 'text-slate-400 hover:text-slate-200'}`}
               >
                 <FileText className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">Facturation & Revenus</span>
+                <span className="hidden sm:inline">{t('adminDashboard.tabs.billing')}</span>
               </button>
               <button 
                 onClick={() => setActiveTab('migration')}
                 className={`px-3 py-1 flex items-center space-x-1.5 text-xs font-bold rounded-md transition-colors ${activeTab === 'migration' ? 'bg-amber-500 text-slate-900' : 'text-slate-400 hover:text-slate-200'}`}
               >
                 <Download className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">Migration</span>
+                <span className="hidden sm:inline">{t('adminDashboard.tabs.migration')}</span>
               </button>
               <button 
                 onClick={() => setActiveTab('analytics')}
                 className={`px-3 py-1 flex items-center space-x-1.5 text-xs font-bold rounded-md transition-colors ${activeTab === 'analytics' ? 'bg-amber-500 text-slate-900' : 'text-slate-400 hover:text-slate-200'}`}
               >
                 <BarChart3 className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">Analytics AI</span>
+                <span className="hidden sm:inline">{t('adminDashboard.tabs.analytics')}</span>
               </button>
             </div>
 
@@ -91,7 +93,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 className="flex-shrink-0 flex items-center space-x-1.5 px-3 py-1.5 rounded-lg border border-red-500/30 text-red-400 hover:bg-red-500/10 hover:border-red-500/50 transition-colors text-xs font-bold"
               >
                 <LogOut className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">Déconnexion</span>
+                <span className="hidden sm:inline">{t('adminDashboard.logout')}</span>
               </button>
             )}
           </div>
@@ -115,7 +117,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
           <MigrationTool />
         )}
         {activeTab === 'analytics' && (
-          <Suspense fallback={<div className="text-center py-12 text-slate-500">Chargement...</div>}>
+          <Suspense fallback={<div className="text-center py-12 text-slate-500">{t('common:actions.loading')}</div>}>
             <div className="max-w-4xl mx-auto">
               <AnalyticsDashboardPanel />
             </div>

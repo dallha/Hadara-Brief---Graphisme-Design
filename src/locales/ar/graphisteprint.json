@@ -1,0 +1,417 @@
+{
+  "shared": {
+    "brandName": "GraphistePrint",
+    "poweredBy": "بدعم من Hadara Design",
+    "colorModes": {
+      "bw": "أبيض وأسود",
+      "color": "ألوان"
+    },
+    "sides": {
+      "single": "وجه واحد",
+      "double": "وجهان"
+    },
+    "status": {
+      "new": "جديد",
+      "reviewing": "قيد المراجعة",
+      "quoted": "تم إرسال عرض السعر",
+      "approved": "معتمد",
+      "printing": "قيد الطباعة",
+      "ready": "جاهز",
+      "completed": "تم التسليم",
+      "cancelled": "ملغى"
+    },
+    "statuses": {
+      "new": "جديد",
+      "to_verify": "قيد التحقق",
+      "awaiting_quote": "بانتظار عرض السعر",
+      "quote_sent": "تم إرسال عرض السعر",
+      "awaiting_validation": "بانتظار الموافقة",
+      "awaiting_payment": "بانتظار الدفع",
+      "validated": "معتمد",
+      "in_production": "قيد الإنتاج",
+      "quality_check": "فحص الجودة",
+      "completed": "مكتمل",
+      "ready_for_pickup": "جاهز للاستلام",
+      "delivered": "تم التسليم",
+      "cancelled": "ملغى"
+    },
+    "quoteStatuses": {
+      "draft": "مسودة",
+      "sent": "مرسل",
+      "accepted": "مقبول",
+      "rejected": "مرفوض"
+    },
+    "roles": {
+      "owner": "المالك",
+      "manager": "المدير",
+      "operator": "المشغل"
+    },
+    "units": {
+      "mb": "م.ب",
+      "kb": "ك.ب",
+      "bytes": "بايت",
+      "copies": "نسخة"
+    },
+    "defaults": {
+      "docTypes": [
+        "فلاير",
+        "بطاقة عمل",
+        "ملصق إعلاني",
+        "كتيب / كتالوج",
+        "تقرير / مذكرة",
+        "ملصق لاصق",
+        "أخرى"
+      ],
+      "formats": [
+        "A0",
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A6",
+        "85x55mm",
+        "10x15cm",
+        "مخصص"
+      ],
+      "paperTypes": [
+        "80غ عادي",
+        "135غ لامع",
+        "170غ مطفي",
+        "300غ مقوى",
+        "350غ مغلف"
+      ],
+      "finishings": [
+        "تغليف مطفي",
+        "تغليف لامع",
+        "تجليد حلزوني",
+        "تدبيس كتيب",
+        "طي",
+        "قص"
+      ]
+    }
+  },
+  "publicOrder": {
+    "pageTitle": "اطلب طباعتك الآن",
+    "subtitle": "ارفع ملفاتك، حدد خيارات الطباعة واحصل على رقم التتبع دون الحاجة إلى حساب.",
+    "noAccountBadge": "بدون تسجيل",
+    "branch": {
+      "address": "العنوان",
+      "phone": "الهاتف",
+      "openingHours": "ساعات العمل",
+      "loading": "جاري تحميل بيانات فرع الطباعة...",
+      "notFoundTitle": "الفرع غير موجود",
+      "notFoundDescription": "رابط رمز الاستجابة السريعة هذا لا يطابق أي فرع نشط. يرجى التحقق من الرمز أو التواصل مع المطبعة.",
+      "retry": "إعادة المحاولة"
+    },
+    "files": {
+      "sectionTitle": "1. ملفات الطباعة",
+      "sectionHint": "أضف ملفًا واحدًا أو أكثر جاهزًا للطباعة.",
+      "dropzoneTitle": "اسحب الملفات هنا أو انقر للاختيار",
+      "dropzoneSubtitle": "يمكنك اختيار عدة ملفات",
+      "browseButton": "اختيار الملفات",
+      "acceptedInfo": "الصيغ المقبولة: {{formats}} · الحجم الأقصى: {{maxSize}} م.ب لكل ملف",
+      "removeFile": "إزالة الملف",
+      "uploadProgress": "جاري رفع الملفات: {{percent}}%",
+      "emptyFiles": "لم يتم اختيار أي ملف بعد (اختياري إذا كنت ستحضر الملفات شخصيًا).",
+      "errors": {
+        "invalidFormat": "الصيغة غير مقبولة للملف «{{name}}». الصيغ المسموحة: {{formats}}.",
+        "fileTooLarge": "حجم الملف «{{name}}» يتجاوز الحد الأقصى البالغ {{maxSize}} م.ب.",
+        "duplicate": "الملف «{{name}}» مضاف بالفعل."
+      }
+    },
+    "items": {
+      "sectionTitle": "2. مواصفات الطباعة",
+      "sectionHint": "قم بإعداد عنصر طباعة واحد أو أكثر حسب خيارات الفرع.",
+      "itemTitle": "عنصر #{{index}}",
+      "addItem": "إضافة عنصر",
+      "removeItem": "حذف هذا العنصر",
+      "documentType": "نوع المستند",
+      "documentTypePlaceholder": "اختر النوع",
+      "format": "المقاس",
+      "formatPlaceholder": "اختر المقاس",
+      "customFormat": "مقاس مخصص",
+      "customFormatPlaceholder": "مثال: 21x21 سم، 120x80 سم...",
+      "customFormatKey": "مخصص",
+      "colorMode": "نظام الألوان",
+      "sides": "أوجه الطباعة",
+      "paperType": "نوع الورق",
+      "paperTypePlaceholder": "اختر الورق",
+      "finishings": "التشطيبات",
+      "finishingsHint": "يمكن اختيار أكثر من خيار",
+      "quantity": "الكمية",
+      "instructions": "تعليمات لهذا العنصر",
+      "instructionsPlaceholder": "مثال: الهوامش، جهة التجليد، الصفحات المطلوبة...",
+      "noOptions": "لا توجد خيارات مفعلة"
+    },
+    "customer": {
+      "sectionTitle": "3. بيانات الاتصال",
+      "sectionHint": "لإبلاغك فور جاهزية عرض السعر أو الطلب.",
+      "name": "الاسم الكامل",
+      "namePlaceholder": "مثال: أمينة جالو",
+      "phone": "الهاتف / واتساب",
+      "phonePlaceholder": "مثال: +221 77 000 00 00",
+      "email": "البريد الإلكتروني (اختياري)",
+      "emailPlaceholder": "مثال: client@example.com",
+      "globalInstructions": "ملاحظات عامة (اختياري)",
+      "globalInstructionsPlaceholder": "تفاصيل حول الموعد المطلوب أو الاستلام..."
+    },
+    "submit": {
+      "button": "إرسال الطلب",
+      "submitting": "جاري الإرسال...",
+      "uploading": "جاري الرفع ({{percent}}%)..."
+    },
+    "validation": {
+      "fixErrors": "يرجى تصحيح الحقول المحددة قبل الإرسال.",
+      "customerNameRequired": "الاسم الكامل مطلوب.",
+      "customerPhoneRequired": "رقم الهاتف مطلوب.",
+      "customerEmailInvalid": "صيغة البريد الإلكتروني غير صحيحة.",
+      "atLeastOneItem": "أضف عنصر طباعة واحدًا على الأقل.",
+      "itemDocTypeRequired": "اختر نوع المستند.",
+      "itemFormatRequired": "اختر المقاس.",
+      "itemCustomFormatRequired": "حدد المقاس المخصص.",
+      "itemQuantityInvalid": "يجب أن تكون الكمية 1 على الأقل.",
+      "uploadFailed": "تعذر إرسال الطلب. يرجى المحاولة مرة أخرى.",
+      "networkError": "خطأ في الشبكة أثناء الإرسال. تحقق من اتصالك."
+    },
+    "confirmation": {
+      "badge": "تم تسجيل الطلب",
+      "title": "شكرًا لك! تم استلام طلبك بنجاح.",
+      "subtitle": "احتفظ برقم المرجع ورمز التتبع لمتابعة حالة الطلب والموافقة على عرض السعر.",
+      "referenceLabel": "مرجع الطلب",
+      "tokenLabel": "رمز التتبع",
+      "copyReference": "نسخ المرجع",
+      "copyToken": "نسخ الرمز",
+      "copied": "تم النسخ!",
+      "filesSummary": "{{count}} ملف(ات) مرفقة",
+      "itemsSummary": "{{count}} عنصر(عناصر) مهيأة",
+      "trackButton": "تتبع طلبي",
+      "newOrderButton": "إرسال طلب جديد",
+      "saveNote": "نصيحة: التقط صورة للشاشة أو افتح صفحة التتبع مباشرة أدناه."
+    }
+  },
+  "tracking": {
+    "header": {
+      "title": "تتبع الطلب"
+    },
+    "lookup": {
+      "title": "تتبع طلب الطباعة الخاص بك",
+      "subtitle": "أدخل مرجع الطلب ورمز التتبع لمتابعة حالة التنفيذ والرد على عرض السعر.",
+      "referenceLabel": "مرجع الطلب",
+      "referencePlaceholder": "مثال: GP-2026-0001",
+      "tokenLabel": "رمز التتبع",
+      "tokenPlaceholder": "مثال: abc123xyz...",
+      "submit": "عرض التتبع",
+      "changeOrder": "تتبع طلب آخر"
+    },
+    "errors": {
+      "title": "تعذر تحميل الطلب",
+      "notFound": "الطلب غير موجود أو الرمز غير صالح. تحقق من البيانات المدخلة."
+    },
+    "order": {
+      "referenceLabel": "المرجع",
+      "totalAmount": "المبلغ الإجمالي",
+      "branchLabel": "الفرع",
+      "customerLabel": "العميل",
+      "createdAtLabel": "تاريخ الإنشاء",
+      "updatedAtLabel": "آخر تحديث"
+    },
+    "quote": {
+      "title": "عرض السعر التفصيلي",
+      "validUntil": "صالح حتى {{date}}",
+      "columns": {
+        "designation": "الوصف",
+        "quantity": "الكمية",
+        "unitPrice": "سعر الوحدة",
+        "lineTotal": "الإجمالي"
+      },
+      "notesLabel": "ملاحظات عرض السعر",
+      "discount": "الخصم",
+      "extraFees": "رسوم إضافية",
+      "total": "الإجمالي النهائي",
+      "acceptButton": "قبول عرض السعر",
+      "rejectButton": "رفض عرض السعر",
+      "acceptedSuccess": "تم قبول عرض السعر! ينتقل طلبك الآن إلى مرحلة الاعتماد.",
+      "rejectedSuccess": "تم رفض عرض السعر وإبلاغ المطبعة.",
+      "responseError": "تعذر تسجيل ردك. يرجى المحاولة مرة أخرى."
+    },
+    "timeline": {
+      "title": "سجل التقدم",
+      "empty": "لا توجد تغييرات في الحالة مسجلة حتى الآن."
+    },
+    "items": {
+      "title": "العناصر المطلوبة",
+      "empty": "لا توجد عناصر مسجلة.",
+      "quantityLabel": "{{count}} نسخة"
+    },
+    "files": {
+      "title": "الملفات المرفقة",
+      "empty": "لا توجد ملفات مرفقة.",
+      "sizeBytes": "{{size}} بايت",
+      "sizeKb": "{{size}} ك.ب",
+      "sizeMb": "{{size}} م.ب"
+    }
+  },
+  "dashboard": {
+    "header": {
+      "title": "لوحة تحكم المطبعة GraphistePrint",
+      "subtitle": "إدارة الطلبات وعروض الأسعار وفروع QR وفريق الطباعة",
+      "logout": "تسجيل الخروج",
+      "refresh": "تحديث",
+      "demoBadge": "تجربة متعددة الأدوار"
+    },
+    "auth": {
+      "title": "تسجيل دخول المطبعة",
+      "subtitle": "سجّل الدخول بحساب المالك أو المدير أو المشغل لإدارة طلبات الطباعة.",
+      "usernameLabel": "اسم المستخدم",
+      "usernamePlaceholder": "مثال: gp_owner",
+      "passwordLabel": "كلمة المرور",
+      "passwordPlaceholder": "••••••••",
+      "submit": "دخول",
+      "submitting": "جاري تسجيل الدخول...",
+      "invalidCredentials": "بيانات الدخول غير صحيحة. تحقق من اسم المستخدم وكلمة المرور.",
+      "networkError": "تعذر الاتصال بخادم المطبعة.",
+      "demoTitle": "حسابات تجريبية سريعة",
+      "demoHint": "انقر على أحد الأدوار لتعبئة البيانات تلقائياً:",
+      "roles": {
+        "owner": "المالك (gp_owner)",
+        "manager": "المدير (gp_manager)",
+        "operator": "المشغل (gp_operator)"
+      },
+      "sessionChecking": "جاري التحقق من الجلسة..."
+    },
+    "tabs": {
+      "orders": "الطلبات",
+      "quotes": "عروض الأسعار والفواتير",
+      "branches": "الفروع ورموز QR",
+      "team": "الفريق"
+    },
+    "stats": {
+      "totalOrders": "إجمالي الطلبات",
+      "pendingOrders": "قيد المعالجة / التسعير",
+      "inProduction": "قيد الإنتاج",
+      "readyOrders": "جاهزة / مسلمة"
+    },
+    "orders": {
+      "title": "قائمة الطلبات",
+      "searchPlaceholder": "ابحث بالمرجع أو اسم العميل أو الهاتف...",
+      "allStatuses": "كل الحالات",
+      "allBranches": "كل الفروع",
+      "empty": "لا توجد طلبات مطابقة للتصفية.",
+      "loading": "جاري تحميل الطلبات...",
+      "columns": {
+        "reference": "المرجع",
+        "customer": "العميل",
+        "branch": "الفرع",
+        "status": "الحالة",
+        "total": "المبلغ",
+        "date": "التاريخ",
+        "actions": "إجراءات"
+      },
+      "viewDetails": "التفاصيل",
+      "detailTitle": "تفاصيل الطلب",
+      "closeDetail": "إغلاق",
+      "customerInfo": "بيانات العميل",
+      "phone": "الهاتف",
+      "email": "البريد الإلكتروني",
+      "notes": "ملاحظات العميل",
+      "itemsTitle": "مواصفات الطباعة",
+      "filesTitle": "الملفات المستلمة",
+      "noFiles": "لا توجد ملفات مرفقة.",
+      "downloadFile": "تحميل",
+      "downloadingFile": "جاري إنشاء الرابط...",
+      "fileError": "تعذر الحصول على رابط التحميل.",
+      "transitionTitle": "تغيير الحالة",
+      "nextStatusLabel": "الحالة الجديدة",
+      "transitionNoteLabel": "ملاحظة داخلية / للعميل (اختياري)",
+      "transitionNotePlaceholder": "مثال: تم فحص الملف، جاهز للطباعة...",
+      "applyTransition": "تحديث الحالة",
+      "transitionSuccess": "تم تحديث الحالة بنجاح.",
+      "transitionError": "تعذر تغيير الحالة.",
+      "whatsappButton": "إشعار عبر واتساب",
+      "whatsappError": "تعذر إنشاء رابط واتساب.",
+      "quotesTitle": "عروض الأسعار المرتبطة",
+      "noQuotes": "لم يتم إنشاء عرض سعر لهذا الطلب بعد.",
+      "createQuoteForOrder": "إنشاء عرض سعر"
+    },
+    "quotes": {
+      "title": "عروض الأسعار والفوترة",
+      "subtitle": "أنشئ عروض أسعار مفصلة وحوّل العروض المقبولة إلى فواتير.",
+      "selectOrderLabel": "الطلب المعني",
+      "selectOrderPlaceholder": "اختر طلباً...",
+      "noOrderSelected": "اختر طلباً لعرض عروض أسعاره أو إنشاء عرض جديد.",
+      "orderQuotesTitle": "عروض أسعار الطلب",
+      "createTitle": "عرض سعر جديد",
+      "designation": "الوصف",
+      "designationPlaceholder": "مثال: 500 فلاير A5 135غ وجهين",
+      "quantity": "الكمية",
+      "unitPrice": "سعر الوحدة",
+      "addLine": "إضافة بند",
+      "removeLine": "حذف",
+      "discount": "الخصم",
+      "extraFees": "رسوم إضافية",
+      "validUntil": "صالح حتى",
+      "notes": "ملاحظات العرض",
+      "notesPlaceholder": "مدة التنفيذ، الدفعة المقدمة...",
+      "subtotal": "المجموع الفرعي",
+      "total": "الصافي النهائي",
+      "submitQuote": "إنشاء وإرسال العرض",
+      "submitting": "جاري إنشاء العرض...",
+      "quoteCreated": "تم إنشاء عرض السعر وإرساله للعميل.",
+      "quoteError": "خطأ أثناء إنشاء عرض السعر.",
+      "convertToInvoice": "تحويل إلى فاتورة",
+      "converting": "جاري التحويل...",
+      "convertedSuccess": "تم إنشاء الفاتورة بنجاح.",
+      "convertError": "تعذر تحويل العرض إلى فاتورة.",
+      "invoiceBadge": "تم إصدار الفاتورة",
+      "invoiceNumber": "رقم {{number}}"
+    },
+    "branches": {
+      "title": "الفروع ورموز QR للاستقبال",
+      "subtitle": "أنشئ واطبع رموز QR للطلب المباشر لكل فرع.",
+      "createTitle": "إضافة فرع جديد",
+      "nameLabel": "اسم الفرع",
+      "namePlaceholder": "مثال: فرع بلاتو",
+      "addressLabel": "العنوان",
+      "addressPlaceholder": "مثال: شارع لامين غي، داكار",
+      "phoneLabel": "الهاتف",
+      "phonePlaceholder": "مثال: +221 77 123 45 67",
+      "hoursLabel": "ساعات العمل",
+      "hoursPlaceholder": "مثال: الإثنين-السبت 08:30 - 19:00",
+      "createButton": "إنشاء الفرع",
+      "creating": "جاري الإنشاء...",
+      "createdSuccess": "تم إنشاء الفرع مع رمز QR الخاص به.",
+      "createError": "تعذر إنشاء الفرع.",
+      "empty": "لا توجد فروع مهيأة.",
+      "qrTitle": "رمز QR للطلب",
+      "qrSubtitle": "امسح الرمز للطلب بدون حساب",
+      "copyLink": "نسخ الرابط",
+      "copied": "تم نسخ الرابط!",
+      "openOrderPage": "فتح الصفحة",
+      "printQr": "طباعة بطاقة QR",
+      "slugLabel": "المعرف: {{slug}}"
+    },
+    "team": {
+      "title": "إدارة الفريق",
+      "subtitle": "أضف المديرين والمشغلين وعيّنهم على الفروع.",
+      "ownerOnly": "هذا القسم مخصص للمالك فقط.",
+      "addTitle": "إضافة عضو جديد",
+      "usernameLabel": "اسم المستخدم",
+      "usernamePlaceholder": "مثال: operateur_dakar",
+      "emailLabel": "البريد الإلكتروني",
+      "emailPlaceholder": "مثال: member@printshop.sn",
+      "passwordLabel": "كلمة المرور الأولية",
+      "passwordPlaceholder": "8 أحرف على الأقل",
+      "roleLabel": "الدور",
+      "branchLabel": "الفرع المعين",
+      "allBranchesOption": "جميع الفروع",
+      "addButton": "إضافة العضو",
+      "adding": "جاري الإضافة...",
+      "addedSuccess": "تمت إضافة العضو إلى الفريق.",
+      "addError": "تعذر إضافة العضو.",
+      "empty": "لا يوجد أعضاء في الفريق.",
+      "activeBadge": "نشط",
+      "inactiveBadge": "غير نشط"
+    }
+  }
+}

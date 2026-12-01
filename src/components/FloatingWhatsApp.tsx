@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { MessageSquare, Phone, X, Sparkles, Send, Clock, CheckCircle2 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+import { MessageSquare, X, Sparkles, Send } from 'lucide-react';
 
 export const FloatingWhatsApp: React.FC = () => {
+  const { t } = useTranslation('app');
   const [isOpen, setIsOpen] = useState(false);
   const [showTooltip, setShowTooltip] = useState(false);
 
@@ -24,18 +26,16 @@ export const FloatingWhatsApp: React.FC = () => {
     };
   }, []);
 
-  const primaryPhoneSN = '221776232741';
-
-  const defaultMessage = encodeURIComponent("Bonjour El Hadji Abdoulaye Niass, je souhaite discuter d'un projet de création visuelle / site web.");
+  const defaultMessage = encodeURIComponent(t('whatsapp.defaultMessage'));
 
   const isAvailable = status === 'available';
 
   return (
-    <div className="fixed bottom-24 right-3 sm:right-6 md:right-10 z-40 flex flex-col items-end print:hidden pointer-events-auto transition-all duration-300 floating-whatsapp-container">
+    <div className="fixed bottom-24 end-3 sm:end-6 md:end-10 z-40 flex flex-col items-end print:hidden pointer-events-auto transition-all duration-300 floating-whatsapp-container">
       
       {/* Tooltip banner (can be closed by user) */}
       {!isOpen && showTooltip && (
-        <div className="mb-3 max-w-xs bg-[#335A79] border border-[#816C07]/70 text-[#F5F5DC] p-3.5 rounded-2xl shadow-2xl backdrop-blur-2xl relative animate-bounce-short flex items-start space-x-3 group ring-1 ring-[#816C07]/40">
+        <div className="mb-3 max-w-xs bg-[#335A79] border border-[#816C07]/70 text-[#F5F5DC] p-3.5 rounded-2xl shadow-2xl backdrop-blur-2xl relative animate-bounce-short flex items-start gap-3 group ring-1 ring-[#816C07]/40">
           <div className={`w-8 h-8 rounded-full border flex items-center justify-center shrink-0 mt-0.5 ${
             isAvailable 
               ? 'bg-[#816C07] border-[#816C07]/60 text-[#F5F5DC]' 
@@ -43,23 +43,23 @@ export const FloatingWhatsApp: React.FC = () => {
           }`}>
             <Sparkles className="w-4 h-4 text-[#F5F5DC]" />
           </div>
-          <div className="space-y-1 text-xs pr-4">
-            <div className="flex items-center space-x-2">
+          <div className="space-y-1 text-xs pe-4">
+            <div className="flex items-center gap-2">
               <span className={`w-2.5 h-2.5 rounded-full ${isAvailable ? 'bg-[#224A33] border border-[#F5F5DC] ring-2 ring-[#25D366] animate-pulse' : 'bg-slate-400'}`} />
               <p className="font-serif font-bold text-xs text-[#F5F5DC]">
-                {isAvailable ? "Graphiste En Ligne !" : "En Création / Atelier"}
+                {isAvailable ? t('whatsapp.onlineTitle') : t('whatsapp.busyTitle')}
               </p>
             </div>
             <p className="text-[11px] text-[#F5F5DC] font-medium leading-snug">
               {isAvailable 
-                ? "Discutez en direct avec le Graphiste de la Hadara sur WhatsApp." 
-                : "Studio actuellement occupé. Laissez votre message, réponse assurée."}
+                ? t('whatsapp.onlineDesc')
+                : t('whatsapp.busyDesc')}
             </p>
           </div>
           <button
             onClick={() => setShowTooltip(false)}
-            className="absolute top-2 right-2 text-[#F5F5DC]/80 hover:text-[#F5F5DC] p-1 rounded-full hover:bg-[#816C07]/30"
-            title="Fermer"
+            className="absolute top-2 end-2 text-[#F5F5DC]/80 hover:text-[#F5F5DC] p-1 rounded-full hover:bg-[#816C07]/30"
+            title={t('whatsapp.close')}
           >
             <X className="w-3.5 h-3.5" />
           </button>
@@ -70,18 +70,18 @@ export const FloatingWhatsApp: React.FC = () => {
       {isOpen && (
         <div className="mb-3 w-80 bg-[#335A79] border border-[#816C07]/70 rounded-2xl p-5 shadow-2xl space-y-4 animate-in fade-in slide-in-from-bottom-4 duration-200 text-[#F5F5DC] backdrop-blur-2xl ring-1 ring-[#816C07]/40">
           <div className="flex items-center justify-between pb-3 border-b border-[#816C07]/40">
-            <div className="flex items-center space-x-2.5">
+            <div className="flex items-center gap-2.5">
               <div className={`w-9 h-9 rounded-xl border flex items-center justify-center font-bold ${
                 isAvailable ? 'bg-[#816C07] border-[#816C07]/60 text-[#F5F5DC]' : 'bg-[#141c2e] border-[#816C07]/50 text-[#D4C9BF]'
               }`}>
                 <MessageSquare className="w-5 h-5 text-[#F5F5DC]" />
               </div>
               <div>
-                <h4 className="text-sm font-serif font-bold text-[#F5F5DC]">Contact WhatsApp Direct</h4>
-                <div className="flex items-center space-x-1.5 mt-0.5">
+                <h4 className="text-sm font-serif font-bold text-[#F5F5DC]">{t('whatsapp.directTitle')}</h4>
+                <div className="flex items-center gap-1.5 mt-0.5">
                   <span className={`w-2.5 h-2.5 rounded-full ${isAvailable ? 'bg-[#224A33] border border-[#F5F5DC] ring-2 ring-[#25D366] animate-pulse' : 'bg-slate-400'}`} />
                   <span className="text-[10px] font-serif font-bold text-[#F5F5DC]">
-                    {isAvailable ? "En ligne • Réponse rapide" : "En studio • Réponse différée"}
+                    {isAvailable ? t('whatsapp.onlineStatus') : t('whatsapp.busyStatus')}
                   </span>
                 </div>
               </div>
@@ -89,13 +89,14 @@ export const FloatingWhatsApp: React.FC = () => {
             <button
               onClick={() => setIsOpen(false)}
               className="text-[#F5F5DC]/80 hover:text-[#F5F5DC] p-1 rounded-lg hover:bg-[#816C07]/30"
+              aria-label={t('whatsapp.close')}
             >
               <X className="w-4 h-4" />
             </button>
           </div>
 
           <p className="text-xs text-[#F5F5DC] font-serif font-medium leading-relaxed">
-            Pour vos créations de visuels, logos, bâches grand format ou sites web via IA, contactez le studio :
+            {t('whatsapp.intro')}
           </p>
 
           <div className="space-y-2">
@@ -106,14 +107,14 @@ export const FloatingWhatsApp: React.FC = () => {
               rel="noopener noreferrer"
               className="flex items-center justify-between p-3 rounded-xl bg-[#224A33] hover:bg-[#1a3a28] border border-[#816C07]/60 transition-all text-xs font-bold text-[#F5F5DC] group shadow-lg"
             >
-              <div className="flex items-center space-x-2.5">
+              <div className="flex items-center gap-2.5">
                 <span className="text-base">📞</span>
                 <div>
-                  <span className="block font-serif font-bold text-[#F5F5DC] text-[11px]">Appels, WhatsApp & Telegram</span>
-                  <span className="text-[11px] text-amber-300 font-mono font-bold">+221 77 623 27 41</span>
+                  <span className="block font-serif font-bold text-[#F5F5DC] text-[11px]">{t('whatsapp.primaryLabel')}</span>
+                  <span className="text-[11px] text-amber-300 font-mono font-bold" dir="ltr">+221 77 623 27 41</span>
                 </div>
               </div>
-              <Send className="w-4 h-4 text-[#F5F5DC] group-hover:translate-x-1 transition-transform" />
+              <Send className="w-4 h-4 text-[#F5F5DC] group-hover:translate-x-1 transition-transform rtl-flip" />
             </a>
 
             {/* Secondary Phone: WhatsApp & Telegram */}
@@ -123,21 +124,21 @@ export const FloatingWhatsApp: React.FC = () => {
               rel="noopener noreferrer"
               className="flex items-center justify-between p-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 transition-all text-xs font-bold text-[#F5F5DC] group shadow-md"
             >
-              <div className="flex items-center space-x-2.5">
+              <div className="flex items-center gap-2.5">
                 <span className="text-base">💬</span>
                 <div>
-                  <span className="block font-serif font-bold text-[#F5F5DC] text-[11px]">WhatsApp & Telegram</span>
-                  <span className="text-[11px] text-emerald-400 font-mono font-bold">+221 76 375 63 63</span>
+                  <span className="block font-serif font-bold text-[#F5F5DC] text-[11px]">{t('whatsapp.secondaryLabel')}</span>
+                  <span className="text-[11px] text-emerald-400 font-mono font-bold" dir="ltr">+221 76 375 63 63</span>
                 </div>
               </div>
-              <Send className="w-4 h-4 text-[#F5F5DC] group-hover:translate-x-1 transition-transform" />
+              <Send className="w-4 h-4 text-[#F5F5DC] group-hover:translate-x-1 transition-transform rtl-flip" />
             </a>
           </div>
 
           <div className="pt-2.5 text-center border-t border-[#816C07]/40 flex items-center justify-between text-[11px] font-serif text-[#F5F5DC]">
-            <span className="font-bold text-[#F5F5DC]">Le Graphiste de la Hadara</span>
+            <span className="font-bold text-[#F5F5DC]">{t('whatsapp.brand')}</span>
             <span className={`px-2.5 py-0.5 rounded-md font-bold text-[10px] ${isAvailable ? 'bg-[#224A33] text-[#F5F5DC] border border-[#816C07]/60' : 'bg-[#141c2e] text-[#D4C9BF]'}`}>
-              {isAvailable ? "🟢 En ligne" : "⚪ Occupé"}
+              {isAvailable ? t('whatsapp.badgeOnline') : t('whatsapp.badgeBusy')}
             </span>
           </div>
         </div>
@@ -154,18 +155,18 @@ export const FloatingWhatsApp: React.FC = () => {
             ? 'bg-[#335A79] hover:bg-[#284963] text-[#F5F5DC] ring-2 ring-[#816C07]/60 shadow-[#816C07]/40'
             : 'bg-[#141c2e] text-[#D4C9BF] ring-1 ring-[#335A79]/50'
         }`}
-        aria-label="Contact WhatsApp"
+        aria-label={t('whatsapp.ariaLabel')}
       >
         {/* Availability Badge Dot - Forest Green #224A33 */}
         {isAvailable ? (
           <>
-            <span className="absolute -top-1 -right-1 w-4 h-4 bg-[#224A33] rounded-full border-2 border-[#F5F5DC] ring-2 ring-[#25D366] animate-ping" />
-            <span className="absolute -top-1 -right-1 w-4 h-4 bg-[#224A33] rounded-full border-2 border-[#F5F5DC] ring-1 ring-[#25D366] flex items-center justify-center">
+            <span className="absolute -top-1 -end-1 w-4 h-4 bg-[#224A33] rounded-full border-2 border-[#F5F5DC] ring-2 ring-[#25D366] animate-ping" />
+            <span className="absolute -top-1 -end-1 w-4 h-4 bg-[#224A33] rounded-full border-2 border-[#F5F5DC] ring-1 ring-[#25D366] flex items-center justify-center">
               <span className="w-1.5 h-1.5 bg-[#25D366] rounded-full" />
             </span>
           </>
         ) : (
-          <span className="absolute -top-1 -right-1 w-3.5 h-3.5 bg-slate-500 rounded-full border-2 border-[#335A79]" />
+          <span className="absolute -top-1 -end-1 w-3.5 h-3.5 bg-slate-500 rounded-full border-2 border-[#335A79]" />
         )}
 
         {/* Recognizable WhatsApp Brand Icon Container */}

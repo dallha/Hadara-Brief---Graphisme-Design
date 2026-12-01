@@ -5,6 +5,8 @@ import logging
 import uuid
 from typing import Any
 
+from django.utils.translation import gettext as _
+
 from hadara_ai.agents.brief_analyst import (
     BRIEF_ANALYST_SYSTEM_PROMPT,
     build_brief_context,
@@ -69,7 +71,7 @@ class BriefAnalystService:
         try:
             brief_data = brief_get({"brief_id": brief_id}, context)
         except ValueError as e:
-            return _get_fallback_response(f"Brief introuvable: {brief_id}")
+            return _get_fallback_response(_("Brief introuvable: %(brief_id)s") % {"brief_id": brief_id})
 
         # Client (si lié)
         client_data = None

@@ -1,10 +1,12 @@
 import React, { useState, useCallback } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   DollarSign, RefreshCw, TrendingUp, ShieldAlert, Copy, Check,
   ChevronDown, ChevronUp, Lightbulb, Target, AlertTriangle,
 } from 'lucide-react';
 import { PricingAgentResult, PricingAgentStatus } from '../../types';
 import API_BASE from '../../config';
+import { formatCurrency } from '../../i18n';
 
 const IMPACT_COLOR: Record<string, string> = {
   'faible': 'text-emerald-400 bg-emerald-900/30 border-emerald-800/50',
@@ -30,6 +32,7 @@ export const PricingAgentPanel: React.FC<PricingAgentPanelProps> = ({
   result,
   onResultSaved,
 }) => {
+  const { t } = useTranslation('billing');
   const [status, setStatus] = useState<PricingAgentStatus>(result ? 'success' : 'idle');
   const [error, setError] = useState<string | null>(null);
   const [data, setData] = useState<PricingAgentResult | null>(result || null);
@@ -40,7 +43,7 @@ export const PricingAgentPanel: React.FC<PricingAgentPanelProps> = ({
     setStatus('loading');
     setError(null);
     const token = sessionStorage.getItem('hadara_admin_token');
-    if (!token) { setError('Token manquant'); setStatus('error'); return; }
+    if (!token) { setError(t('ai.missingToken')); setStatus('error'); return; }
 
     try {
       const res = await fetch(`${API_BASE}/api/ai/v1/briefs/${briefId}/pricing-agent/`, {
@@ -49,17 +52,17 @@ export const PricingAgentPanel: React.FC<PricingAgentPanelProps> = ({
       });
       if (!res.ok) {
         const body = await res.json().catch(() => ({}));
-        throw new Error(body.error || `Erreur ${res.status}`);
+        throw new Error(body.error || t('ai.httpError', { status: res.status }));
       }
       const resultData: PricingAgentResult = await res.json();
       setData(resultData);
       setStatus('success');
       onResultSaved(resultData);
     } catch (err: any) {
-      setError(err.message || 'Erreur inconnue');
+      setError(err.message || t('ai.unknownError'));
       setStatus('error');
     }
-  }, [briefId, onResultSaved]);
+  }, [briefId, onResultSaved, t]);
 
   const handleCopyDevis = () => {
     if (!data?.brouillon_devis) return;
@@ -78,9 +81,9 @@ export const PricingAgentPanel: React.FC<PricingAgentPanelProps> = ({
               <DollarSign className="w-5 h-5 text-emerald-400" />
             </div>
             <div>
-              <h4 className="font-bold text-sm text-slate-100">Hadara AI — Pricing Agent</h4>
+              <h4 className="font-bold text-sm text-slate-100">{t('ai.pricingAgent.title')}</h4>
               <p className="text-[11px] text-slate-400 mt-0.5">
-                Conseil tarifaire et stratégie commerciale
+                {t('ai.pricingAgent.subtitle')}
               </p>
             </div>
           </div>
@@ -89,7 +92,7 @@ export const PricingAgentPanel: React.FC<PricingAgentPanelProps> = ({
             className="px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-bold text-xs shadow-lg hover:brightness-110 flex items-center space-x-2 transition-all"
           >
             <TrendingUp className="w-3.5 h-3.5" />
-            <span>Obtenir le conseil tarifaire</span>
+            <span>{t('ai.pricingAgent.analyzeBtn')}</span>
           </button>
         </div>
       </div>
@@ -105,8 +108,8 @@ export const PricingAgentPanel: React.FC<PricingAgentPanelProps> = ({
             <RefreshCw className="w-5 h-5 text-emerald-400 animate-spin" />
           </div>
           <div>
-            <h4 className="font-bold text-sm text-slate-100">Pricing Agent analyse le tarif...</h4>
-            <p className="text-[11px] text-slate-400 mt-0.5">Facteurs, stratégie, argumentaire</p>
+            <h4 className="font-bold text-sm text-slate-100">{t('ai.pricingAgent.loadingTitle')}</h4>
+            <p className="text-[11px] text-slate-400 mt-0.5">{t('ai.pricingAgent.loadingSubtitle')}</p>
           </div>
         </div>
       </div>
@@ -123,12 +126,12 @@ export const PricingAgentPanel: React.FC<PricingAgentPanelProps> = ({
               <AlertTriangle className="w-5 h-5 text-red-400" />
             </div>
             <div>
-              <h4 className="font-bold text-sm text-slate-100">Analyse tarifaire échouée</h4>
+              <h4 className="font-bold text-sm text-slate-100">{t('ai.pricingAgent.errorTitle')}</h4>
               <p className="text-[11px] text-red-400 mt-0.5">{error}</p>
             </div>
           </div>
           <button onClick={handleAnalyze} className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs flex items-center space-x-2">
-            <RefreshCw className="w-3.5 h-3.5" /><span>Réessayer</span>
+            <RefreshCw className="w-3.5 h-3.5" /><span>{t('ai.retry')}</span>
           </button>
         </div>
       </div>
@@ -147,21 +150,21 @@ export const PricingAgentPanel: React.FC<PricingAgentPanelProps> = ({
             <DollarSign className="w-5 h-5 text-emerald-400" />
           </div>
           <div>
-            <h4 className="font-bold text-sm text-slate-100">Hadara AI — Pricing Agent</h4>
+            <h4 className="font-bold text-sm text-slate-100">{t('ai.pricingAgent.title')}</h4>
             <div className="flex items-center space-x-2 mt-1">
               <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${POSITION_COLOR[data.strategie_commerciale.positionnement] || POSITION_COLOR.standard}`}>
                 {data.strategie_commerciale.positionnement}
               </span>
               <span className="text-slate-500">·</span>
               <span className="text-[11px] text-slate-400">
-                {data.prix_recommande.min.toLocaleString('fr-FR')} — {data.prix_recommande.max.toLocaleString('fr-FR')} FCFA
+                {formatCurrency(data.prix_recommande.min)} — {formatCurrency(data.prix_recommande.max)}
               </span>
             </div>
           </div>
         </div>
         <div className="flex items-center space-x-2">
           <span className="px-2 py-0.5 rounded-full bg-indigo-900/40 text-indigo-400 text-[10px] font-bold border border-indigo-800/50">
-            🟢 Pricing Engine
+            {t('ai.pricingEngineBadge')}
           </span>
           {expanded ? <ChevronUp className="w-4 h-4 text-slate-500" /> : <ChevronDown className="w-4 h-4 text-slate-500" />}
         </div>
@@ -173,11 +176,11 @@ export const PricingAgentPanel: React.FC<PricingAgentPanelProps> = ({
           {/* Prix */}
           <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-800">
             <div className="flex items-center justify-between mb-1">
-              <span className="text-[10px] text-slate-500 uppercase tracking-wider">Prix recommandé</span>
-              <span className="px-2 py-0.5 rounded-full bg-indigo-900/40 text-indigo-400 text-[10px] font-bold border border-indigo-800/50">🟢 Pricing Engine</span>
+              <span className="text-[10px] text-slate-500 uppercase tracking-wider">{t('ai.pricingAgent.recommendedPrice')}</span>
+              <span className="px-2 py-0.5 rounded-full bg-indigo-900/40 text-indigo-400 text-[10px] font-bold border border-indigo-800/50">{t('ai.pricingEngineBadge')}</span>
             </div>
             <p className="text-lg font-bold text-slate-100">
-              {data.prix_recommande.min.toLocaleString('fr-FR')} — {data.prix_recommande.max.toLocaleString('fr-FR')} FCFA
+              {formatCurrency(data.prix_recommande.min)} — {formatCurrency(data.prix_recommande.max)}
             </p>
           </div>
 
@@ -185,7 +188,7 @@ export const PricingAgentPanel: React.FC<PricingAgentPanelProps> = ({
           <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-800 space-y-3">
             <div className="flex items-center space-x-2">
               <Lightbulb className="w-4 h-4 text-amber-400" />
-              <span className="text-[10px] text-slate-500 uppercase tracking-wider font-bold">Explication</span>
+              <span className="text-[10px] text-slate-500 uppercase tracking-wider font-bold">{t('ai.pricingAgent.explanation')}</span>
               <span className={`ml-auto px-2 py-0.5 rounded-full text-[10px] font-bold border ${IMPACT_COLOR[data.explication.niveau_complexite] || ''}`}>
                 {data.explication.niveau_complexite}
               </span>
@@ -208,7 +211,11 @@ export const PricingAgentPanel: React.FC<PricingAgentPanelProps> = ({
 
             {data.explication.heures_estimees.min > 0 && (
               <p className="text-[10px] text-slate-500">
-                {data.explication.heures_estimees.min}—{data.explication.heures_estimees.max}h estimées · {data.explication.heures_estimees.justification}
+                {t('ai.pricingAgent.hoursEstimate', {
+                  min: data.explication.heures_estimees.min,
+                  max: data.explication.heures_estimees.max,
+                  justification: data.explication.heures_estimees.justification,
+                })}
               </p>
             )}
           </div>
@@ -217,20 +224,20 @@ export const PricingAgentPanel: React.FC<PricingAgentPanelProps> = ({
           <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-800 space-y-3">
             <div className="flex items-center space-x-2">
               <Target className="w-4 h-4 text-purple-400" />
-              <span className="text-[10px] text-slate-500 uppercase tracking-wider font-bold">Stratégie Commerciale</span>
+              <span className="text-[10px] text-slate-500 uppercase tracking-wider font-bold">{t('ai.pricingAgent.commercialStrategy')}</span>
             </div>
 
             <div className="space-y-2 text-[11px]">
               <div>
-                <span className="text-slate-500">Argument client :</span>
+                <span className="text-slate-500">{t('ai.pricingAgent.clientArgument')}</span>
                 <p className="text-slate-200 mt-0.5">{data.strategie_commerciale.argument_client}</p>
               </div>
               <div>
-                <span className="text-slate-500">Approche :</span>
+                <span className="text-slate-500">{t('ai.pricingAgent.approach')}</span>
                 <p className="text-slate-300 mt-0.5">{data.strategie_commerciale.approche}</p>
               </div>
               <div className="flex items-center space-x-4">
-                <span className="text-slate-500">Acompte conseillé :</span>
+                <span className="text-slate-500">{t('ai.pricingAgent.recommendedDeposit')}</span>
                 <span className="text-emerald-400 font-bold">{data.strategie_commerciale.acompte_conseille_pourcentage}%</span>
                 <span className="text-slate-500 text-[10px]">{data.strategie_commerciale.justification_acompte}</span>
               </div>
@@ -242,7 +249,7 @@ export const PricingAgentPanel: React.FC<PricingAgentPanelProps> = ({
             <div className="p-3.5 rounded-xl bg-red-950/20 border border-red-900/30">
               <div className="flex items-center space-x-2 mb-2">
                 <ShieldAlert className="w-3.5 h-3.5 text-red-400" />
-                <span className="text-[10px] text-red-400 uppercase tracking-wider font-bold">Risques Commerciaux</span>
+                <span className="text-[10px] text-red-400 uppercase tracking-wider font-bold">{t('ai.pricingAgent.commercialRisks')}</span>
               </div>
               <div className="space-y-2">
                 {data.risques_commerciaux.map((r, i) => (
@@ -262,10 +269,10 @@ export const PricingAgentPanel: React.FC<PricingAgentPanelProps> = ({
           {data.brouillon_devis && (
             <div className="p-3.5 rounded-xl bg-slate-950 border border-emerald-900/40">
               <div className="flex items-center justify-between mb-2">
-                <span className="text-[10px] text-emerald-400 uppercase tracking-wider font-bold">Brouillon Devis</span>
+                <span className="text-[10px] text-emerald-400 uppercase tracking-wider font-bold">{t('ai.pricingAgent.quoteDraft')}</span>
                 <button onClick={handleCopyDevis} className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[10px] font-bold flex items-center space-x-1">
                   {copiedDevis ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
-                  <span>{copiedDevis ? 'Copié !' : 'Copier'}</span>
+                  <span>{copiedDevis ? t('ai.pricingAgent.copiedBang') : t('common:actions.copy')}</span>
                 </button>
               </div>
               <p className="font-mono text-[11px] text-slate-300 whitespace-pre-wrap leading-relaxed">{data.brouillon_devis}</p>
@@ -276,7 +283,7 @@ export const PricingAgentPanel: React.FC<PricingAgentPanelProps> = ({
           <div className="flex justify-end pt-2">
             <button onClick={handleAnalyze} className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs flex items-center space-x-2 transition-all">
               <RefreshCw className="w-3.5 h-3.5" />
-              <span>Relancer le conseil</span>
+              <span>{t('ai.pricingAgent.relaunch')}</span>
             </button>
           </div>
         </div>

@@ -1,13 +1,12 @@
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { 
   X, 
   CheckCircle2, 
   Clock, 
-  Send, 
   Sparkles, 
   User, 
   Phone, 
-  Calendar, 
   DollarSign, 
   FileText, 
   Printer, 
@@ -17,14 +16,10 @@ import {
   CheckSquare, 
   History, 
   MessageSquare, 
-  Plus, 
   ExternalLink, 
   FileCheck, 
   ShieldCheck, 
-  AlertCircle,
-  Tag,
-  Upload,
-  Image as ImageIcon
+  Tag
 } from 'lucide-react';
 import { 
   BriefData, 
@@ -35,6 +30,7 @@ import {
   ProjectComment, 
   ActivityLogItem 
 } from '../../types';
+import { formatCurrency, formatDate } from '../../i18n';
 
 interface Project360ModalProps {
   brief: BriefData;
@@ -45,21 +41,13 @@ interface Project360ModalProps {
   onPrintBrief: (brief: BriefData) => void;
 }
 
-const WORKFLOW_STEPS: { key: BriefStatus; label: string; desc: string; icon: any }[] = [
-  { key: 'nouveau', label: 'Brief Reçu', desc: 'Analyse initiale', icon: FileText },
-  { key: 'devis_envoye', label: 'Devis Envoyé', desc: 'Proposition transmise', icon: Clock },
-  { key: 'acompte_recu', label: 'Acompte (50%)', desc: 'Encaissement validé', icon: DollarSign },
-  { key: 'en_creation', label: 'En Création', desc: 'Design & Maquettage', icon: Sparkles },
-  { key: 'validation', label: 'Validation', desc: 'Révisions client', icon: CheckCircle2 },
-  { key: 'termine', label: 'Livré & Terminé', desc: 'Fichiers HD transmis', icon: ShieldCheck },
-];
-
-const DEFAULT_CHECKLIST: QualityCheckItem[] = [
-  { id: 'qc-1', label: 'Format Imprimeur HD (300 DPI / Vectoriel)', completed: false },
-  { id: 'qc-2', label: 'Vérification orthographe & coordonnées client', completed: false },
-  { id: 'qc-3', label: 'Contrôle des marges de coupe et repères de pliage', completed: false },
-  { id: 'qc-4', label: 'Déclinaison pour Réseaux Sociaux (Carré/Story)', completed: false },
-  { id: 'qc-5', label: 'Validation finale du client et solde réglé', completed: false },
+const WORKFLOW_STEPS: { key: BriefStatus; icon: any }[] = [
+  { key: 'nouveau', icon: FileText },
+  { key: 'devis_envoye', icon: Clock },
+  { key: 'acompte_recu', icon: DollarSign },
+  { key: 'en_creation', icon: Sparkles },
+  { key: 'validation', icon: CheckCircle2 },
+  { key: 'termine', icon: ShieldCheck },
 ];
 
 export const Project360Modal: React.FC<Project360ModalProps> = ({
@@ -70,6 +58,14 @@ export const Project360Modal: React.FC<Project360ModalProps> = ({
   onUpdateBriefEnriched,
   onPrintBrief,
 }) => {
+  const { t } = useTranslation('billing');
+  const DEFAULT_CHECKLIST: QualityCheckItem[] = [
+    { id: 'qc-1', label: t('project360.defaultChecklist.qc1'), completed: false },
+    { id: 'qc-2', label: t('project360.defaultChecklist.qc2'), completed: false },
+    { id: 'qc-3', label: t('project360.defaultChecklist.qc3'), completed: false },
+    { id: 'qc-4', label: t('project360.defaultChecklist.qc4'), completed: false },
+    { id: 'qc-5', label: t('project360.defaultChecklist.qc5'), completed: false },
+  ];
   const [activeTab, setActiveTab] = useState<'overview' | 'versions' | 'quality' | 'activity'>('overview');
   const [editStatus, setEditStatus] = useState<BriefStatus>(brief.status);
   const [editNotes, setEditNotes] = useState<string>(brief.designerNotes || '');
@@ -114,10 +110,10 @@ export const Project360Modal: React.FC<Project360ModalProps> = ({
     brief.activityLog || [
       {
         id: `log-init`,
-        timestamp: new Date(brief.createdAt).toLocaleString('fr-FR'),
+        timestamp: formatDate(brief.createdAt),
         user: brief.clientName,
         userRole: 'client',
-        action: 'Brief créé et soumis sur Hadara Studio'
+        action: t('project360.initialLog')
       }
     ]
   );
@@ -126,7 +122,7 @@ export const Project360Modal: React.FC<Project360ModalProps> = ({
 
   const handleStepClick = (newStatus: BriefStatus) => {
     setEditStatus(newStatus);
-    logActivity(`Statut mis à jour vers "${WORKFLOW_STEPS.find(s => s.key === newStatus)?.label}"`);
+    logActivity(`Statut mis à jour vers "${t(`project360.workflow.${newStatus}.label`)}"`);
   };
 
   const logActivity = (actionText: string, details?: string) => {
@@ -231,18 +227,16 @@ export const Project360Modal: React.FC<Project360ModalProps> = ({
   };
 
   const handleCopyWhatsAppQuote = () => {
-    const formattedQuote = `🟢 *HADARA DESIGN & GRAPHISME* — Devis Projet
-------------------------------------------
-📋 *Projet :* ${brief.mainTitle}
-👤 *Client :* ${brief.clientName} (${brief.organization || 'Particulier'})
-📐 *Format :* ${brief.projectType.toUpperCase()} — ${brief.technicalFormat}
-💰 *Montant Global :* ${brief.quotedPriceFCFA ? brief.quotedPriceFCFA.toLocaleString('fr-FR') : 'Sur devis'} FCFA
-💳 *Acompte 50% à la commande :* ${brief.quotedPriceFCFA ? (brief.quotedPriceFCFA / 2).toLocaleString('fr-FR') : 'Sur devis'} FCFA
-
-📲 *Mode de Paiement :* Wave / Orange Money au +221 77 623 27 41
-📅 *Livraison Estimée :* ${brief.desiredDeliveryDate}
-
-Merci pour votre confiance !`;
+    const formattedQuote = t('project360.whatsappTemplate', {
+      title: brief.mainTitle,
+      client: brief.clientName,
+      org: brief.organization || t('project360.individual'),
+      type: brief.projectType.toUpperCase(),
+      format: brief.technicalFormat,
+      total: brief.quotedPriceFCFA ? formatCurrency(brief.quotedPriceFCFA) : t('project360.onQuote'),
+      deposit: brief.quotedPriceFCFA ? formatCurrency(brief.quotedPriceFCFA / 2) : t('project360.onQuote'),
+      date: brief.desiredDeliveryDate,
+    });
 
     navigator.clipboard.writeText(formattedQuote);
     setCopiedQuote(true);
@@ -261,7 +255,7 @@ Merci pour votre confiance !`;
                 {brief.id}
               </span>
               <span className="px-3 py-0.5 rounded-full bg-slate-800 border border-slate-700 text-slate-300 text-[11px] font-bold uppercase tracking-wider">
-                Rôle : {userRole.toUpperCase()}
+                {t('project360.roleBadge', { role: userRole.toUpperCase() })}
               </span>
             </div>
             <h2 className="text-xl sm:text-2xl font-serif font-bold text-slate-100 flex items-center gap-2">
@@ -308,9 +302,9 @@ Merci pour votre confiance !`;
                   </div>
                     <div className={`mt-3 text-center`}>
                     <p className={`text-[10px] font-bold uppercase tracking-wider ${isCurrent ? 'text-amber-400' : isPassed ? 'text-slate-300' : 'text-slate-500'}`}>
-                      {step.label}
+                      {t(`project360.workflow.${step.key}.label`)}
                     </p>
-                    <p className={`text-[9px] mt-0.5 ${isCurrent ? 'text-slate-300' : 'text-slate-600'}`}>{step.desc}</p>
+                    <p className={`text-[9px] mt-0.5 ${isCurrent ? 'text-slate-300' : 'text-slate-600'}`}>{t(`project360.workflow.${step.key}.desc`)}</p>
                   </div>
                 </div> );
             })}
@@ -320,10 +314,10 @@ Merci pour votre confiance !`;
         {/* Tabs Bar */}
         <div className="flex items-center space-x-2 px-6 bg-slate-900 border-b border-slate-800 pt-3">
           {[
-            { id: 'overview', label: 'Vue d’ensemble & Brief', icon: FileText },
-            { id: 'versions', label: `Livrables & Versions (${versions.length})`, icon: Layers },
-            { id: 'quality', label: `Checklist Qualité (${checklist.filter(c => c.completed).length}/${checklist.length})`, icon: CheckSquare },
-            { id: 'activity', label: `Historique & Notes (${activityLogs.length})`, icon: History },
+            { id: 'overview', label: t('project360.tabs.overview'), icon: FileText },
+            { id: 'versions', label: t('project360.tabs.versions', { count: versions.length }), icon: Layers },
+            { id: 'quality', label: t('project360.tabs.quality', { done: checklist.filter(c => c.completed).length, total: checklist.length }), icon: CheckSquare },
+            { id: 'activity', label: t('project360.tabs.activity', { count: activityLogs.length }), icon: History },
           ].map((tab) => (
             <button
               key={tab.id}
@@ -353,15 +347,15 @@ Merci pour votre confiance !`;
                 {/* Client Info Block */}
                 <div className="p-5 rounded-2xl bg-slate-950 border border-slate-800 space-y-3">
                   <h3 className="text-xs font-serif font-bold uppercase tracking-wider text-slate-400 flex items-center gap-2">
-                    <User className="w-4 h-4 text-amber-400" /> Information Client & Contact
+                    <User className="w-4 h-4 text-amber-400" /> {t('project360.clientInfoTitle')}
                   </h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                     <div>
-                      <p className="text-slate-400">Client / Organisation</p>
+                      <p className="text-slate-400">{t('project360.clientOrg')}</p>
                       <p className="font-bold text-slate-100 text-sm">{brief.clientName} ({brief.organization || 'N/A'})</p>
                     </div>
                     <div>
-                      <p className="text-slate-400">WhatsApp / Téléphone</p>
+                      <p className="text-slate-400">{t('project360.whatsappPhone')}</p>
                       <a
                         href={`https://wa.me/${brief.whatsapp.replace(/[^0-9]/g, '')}`}
                         target="_blank"
@@ -373,11 +367,11 @@ Merci pour votre confiance !`;
                       </a>
                     </div>
                     <div>
-                      <p className="text-slate-400">Email</p>
+                      <p className="text-slate-400">{t('project360.email')}</p>
                       <p className="font-bold text-slate-200">{brief.email || 'N/A'}</p>
                     </div>
                     <div>
-                      <p className="text-slate-400">Ville / Pays</p>
+                      <p className="text-slate-400">{t('project360.cityCountry')}</p>
                       <p className="font-bold text-slate-200">{brief.cityCountry}</p>
                     </div>
                   </div>
@@ -386,12 +380,12 @@ Merci pour votre confiance !`;
                 {/* Project Specs */}
                 <div className="p-5 rounded-2xl bg-slate-950 border border-slate-800 space-y-4">
                   <h3 className="text-xs font-serif font-bold uppercase tracking-wider text-slate-400 flex items-center gap-2">
-                    <Tag className="w-4 h-4 text-amber-400" /> Contenu & Style du Visuel
+                    <Tag className="w-4 h-4 text-amber-400" /> {t('project360.specsTitle')}
                   </h3>
                   
                   <div className="space-y-3 text-xs">
                     <div>
-                      <p className="text-slate-400 font-semibold mb-1">Texte Intégral du Visuel :</p>
+                      <p className="text-slate-400 font-semibold mb-1">{t('project360.fullText')}</p>
                       <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-200 whitespace-pre-wrap font-sans leading-relaxed">
                         {brief.fullTextContent || brief.contextDescription}
                       </div>
@@ -399,12 +393,12 @@ Merci pour votre confiance !`;
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
                       <div>
-                        <p className="text-slate-400">Couleurs Souhaitées :</p>
-                        <p className="font-semibold text-emerald-400 mt-0.5">{brief.preferredColors || 'Non spécifié'}</p>
+                        <p className="text-slate-400">{t('project360.preferredColors')}</p>
+                        <p className="font-semibold text-emerald-400 mt-0.5">{brief.preferredColors || t('project360.notSpecified')}</p>
                       </div>
                       <div>
-                        <p className="text-slate-400">Couleurs à Éviter :</p>
-                        <p className="font-semibold text-rose-400 mt-0.5">{brief.avoidColors || 'Aucune'}</p>
+                        <p className="text-slate-400">{t('project360.avoidColors')}</p>
+                        <p className="font-semibold text-rose-400 mt-0.5">{brief.avoidColors || t('project360.none')}</p>
                       </div>
                     </div>
                   </div>
@@ -417,25 +411,25 @@ Merci pour votre confiance !`;
                 {/* Quotation Box */}
                 <div className="p-5 rounded-2xl bg-slate-950 border border-amber-500/30 space-y-4">
                   <h3 className="text-xs font-serif font-bold uppercase tracking-wider text-amber-400 flex items-center gap-2">
-                    <DollarSign className="w-4 h-4 text-amber-400" /> Tarification & Acompte
+                    <DollarSign className="w-4 h-4 text-amber-400" /> {t('project360.pricingTitle')}
                   </h3>
 
                   <div className="space-y-3">
                   <div>
-                    <p className="text-[10px] font-bold uppercase text-slate-500 mb-1">Prix Devisé</p>
+                    <p className="text-[10px] font-bold uppercase text-slate-500 mb-1">{t('project360.quotedPrice')}</p>
                     <div className="w-full bg-slate-950/50 border border-slate-800 rounded-xl px-4 py-3 text-emerald-400 font-mono font-bold">
-                      {editPrice ? `${editPrice.toLocaleString('fr-FR')} FCFA` : 'Non devisé'}
+                      {editPrice ? formatCurrency(editPrice) : t('project360.notQuoted')}
                     </div>
                   </div>
 
                     <div className="p-3 rounded-xl bg-slate-900/80 border border-slate-800 text-xs space-y-1">
                       <div className="flex justify-between text-slate-400">
-                        <span>Acompte 50% requis :</span>
-                        <span className="font-bold text-emerald-400">{(editPrice / 2).toLocaleString('fr-FR')} FCFA</span>
+                        <span>{t('project360.depositRequired')}</span>
+                        <span className="font-bold text-emerald-400">{formatCurrency(editPrice / 2)}</span>
                       </div>
                       <div className="flex justify-between text-slate-400">
-                        <span>Solde à la livraison :</span>
-                        <span className="font-bold text-slate-200">{(editPrice / 2).toLocaleString('fr-FR')} FCFA</span>
+                        <span>{t('project360.balanceOnDelivery')}</span>
+                        <span className="font-bold text-slate-200">{formatCurrency(editPrice / 2)}</span>
                       </div>
                     </div>
 
@@ -444,7 +438,7 @@ Merci pour votre confiance !`;
                       className="w-full py-2.5 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 text-xs font-bold transition-all flex items-center justify-center space-x-2"
                     >
                       {copiedQuote ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
-                      <span>{copiedQuote ? 'Devis copié pour WhatsApp !' : 'Copier le Devis WhatsApp'}</span>
+                      <span>{copiedQuote ? t('project360.copiedQuote') : t('project360.copyQuote')}</span>
                     </button>
                   </div>
                 </div>
@@ -452,10 +446,10 @@ Merci pour votre confiance !`;
                 {/* Designer Notes */}
                 <div className="p-5 rounded-2xl bg-slate-950 border border-slate-800 space-y-3">
                   <h3 className="text-xs font-serif font-bold uppercase tracking-wider text-slate-400 flex items-center gap-2">
-                  <CheckSquare className="w-4 h-4 text-amber-400" /> Notes du Designer
+                  <CheckSquare className="w-4 h-4 text-amber-400" /> {t('project360.designerNotes')}
                 </h3>
                 <div className="w-full bg-slate-950/50 border border-slate-800 rounded-xl px-4 py-3 text-slate-300 text-xs min-h-[100px]">
-                  {editNotes || <span className="text-slate-600 italic">Aucune note.</span>}
+                  {editNotes || <span className="text-slate-600 italic">{t('project360.noNotes')}</span>}
                 </div>
                 </div>
 
@@ -474,7 +468,7 @@ Merci pour votre confiance !`;
                 {versions.length === 0 ? (
                   <div className="p-8 rounded-2xl bg-slate-950 border border-slate-800 text-center space-y-2">
                     <FileCheck className="w-8 h-8 text-slate-600 mx-auto" />
-                    <p className="text-xs text-slate-400">Aucune version livrable publiée pour ce projet pour le moment.</p>
+                    <p className="text-xs text-slate-400">{t('project360.noVersions')}</p>
                   </div>
                 ) : (
                   versions.map((ver) => (
@@ -486,7 +480,7 @@ Merci pour votre confiance !`;
                           </span>
                           <span className="text-sm font-bold text-slate-100">{ver.title}</span>
                         </div>
-                        <p className="text-[11px] text-slate-400">Publié le {ver.createdAt}</p>
+                        <p className="text-[11px] text-slate-400">{t('project360.publishedOn', { date: ver.createdAt })}</p>
                       </div>
 
                       <div className="flex items-center space-x-3 w-full sm:w-auto shrink-0">
@@ -497,7 +491,7 @@ Merci pour votre confiance !`;
                           className="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold flex items-center space-x-1.5"
                         >
                           <ExternalLink className="w-3.5 h-3.5" />
-                          <span>Voir le Fichier</span>
+                          <span>{t('project360.viewFile')}</span>
                         </a>
 
                         <span
@@ -520,12 +514,12 @@ Merci pour votre confiance !`;
                 <div className="flex items-center justify-between">
                   <div>
                     <h3 className="text-sm font-bold text-slate-100 flex items-center gap-2">
-                      <ShieldCheck className="w-4 h-4 text-emerald-400" /> Control Quality Pre-Delivery Checklist
+                      <ShieldCheck className="w-4 h-4 text-emerald-400" /> {t('project360.checklistTitle')}
                     </h3>
-                    <p className="text-xs text-slate-400">Assurez la perfection visuelle et technique avant d’expédier la version HD au client.</p>
+                    <p className="text-xs text-slate-400">{t('project360.checklistSubtitle')}</p>
                   </div>
                   <span className="text-xs font-mono font-bold px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400">
-                    {checklist.filter((c) => c.completed).length} / {checklist.length} Validés
+                    {t('project360.validatedCount', { done: checklist.filter((c) => c.completed).length, total: checklist.length })}
                   </span>
                 </div>
 
@@ -557,12 +551,12 @@ Merci pour votre confiance !`;
               {/* Left Column: Comments Feed */}
               <div className="space-y-4">
                 <h3 className="text-xs font-serif font-bold uppercase tracking-wider text-slate-400 flex items-center gap-2 mb-4">
-                  <MessageSquare className="w-4 h-4 text-amber-400" /> Discussion & Notes de Révision
+                  <MessageSquare className="w-4 h-4 text-amber-400" /> {t('project360.commentsTitle')}
                 </h3>
 
                 <div className="space-y-3 max-h-80 overflow-y-auto pr-1">
                   {comments.length === 0 ? (
-                    <p className="text-xs text-slate-500 italic p-4 text-center">Aucun commentaire rédigé.</p>
+                    <p className="text-xs text-slate-500 italic p-4 text-center">{t('project360.noComments')}</p>
                   ) : (
                     comments.map((c) => (
                       <div key={c.id} className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
@@ -580,7 +574,7 @@ Merci pour votre confiance !`;
               {/* Right Column: Audit Trail */}
               <div className="space-y-4">
                 <h3 className="text-xs font-serif font-bold uppercase tracking-wider text-slate-400 flex items-center gap-2">
-                  <History className="w-4 h-4 text-amber-400" /> Journal d'Activité & Traçabilité
+                  <History className="w-4 h-4 text-amber-400" /> {t('project360.activityTitle')}
                 </h3>
 
                 <div className="space-y-3 max-h-80 overflow-y-auto pr-1">
@@ -608,14 +602,14 @@ Merci pour votre confiance !`;
             className="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition-all flex items-center justify-center space-x-2"
           >
             <Printer className="w-4 h-4 text-amber-400" />
-            <span>Imprimer la Fiche PDF</span>
+            <span>{t('project360.printPdf')}</span>
           </button>
           <div className="flex items-center space-x-3 w-full sm:w-auto">
             <button
               onClick={onClose}
               className="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-amber-400 text-slate-900 font-bold hover:bg-amber-300 transition-colors"
             >
-              Fermer
+              {t('common:actions.close')}
             </button>
           </div>
         </div>

@@ -4,6 +4,8 @@ import logging
 import time
 from typing import Any, Callable
 
+from django.utils.translation import gettext as _
+
 from hadara_ai.tools.context import (
     ToolContext,
     ToolPermission,
@@ -67,7 +69,7 @@ class ToolRegistry:
 
     def get_definition(self, name: str) -> ToolDefinition:
         if name not in self._definitions:
-            raise ToolRegistryError(f"Outil inconnu: {name}")
+            raise ToolRegistryError(_("Outil inconnu: %(name)s") % {"name": name})
         return self._definitions[name]
 
     def is_registered(self, name: str) -> bool:
@@ -99,7 +101,7 @@ class ToolRegistry:
         if tool_name not in self._definitions:
             return ToolResult(
                 success=False,
-                error=f"Outil inconnu: {tool_name}",
+                error=_("Outil inconnu: %(tool)s") % {"tool": tool_name},
                 tool_name=tool_name,
             )
 
@@ -109,7 +111,7 @@ class ToolRegistry:
         if not definition.enabled:
             return ToolResult(
                 success=False,
-                error=f"Outil désactivé: {tool_name}",
+                error=_("Outil désactivé: %(tool)s") % {"tool": tool_name},
                 tool_name=tool_name,
             )
 
@@ -118,7 +120,10 @@ class ToolRegistry:
         if ROLE_HIERARCHY.get(context.role, 0) < ROLE_HIERARCHY.get(allowed_role, 0):
             return ToolResult(
                 success=False,
-                error=f"Rôle insuffisant: {context.role.value} < {allowed_role.value} requis",
+                error=_("Rôle insuffisant: %(actual)s < %(required)s requis") % {
+                    "actual": context.role.value,
+                    "required": allowed_role.value,
+                },
                 tool_name=tool_name,
             )
 
@@ -126,7 +131,7 @@ class ToolRegistry:
         if definition.permission in (ToolPermission.WRITE, ToolPermission.CRITICAL):
             return ToolResult(
                 success=False,
-                error=f"Action nécessitant confirmation humaine: {tool_name}",
+                error=_("Action nécessitant confirmation humaine: %(tool)s") % {"tool": tool_name},
                 tool_name=tool_name,
             )
 
@@ -136,7 +141,7 @@ class ToolRegistry:
         if missing:
             return ToolResult(
                 success=False,
-                error=f"Arguments manquants: {', '.join(missing)}",
+                error=_("Arguments manquants: %(args)s") % {"args": ", ".join(missing)},
                 tool_name=tool_name,
             )
 
@@ -156,7 +161,7 @@ class ToolRegistry:
             logger.error(f"Erreur exécution {tool_name}: {e}")
             return ToolResult(
                 success=False,
-                error=f"Erreur d'exécution: {str(e)}",
+                error=_("Erreur d'exécution: %(error)s") % {"error": str(e)},
                 tool_name=tool_name,
                 execution_ms=elapsed,
             )

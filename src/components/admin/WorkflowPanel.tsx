@@ -1,10 +1,12 @@
 import React, { useState, useCallback } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
-  Zap, RefreshCw, ChevronDown, ChevronUp, Check, AlertTriangle,
+  Zap, RefreshCw, ChevronDown, ChevronUp, AlertTriangle,
   Clock, Brain, DollarSign, Palette, MessageSquare, Loader2, RotateCcw,
 } from 'lucide-react';
 import { WorkflowResult, WorkflowStatus, WorkflowStep } from '../../types';
 import API_BASE from '../../config';
+import { formatDate } from '../../i18n';
 
 const STEP_ICONS: Record<string, React.FC<{ className?: string }>> = {
   analyst: Brain,
@@ -49,6 +51,7 @@ export const WorkflowPanel: React.FC<WorkflowPanelProps> = ({
   result,
   onResultSaved,
 }) => {
+  const { t } = useTranslation('billing');
   const [status, setStatus] = useState<WorkflowStatus>(result ? 'completed' : 'idle');
   const [error, setError] = useState<string | null>(null);
   const [data, setData] = useState<WorkflowResult | null>(result || null);
@@ -58,7 +61,7 @@ export const WorkflowPanel: React.FC<WorkflowPanelProps> = ({
     setStatus('running');
     setError(null);
     const token = sessionStorage.getItem('hadara_admin_token');
-    if (!token) { setError('Token manquant'); setStatus('failed'); return; }
+    if (!token) { setError(t('ai.missingToken')); setStatus('failed'); return; }
 
     try {
       const res = await fetch(`${API_BASE}/api/ai/v1/briefs/${briefId}/workflow/`, {
@@ -68,17 +71,17 @@ export const WorkflowPanel: React.FC<WorkflowPanelProps> = ({
       });
       if (!res.ok) {
         const body = await res.json().catch(() => ({}));
-        throw new Error(body.error || `Erreur ${res.status}`);
+        throw new Error(body.error || t('ai.httpError', { status: res.status }));
       }
       const resultData: WorkflowResult = await res.json();
       setData(resultData);
       setStatus(resultData.overall_status as WorkflowStatus);
       onResultSaved(resultData);
     } catch (err: any) {
-      setError(err.message || 'Erreur inconnue');
+      setError(err.message || t('ai.unknownError'));
       setStatus('failed');
     }
-  }, [briefId, onResultSaved]);
+  }, [briefId, onResultSaved, t]);
 
   const completedSteps = data?.steps.filter(s => s.status === 'completed').length || 0;
   const totalSteps = data?.steps.length || 4;
@@ -95,9 +98,9 @@ export const WorkflowPanel: React.FC<WorkflowPanelProps> = ({
               <Zap className="w-5 h-5 text-amber-400" />
             </div>
             <div>
-              <h4 className="font-bold text-sm text-slate-100">Hadara AI — Workflow Complet</h4>
+              <h4 className="font-bold text-sm text-slate-100">{t('ai.workflow.title')}</h4>
               <p className="text-[11px] text-slate-400 mt-0.5">
-                Exécute les 4 agents en séquence automatique
+                {t('ai.workflow.subtitle')}
               </p>
             </div>
           </div>
@@ -106,16 +109,16 @@ export const WorkflowPanel: React.FC<WorkflowPanelProps> = ({
             className="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-white font-bold text-xs shadow-lg hover:brightness-110 flex items-center space-x-2 transition-all"
           >
             <Zap className="w-3.5 h-3.5" />
-            <span>Lancer le workflow</span>
+            <span>{t('ai.workflow.runBtn')}</span>
           </button>
         </div>
 
         <div className="mt-4 flex items-center space-x-3 text-[11px] text-slate-500">
-          <span>4 étapes</span>
+          <span>{t('ai.workflow.metaSteps')}</span>
           <span>·</span>
-          <span>~30s estimées</span>
+          <span>{t('ai.workflow.metaDuration')}</span>
           <span>·</span>
-          <span>Analyst → Pricing → Creative → Communication</span>
+          <span>{t('ai.workflow.metaChain')}</span>
         </div>
       </div>
     );
@@ -130,8 +133,8 @@ export const WorkflowPanel: React.FC<WorkflowPanelProps> = ({
             <Loader2 className="w-5 h-5 text-amber-400 animate-spin" />
           </div>
           <div>
-            <h4 className="font-bold text-sm text-slate-100">Workflow en cours...</h4>
-            <p className="text-[11px] text-slate-400 mt-0.5">{completedSteps}/{totalSteps} étapes complétées</p>
+            <h4 className="font-bold text-sm text-slate-100">{t('ai.workflow.runningTitle')}</h4>
+            <p className="text-[11px] text-slate-400 mt-0.5">{t('ai.workflow.stepsCompleted', { completed: completedSteps, total: totalSteps })}</p>
           </div>
         </div>
 
@@ -149,9 +152,9 @@ export const WorkflowPanel: React.FC<WorkflowPanelProps> = ({
             return (
               <div key={step} className={`p-2 rounded-lg bg-slate-900 border ${STATUS_STYLE[stepData?.status || 'pending']} text-center`}>
                 <Icon className="w-4 h-4 mx-auto text-slate-500 mb-1" />
-                <span className="text-[9px] text-slate-500">{STEP_LABELS[step]}</span>
+                <span className="text-[9px] text-slate-500">{t(`ai.workflow.steps.${step}`, { defaultValue: STEP_LABELS[step] })}</span>
                 {stepData?.status === 'retrying' && (
-                  <span className="text-[8px] text-amber-400 block mt-0.5">Retry</span>
+                  <span className="text-[8px] text-amber-400 block mt-0.5">{t('ai.workflow.retryBadge')}</span>
                 )}
               </div>
             );
@@ -171,12 +174,12 @@ export const WorkflowPanel: React.FC<WorkflowPanelProps> = ({
               <AlertTriangle className="w-5 h-5 text-red-400" />
             </div>
             <div>
-              <h4 className="font-bold text-sm text-slate-100">Workflow échoué</h4>
+              <h4 className="font-bold text-sm text-slate-100">{t('ai.workflow.failedTitle')}</h4>
               <p className="text-[11px] text-red-400 mt-0.5">{error}</p>
             </div>
           </div>
           <button onClick={handleRun} className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs flex items-center space-x-2">
-            <RefreshCw className="w-3.5 h-3.5" /><span>Réessayer</span>
+            <RefreshCw className="w-3.5 h-3.5" /><span>{t('ai.retry')}</span>
           </button>
         </div>
       </div>
@@ -198,14 +201,14 @@ export const WorkflowPanel: React.FC<WorkflowPanelProps> = ({
             <Zap className={`w-5 h-5 ${isComplete ? 'text-emerald-400' : isPartial ? 'text-amber-400' : 'text-red-400'}`} />
           </div>
           <div>
-            <h4 className="font-bold text-sm text-slate-100">Hadara AI — Workflow Complet</h4>
+            <h4 className="font-bold text-sm text-slate-100">{t('ai.workflow.title')}</h4>
             <div className="flex items-center space-x-2 mt-1">
               <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${
                 isComplete ? 'bg-emerald-900/40 text-emerald-400 border-emerald-800/50'
                 : isPartial ? 'bg-amber-900/40 text-amber-400 border-amber-800/50'
                 : 'bg-red-900/40 text-red-400 border-red-800/50'
               }`}>
-                {isComplete ? 'Complété' : isPartial ? 'Partiel' : 'Échoué'}
+                {isComplete ? t('ai.workflow.completed') : isPartial ? t('ai.workflow.partial') : t('ai.workflow.failed')}
               </span>
               <span className="text-[11px] text-slate-400">
                 {completedSteps}/{totalSteps} · {(data.total_duration_ms / 1000).toFixed(1)}s
@@ -217,7 +220,7 @@ export const WorkflowPanel: React.FC<WorkflowPanelProps> = ({
               )}
               {data.retry_count > 0 && (
                 <span className="text-[10px] text-amber-400">
-                  <RotateCcw className="w-2.5 h-2.5 inline" /> {data.retry_count} retry
+                  <RotateCcw className="w-2.5 h-2.5 inline" /> {t('ai.workflow.retries', { count: data.retry_count })}
                 </span>
               )}
             </div>
@@ -238,15 +241,15 @@ export const WorkflowPanel: React.FC<WorkflowPanelProps> = ({
 
           {/* Timestamps */}
           <div className="flex items-center justify-between text-[10px] text-slate-500 pt-2 border-t border-slate-800/50">
-            <span>Début: {data.started_at ? new Date(data.started_at).toLocaleTimeString('fr-FR') : '—'}</span>
-            <span>Fin: {data.completed_at ? new Date(data.completed_at).toLocaleTimeString('fr-FR') : '—'}</span>
+            <span>{t('ai.workflow.startedAt', { time: data.started_at ? formatDate(data.started_at, { hour: '2-digit', minute: '2-digit', second: '2-digit' }) : '—' })}</span>
+            <span>{t('ai.workflow.endedAt', { time: data.completed_at ? formatDate(data.completed_at, { hour: '2-digit', minute: '2-digit', second: '2-digit' }) : '—' })}</span>
           </div>
 
           {/* Refresh */}
           <div className="flex justify-end pt-1">
             <button onClick={handleRun} className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs flex items-center space-x-2 transition-all">
               <RefreshCw className="w-3.5 h-3.5" />
-              <span>Relancer le workflow</span>
+              <span>{t('ai.workflow.relaunch')}</span>
             </button>
           </div>
         </div>
@@ -259,8 +262,9 @@ export const WorkflowPanel: React.FC<WorkflowPanelProps> = ({
 // ─── Step Row ─────────────────────────────────────────────────────────────────
 
 const WorkflowStepRow: React.FC<{ step: WorkflowStep; isLast: boolean }> = ({ step, isLast }) => {
+  const { t } = useTranslation('billing');
   const Icon = STEP_ICONS[step.step_name] || Brain;
-  const label = STEP_LABELS[step.step_name] || step.step_name;
+  const label = STEP_LABELS[step.step_name] ? t(`ai.workflow.steps.${step.step_name}`) : step.step_name;
 
   const dotColor = STATUS_DOT[step.status] || 'bg-slate-500';
   const borderColor = STATUS_STYLE[step.status] || 'border-slate-700/50';
@@ -280,7 +284,7 @@ const WorkflowStepRow: React.FC<{ step: WorkflowStep; isLast: boolean }> = ({ st
             <Icon className={`w-3.5 h-3.5 ${step.status === 'completed' ? 'text-emerald-400' : step.status === 'failed' ? 'text-red-400' : 'text-slate-400'}`} />
             <span className="text-[11px] font-bold text-slate-200">{label}</span>
             {step.status === 'retrying' && (
-              <span className="text-[9px] text-amber-400 bg-amber-900/30 px-1.5 py-0.5 rounded border border-amber-800/50">Retry</span>
+              <span className="text-[9px] text-amber-400 bg-amber-900/30 px-1.5 py-0.5 rounded border border-amber-800/50">{t('ai.workflow.retrying')}</span>
             )}
           </div>
           <div className="flex items-center space-x-3 text-[10px]">

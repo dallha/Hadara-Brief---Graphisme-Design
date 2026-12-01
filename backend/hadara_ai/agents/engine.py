@@ -6,6 +6,8 @@ import time
 from dataclasses import dataclass, field
 from typing import Any
 
+from django.utils.translation import gettext as _
+
 from hadara_ai.agents.routing import ModelRouter, ModelRouterError
 from hadara_ai.providers.base import AIResponse
 from hadara_ai.providers.registry import ProviderRegistry
@@ -117,7 +119,7 @@ class AgentEngine:
 
         # 1. Vérifier que l'agent est actif
         if not agent.is_active:
-            result.error = f"Agent désactivé: {agent.slug}"
+            result.error = _("Agent désactivé: %(slug)s") % {"slug": agent.slug}
             result.stopped_reason = "error"
             return result
 
@@ -138,7 +140,7 @@ class AgentEngine:
         try:
             prompt_data = self._render_prompt(agent, user_message)
         except Exception as e:
-            result.error = f"Erreur prompt: {str(e)}"
+            result.error = _("Erreur prompt: %(error)s") % {"error": str(e)}
             result.stopped_reason = "error"
             return result
 
@@ -161,17 +163,17 @@ class AgentEngine:
             elapsed = time.monotonic() - start
             if elapsed > agent.max_execution_time_s:
                 result.stopped_reason = "timeout"
-                result.error = f"Timeout après {int(elapsed)}s"
+                result.error = _("Timeout après %(seconds)ss") % {"seconds": int(elapsed)}
                 break
 
             if tool_calls_count >= agent.max_tool_calls:
                 result.stopped_reason = "max_tool_calls"
-                result.error = f"Limite de tool calls atteinte: {agent.max_tool_calls}"
+                result.error = _("Limite de tool calls atteinte: %(limit)s") % {"limit": agent.max_tool_calls}
                 break
 
             if total_cost > float(agent.max_cost_usd):
                 result.stopped_reason = "max_cost"
-                result.error = f"Limite de coût atteinte: ${total_cost:.4f}"
+                result.error = _("Limite de coût atteinte: $%(cost).4f") % {"cost": total_cost}
                 break
 
             # AI call
@@ -189,7 +191,7 @@ class AgentEngine:
                 )
                 result.steps.append(step)
                 result.stopped_reason = "error"
-                result.error = f"Erreur AI: {str(e)}"
+                result.error = _("Erreur AI: %(error)s") % {"error": str(e)}
                 break
 
             total_input += ai_response.input_tokens
@@ -213,7 +215,7 @@ class AgentEngine:
                 )
                 result.steps.append(step)
                 result.stopped_reason = "error"
-                result.error = "Réponse IA non-JSON valide"
+                result.error = _("Réponse IA non-JSON valide")
                 break
 
             action = parsed.get("action", "")
@@ -244,7 +246,7 @@ class AgentEngine:
                 if tool_name not in agent.tools_allowed:
                     tool_result = ToolResult(
                         success=False,
-                        error=f"Outil non autorisé: {tool_name}",
+                        error=_("Outil non autorisé: %(tool)s") % {"tool": tool_name},
                         tool_name=tool_name,
                     )
                 else:
@@ -301,7 +303,7 @@ class AgentEngine:
 
         else:
             result.stopped_reason = "max_iterations"
-            result.error = f"Limite d'itérations atteinte: {agent.max_iterations}"
+            result.error = _("Limite d'itérations atteinte: %(limit)s") % {"limit": agent.max_iterations}
 
         # Finaliser
         elapsed_ms = int((time.monotonic() - start) * 1000)

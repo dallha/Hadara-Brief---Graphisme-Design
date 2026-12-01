@@ -1,4 +1,5 @@
 from django.db import models
+from django.utils.translation import gettext_lazy as _l
 
 
 class AIProvider(models.Model):
@@ -14,8 +15,8 @@ class AIProvider(models.Model):
 
     class Meta:
         ordering = ['-priority']
-        verbose_name = "Provider IA"
-        verbose_name_plural = "Providers IA"
+        verbose_name = _l("Provider IA")
+        verbose_name_plural = _l("Providers IA")
 
 
 class AIProviderConfig(models.Model):
@@ -42,5 +43,5 @@ class AIProviderConfig(models.Model):
 
     class Meta:
         unique_together = ['provider', 'model_id']
-        verbose_name = "Configuration de Provider"
-        verbose_name_plural = "Configurations de Providers"
+        verbose_name = _l("Configuration de Provider")
+        verbose_name_plural = _l("Configurations de Providers")

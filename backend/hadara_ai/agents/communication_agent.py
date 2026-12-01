@@ -10,6 +10,8 @@ import json
 import logging
 from typing import Any
 
+from django.utils.translation import gettext as _
+
 logger = logging.getLogger(__name__)
 
 COMMUNICATION_AGENT_SYSTEM_PROMPT = """Tu es le Communication Agent d'Hadara, un spécialiste en communication client pour un studio de graphisme haut de gamme ouest-africain.
@@ -120,7 +122,7 @@ def parse_communication_response(response_content: str) -> dict[str, Any]:
         parsed = json.loads(response_content)
     except json.JSONDecodeError:
         logger.error("Réponse Communication Agent non-JSON: %s", response_content[:200])
-        return _get_communication_fallback("Réponse IA non-JSON")
+        return _get_communication_fallback(_("Réponse IA non-JSON"))
 
     for field in ["type_message", "ton", "messages", "points_cles", "prochaine_action"]:
         if field not in parsed:
@@ -134,7 +136,7 @@ def _get_communication_fallback(reason: str) -> dict[str, Any]:
         "type_message": "proposition",
         "ton": "professionnel",
         "messages": {
-            "whatsapp": f"[Communication indisponible — {reason}]",
+            "whatsapp": _("[Communication indisponible — %(reason)s]") % {"reason": reason},
             "email": "",
             "sms": "",
         },

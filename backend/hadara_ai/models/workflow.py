@@ -5,18 +5,19 @@ from __future__ import annotations
 import uuid
 
 from django.db import models
+from django.utils.translation import gettext_lazy as _l
 
 
 class AIWorkflowExecution(models.Model):
     """Exécution d'un workflow Hadara AI pour un brief."""
 
     class Status(models.TextChoices):
-        PENDING = "pending", "En attente"
-        RUNNING = "running", "En cours"
-        COMPLETED = "completed", "Complété"
-        FAILED = "failed", "Échoué"
-        PARTIAL = "partial", "Partiellement complété"
-        CANCELLED = "cancelled", "Annulé"
+        PENDING = "pending", _l("En attente")
+        RUNNING = "running", _l("En cours")
+        COMPLETED = "completed", _l("Complété")
+        FAILED = "failed", _l("Échoué")
+        PARTIAL = "partial", _l("Partiellement complété")
+        CANCELLED = "cancelled", _l("Annulé")
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     brief_id = models.CharField(max_length=100, db_index=True)
@@ -59,12 +60,12 @@ class AIWorkflowStepExecution(models.Model):
     """Étape individuelle dans un workflow."""
 
     class Status(models.TextChoices):
-        PENDING = "pending", "En attente"
-        RUNNING = "running", "En cours"
-        COMPLETED = "completed", "Complété"
-        FAILED = "failed", "Échoué"
-        SKIPPED = "skipped", "Ignoré"
-        RETRYING = "retrying", "Nouvel essai"
+        PENDING = "pending", _l("En attente")
+        RUNNING = "running", _l("En cours")
+        COMPLETED = "completed", _l("Complété")
+        FAILED = "failed", _l("Échoué")
+        SKIPPED = "skipped", _l("Ignoré")
+        RETRYING = "retrying", _l("Nouvel essai")
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     workflow = models.ForeignKey(

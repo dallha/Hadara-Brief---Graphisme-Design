@@ -4,6 +4,8 @@ import json
 import logging
 from typing import Any
 
+from django.utils.translation import gettext as _
+
 logger = logging.getLogger(__name__)
 
 BRIEF_ANALYST_SYSTEM_PROMPT = """Tu es le Brief Analyst d'Hadara, un expert en analyse de briefs graphiques pour le marché ouest-africain.
@@ -110,7 +112,7 @@ def parse_brief_analyst_response(response_content: str) -> dict[str, Any]:
         parsed = json.loads(response_content)
     except json.JSONDecodeError:
         logger.error("Réponse Brief Analyst non-JSON: %s", response_content[:200])
-        return _get_fallback_response("Réponse IA non-JSON")
+        return _get_fallback_response(_("Réponse IA non-JSON"))
 
     # Valider les champs requis
     required_fields = [
@@ -137,10 +139,10 @@ def _get_fallback_response(reason: str) -> dict[str, Any]:
         "score_completude": 50,
         "complexite_percue": 5,
         "decision_recommandee": "ACCEPTER SOUS RÉSERVE",
-        "raison_decision": f"Analyse IA indisponible ({reason}). Vérification manuelle requise.",
-        "informations_manquantes": ["Vérification manuelle requise"],
+        "raison_decision": _("Analyse IA indisponible (%(reason)s). Vérification manuelle requise.") % {"reason": reason},
+        "informations_manquantes": [_("Vérification manuelle requise")],
         "questions_client": [],
-        "risques": ["Analyse de risques indisponible"],
+        "risques": [_("Analyse de risques indisponible")],
         "niveau_priorite": "Normal",
         "brouillon_whatsapp": "",
         "pricing": {
@@ -166,7 +168,7 @@ def _get_default_value(field: str) -> Any:
         "score_completude": 50,
         "complexite_percue": 5,
         "decision_recommandee": "ACCEPTER SOUS RÉSERVE",
-        "raison_decision": "Analyse incomplète",
+        "raison_decision": _("Analyse incomplète"),
         "informations_manquantes": [],
         "questions_client": [],
         "risques": [],

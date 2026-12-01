@@ -1,10 +1,12 @@
 import React, { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   BarChart3, DollarSign, Zap, Users, Clock, TrendingUp, Brain,
   DollarSign as DollarIcon, Palette, MessageSquare, RefreshCw,
 } from 'lucide-react';
 import { AnalyticsDashboard, AgentAnalytics } from '../../types';
 import API_BASE from '../../config';
+import { formatCurrency } from '../../i18n';
 
 const AGENT_COLORS: Record<string, string> = {
   brief_analyst: 'from-blue-500 to-blue-400',
@@ -21,6 +23,7 @@ const AGENT_ICONS: Record<string, React.FC<{ className?: string }>> = {
 };
 
 export const AnalyticsDashboardPanel: React.FC = () => {
+  const { t } = useTranslation('billing');
   const [data, setData] = useState<AnalyticsDashboard | null>(null);
   const [agents, setAgents] = useState<AgentAnalytics[]>([]);
   const [days, setDays] = useState(30);
@@ -56,7 +59,7 @@ export const AnalyticsDashboardPanel: React.FC = () => {
       <div className="p-5 rounded-2xl bg-gradient-to-br from-slate-950 via-slate-950 to-indigo-950/30 border border-indigo-900/50">
         <div className="flex items-center space-x-3">
           <RefreshCw className="w-5 h-5 text-indigo-400 animate-spin" />
-          <span className="text-sm text-slate-400">Chargement des analytics...</span>
+          <span className="text-sm text-slate-400">{t('analytics.loading')}</span>
         </div>
       </div>
     );
@@ -73,9 +76,9 @@ export const AnalyticsDashboardPanel: React.FC = () => {
             <BarChart3 className="w-5 h-5 text-indigo-400" />
           </div>
           <div>
-            <h4 className="font-bold text-sm text-slate-100">Hadara AI — Analytics & ROI</h4>
+            <h4 className="font-bold text-sm text-slate-100">{t('analytics.title')}</h4>
             <p className="text-[11px] text-slate-400 mt-0.5">
-              Performance des agents · Coûts · Retour sur investissement
+              {t('analytics.subtitle')}
             </p>
           </div>
         </div>
@@ -90,7 +93,7 @@ export const AnalyticsDashboardPanel: React.FC = () => {
                   : 'text-slate-500 hover:text-slate-300'
               }`}
             >
-              {d}j
+              {t('analytics.daysShort', { days: d })}
             </button>
           ))}
         </div>
@@ -102,37 +105,37 @@ export const AnalyticsDashboardPanel: React.FC = () => {
         <div className="grid grid-cols-4 gap-3">
           <KPICard
             icon={DollarSign}
-            label="Coût Total"
+            label={t('analytics.totalCost')}
             value={`$${data.total_cost_usd.toFixed(4)}`}
-            sub={`${data.total_tokens.toLocaleString()} tokens`}
+            sub={t('analytics.tokensCount', { count: data.total_tokens })}
             color="emerald"
           />
           <KPICard
             icon={Zap}
-            label="Workflows"
+            label={t('analytics.workflows')}
             value={`${data.completed_workflows}/${data.total_workflows}`}
-            sub={`${data.success_rate}% succès`}
+            sub={t('analytics.successRate', { rate: data.success_rate })}
             color="amber"
           />
           <KPICard
             icon={Users}
-            label="Briefs Analysés"
+            label={t('analytics.briefsAnalyzed')}
             value={`${data.briefs_analyzed}`}
-            sub={`${data.acceptance_rate}% acceptés`}
+            sub={t('analytics.acceptanceRate', { rate: data.acceptance_rate })}
             color="blue"
           />
           <KPICard
             icon={TrendingUp}
-            label="ROI"
+            label={t('analytics.roi')}
             value={`${data.roi_ratio}x`}
-            sub={`${data.revenue_attributed_fcfa.toLocaleString()} FCFA attribué`}
+            sub={t('analytics.revenueAttributed', { amount: formatCurrency(data.revenue_attributed_fcfa) })}
             color="violet"
           />
         </div>
 
         {/* Agent Breakdown */}
         <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-800 space-y-3">
-          <span className="text-[10px] text-slate-500 uppercase tracking-wider font-bold">Performance par Agent</span>
+          <span className="text-[10px] text-slate-500 uppercase tracking-wider font-bold">{t('analytics.agentBreakdown')}</span>
           <div className="space-y-2">
             {agents.map((a) => {
               const Icon = AGENT_ICONS[a.agent] || Brain;
@@ -147,7 +150,7 @@ export const AnalyticsDashboardPanel: React.FC = () => {
                       <span className="text-[11px] font-bold text-slate-200">{a.label}</span>
                     </div>
                     <div className="flex items-center space-x-3 text-[10px] text-slate-500">
-                      <span>{a.total_calls} appels</span>
+                      <span>{t('analytics.callsCount', { count: a.total_calls })}</span>
                       <span>${a.total_cost_usd.toFixed(4)}</span>
                       <span>{(a.avg_duration_ms / 1000).toFixed(1)}s</span>
                     </div>
@@ -169,18 +172,18 @@ export const AnalyticsDashboardPanel: React.FC = () => {
           <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-800">
             <div className="flex items-center space-x-2 mb-2">
               <DollarSign className="w-4 h-4 text-emerald-400" />
-              <span className="text-[10px] text-slate-500 uppercase font-bold">Coût par Brief</span>
+              <span className="text-[10px] text-slate-500 uppercase font-bold">{t('analytics.costPerBrief')}</span>
             </div>
             <p className="text-lg font-bold text-slate-100">${data.cost_per_brief.toFixed(6)}</p>
-            <p className="text-[10px] text-slate-500 mt-1">Moyenne sur {data.period_days} jours</p>
+            <p className="text-[10px] text-slate-500 mt-1">{t('analytics.avgPeriod', { days: data.period_days })}</p>
           </div>
           <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-800">
             <div className="flex items-center space-x-2 mb-2">
               <Clock className="w-4 h-4 text-amber-400" />
-              <span className="text-[10px] text-slate-500 uppercase font-bold">Durée Moyenne</span>
+              <span className="text-[10px] text-slate-500 uppercase font-bold">{t('analytics.avgDuration')}</span>
             </div>
             <p className="text-lg font-bold text-slate-100">{(data.avg_duration_ms / 1000).toFixed(1)}s</p>
-            <p className="text-[10px] text-slate-500 mt-1">Workflow complété</p>
+            <p className="text-[10px] text-slate-500 mt-1">{t('analytics.completedWorkflow')}</p>
           </div>
         </div>
       </div>

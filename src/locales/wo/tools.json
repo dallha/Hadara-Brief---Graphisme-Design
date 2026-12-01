@@ -1,0 +1,425 @@
+{
+  "common": {
+    "freeToolsBadge": "Jumtukaayi Hadara Studio yu amul fay",
+    "startBrief": "Tàmbali ab Brief bu xelu",
+    "createBrief": "Sos sama Brief",
+    "createBriefIntelligent": "Sos sama Brief bu xelu",
+    "startProject": "Tàmbali ab Proze",
+    "originalImage": "Nataal bi ci boppam",
+    "original": "Bu njëkk bi",
+    "waiting": "Mi ngi xaar liggéey bi",
+    "invalidImage": "Tannal nataal bu baax (JPG, PNG)."
+  },
+  "nav": {
+    "upscale": "Màggalkat HD",
+    "wordcloud": "Niirug Baat",
+    "quote": "Devis",
+    "invoice": "Faktir",
+    "colors": "Melo",
+    "mockup": "Mockup",
+    "bgRemoval": "Dindi gannaaw",
+    "compressor": "Wàññikat",
+    "watermark": "Màndarga",
+    "qrCode": "QR Code",
+    "ocr": "OCR",
+    "timer": "Waxtu"
+  },
+  "hub": {
+    "badge": "Hadara Tools Suite",
+    "titlePrefix": "Jumtukaayi",
+    "titleHighlight": "Studio yu amul fay",
+    "subtitle": "12 jumtukaay yu am doole te amul fay ngir gaawal say nataal ak say proze.",
+    "useTool": "Jëfandikoo jumtukaay bi",
+    "badges": {
+      "new": "Bu bees",
+      "popular": "Bi ñu gëna taamu"
+    },
+    "ctaTitle": "Am nga ab proze bu ñu war a jox?",
+    "ctaSubtitle": "Yónne nu sa laaj ci 5 jéego yu yomb te jot ab devis bu jëmmal.",
+    "tools": {
+      "upscale": {
+        "name": "Màggalkat HD (2x/4x)",
+        "description": "Jóge ci Upscayl — Yokk xeraayu say nataal ak say logo 2x/4x te duñu ñàkk leer."
+      },
+      "wordcloud": {
+        "name": "Niirug Baat",
+        "description": "Soppi say mbind ak say brief ci niirug baat yu rafet te jëmmal."
+      },
+      "quote": {
+        "name": "Xaymakatug Devis",
+        "description": "Xayma ci saa si njëgu sa proze ci li nga soxla."
+      },
+      "invoice": {
+        "name": "Soskatu Faktir (Yomb)",
+        "description": "Sos te génne faktir yu rafet ci PDF ci benn bës."
+      },
+      "colors": {
+        "name": "Génnekatu Melo",
+        "description": "Génne melo yi gëna fës (HEX/RGB) ci bépp nataal."
+      },
+      "mockup": {
+        "name": "Soskatu Mockups",
+        "description": "Duggal say nataali ekraŋ ci biir iPhone, MacBook walla nawigateer."
+      },
+      "bgRemoval": {
+        "name": "Dindi gannaaw ak IA",
+        "description": "Dindi gannaawu say nataal ci saa si te 100% ci sa ordinatër."
+      },
+      "compressor": {
+        "name": "Wàññikatu Diisaayu Nataal",
+        "description": "Wàññi diisaayu say nataal (JPG, PNG, WebP) te duñu ñàkk baaxaay."
+      },
+      "watermark": {
+        "name": "Yokk Màndarga (Filigrane)",
+        "description": "Aar say nataal ak sa tur, sa logo walla mbind mu jëmmal."
+      },
+      "qrCode": {
+        "name": "Soskatu QR Code",
+        "description": "Sos ay QR code yu jëmmal ak melo ak logo Hadara."
+      },
+      "ocr": {
+        "name": "Génnekatu Mbind OCR",
+        "description": "Génne mbind mi nekk ci nataal walla kayit (Araab & Farañse)."
+      },
+      "timer": {
+        "name": "Waxtuwu Faktir",
+        "description": "Natt waxtu liggéey bi te xayma xaalis bi war a fay."
+      },
+      "graphisteprint": {
+        "name": "GraphistePrint (Móolukaay)",
+        "description": "Bërëbu móolukat bu bare ay màggasin : santaane QR, njëg ci internet, topp ak yëgal WhatsApp."
+      }
+    }
+  },
+  "bgRemoval": {
+    "titlePrefix": "Dindi Gannaawu Nataal",
+    "titleHighlight": "ak IA bu amul fay",
+    "subtitle": "Dindi gannaawu bépp nataal ci saa si ci sa nawigateer. 100% sutura, kenn du yónne benn nataal ci sunu serwëer yi.",
+    "dropzoneTitle": "Bësal walla rëbbal nataal fii",
+    "dropzoneFormats": "Yi ñu nangu: JPG, PNG",
+    "invalidDrop": "Duggalal nataal bu baax.",
+    "processingError": "Am na njumte ci liggéey bi. Jéemaatal.",
+    "result": "Njeexital",
+    "processing": "Liggéeyu IA mi ngi dox ci sa biir...",
+    "actionBtn": "Dindi gannaaw gi ak IA",
+    "ctaTitle": "Soxla nga nataal bu rafet ak lii?",
+    "ctaSubtitle": "Léegi bi nga dindee gannaaw gi, jëfandikoo ko ci afis, logo walla reseau sosiyo. Jox ko Hadara Studio ngir mu gëna rafet."
+  },
+  "qrCode": {
+    "titlePrefix": "Soskatu",
+    "titleHighlight": "QR Code",
+    "subtitle": "Sos ay QR Code yu rafet te man a soppi ngir say jumtukaayi jokkoo.",
+    "urlLabel": "Lëkkalekaay web walla mbind",
+    "urlPlaceholder": "https://sa-sit.com",
+    "colorTheme": "Melokaanu melo yi",
+    "colors": {
+      "classic": "Klasik",
+      "gold": "Wurus Hadara",
+      "night": "Bëlo Guddi",
+      "emerald": "Emerod"
+    },
+    "advancedOptions": "Tannéef yu xóot",
+    "includeLogo": "Duggal logo Hadara ci digg bi",
+    "downloadPng": "Yebbi (PNG)",
+    "ctaTitle": "Soxla nga kartuw visite ak QR Code bii?",
+    "ctaSubtitle": "QR Code baax na, waaye ci kayit bu rafet la gëna neex. Bayyil Hadara Studio sos say kart, fliyër walla afis."
+  },
+  "ocr": {
+    "titlePrefix": "Génnekatu",
+    "titleHighlight": "Mbind (OCR)",
+    "subtitle": "Jëlal mbind mi nekk ci bépp nataal ndax Xel-mu-ñu-defar (IA). 100% sutura, kenn du yónne dara ci internet.",
+    "dropzoneTitle": "Bësal walla rëbbal nataal fii",
+    "dropzoneFormats": "Yi ñu nangu: JPG, PNG",
+    "analyzing": "Mi ngi seet...",
+    "preparing": "Mi ngi waajal...",
+    "readError": "Am na njumte ci jàng mbind mi.",
+    "aiError": "Njumte ci jubbanti ak IA.",
+    "aiNetworkError": "Manul jokkoo ak serwëeru IA bi.",
+    "extractedText": "Mbind mi ñu génne",
+    "aiCorrectTitle": "Jubbanti njumte yi ak IA",
+    "correcting": "Mi ngi jubbanti...",
+    "aiCorrect": "Jubbanti IA",
+    "copiedBang": "Duppi nañu ko!",
+    "extractBtn": "Génne mbind mi",
+    "ctaTitle": "Am nga mbind ngir sos lu bees?",
+    "ctaSubtitle": "Léegi bi nga jëlee mbind mi, lu tax doo ko jëfandikoo ci nataal bu bees? Jox ko Hadara Studio."
+  },
+  "invoice": {
+    "titlePrefix": "Soskatu",
+    "titleHighlight": "Faktir",
+    "subtitle": "Sos ay faktir yu rafet ci ay bës yu néew te génne ko ci PDF.",
+    "defaultItemName": "Liggéeyu sos",
+    "currencyLabel": "Xaalis bi",
+    "taxLabel": "TVA (%)",
+    "printPdf": "Móol / PDF",
+    "yourInfo": "SAY XIBAAR",
+    "companyPlaceholder": "Sa Tur walla Sa Entreprise",
+    "addressPlaceholder": "Màkkaan (Su la neexee)",
+    "phonePlaceholder": "Nimero telefon",
+    "invoiceHeading": "FAKTIR",
+    "invoiceDocTitle": "Faktir",
+    "numberLabel": "N° :",
+    "dateLabel": "Bés :",
+    "billedTo": "Faktir ngir :",
+    "clientNamePlaceholder": "Turu Kiliyaan bi",
+    "clientAddressPlaceholder": "Màkkaanu Kiliyaan bi",
+    "colDesignation": "Liggéey bi",
+    "colQty": "Lim",
+    "colUnitPrice": "Njëg benn",
+    "colUnitPriceFull": "Njëgu benn",
+    "colTotal": "Mboolem",
+    "itemPlaceholder": "Faramfacce...",
+    "addLine": "Yokk rëdd",
+    "subtotal": "Mboolem bu njëkk",
+    "vat": "TVA ({{rate}}%)",
+    "totalTtc": "MBOOLEM TTC",
+    "footerThanks": "Jërëjëf ci sa kóolute.",
+    "defaultCompany": "Sa Entreprise",
+    "defaultClient": "Turu kiliyaan bi",
+    "ctaTitle": "Sa faktir dafa ñàkk rafetaay?",
+    "ctaSubtitle": "Nataal bu rafet day joxe kóolute ci say kiliyaan. Jox Hadara Studio sos sa logo.",
+    "ctaBtn": "Sos sama Màndarga"
+  },
+  "colorExtractor": {
+    "titlePrefix": "Génnekatu",
+    "titleHighlight": "Meloy Nataal",
+    "subtitle": "Duggalal logo walla nataal ngir génne ci saa si melo yi ci gëna fës.",
+    "dropzoneTitle": "Rëbbal nataal walla bësal ngir tann",
+    "dropzoneFormats": "JPG, PNG, WebP, SVG",
+    "previewAlt": "Xool",
+    "extractedPalette": "Melo yi ñu génne ({{count}} melo)",
+    "changeImage": "Soppi nataal bi",
+    "ctaTitle": "Soxla nga màndargam marka bu rafet?",
+    "ctaSubtitle": "Melo yu dëppoo, mbind yu rafet — jox ko Hadara Studio."
+  },
+  "quoteCalculator": {
+    "titlePrefix": "Xaymakatu",
+    "titleHighlight": "Devis bu Gaaw",
+    "subtitle": "Tannal li nga soxla ngir jot ci saa si xayma ci sa proze.",
+    "step1": "1. Tannal say liggéey",
+    "fromPrice": "dale ci {{price}}",
+    "step2": "2. Tannéef ak Diir",
+    "revisionsLabel": "Jubbanti yi",
+    "revisions": {
+      "one": "1 Jubbanti ci biir (Nite)",
+      "three": "3 Jubbanti (+15%)",
+      "unlimited": "Jubbanti yu amul yem (+30%)"
+    },
+    "deliveryLabel": "Diiru joxe",
+    "delivery": {
+      "normal": "Diir bu nite (3-5 fan)",
+      "express": "Gaaw 48w (+30%)",
+      "urgent": "Jàppante 24w (+60%)"
+    },
+    "sourcesLabel": "Kayit yu njëkk (.AI, .PSD)",
+    "sourcesBtn": "Kayit yu njëkk HD (+20%)",
+    "estimateTitle": "Xayma Njëg bi",
+    "disclaimer": "Njëg li ci mujj dañu koy dëggal ci devis bu ofisiyel gannaaw brief bi.",
+    "launchBriefBtn": "Tàmbali sama Brief ak xayma bii",
+    "generateDepositBtn": "Sos Faktiru ndorte",
+    "services": {
+      "logo": "Logo & Màndarga",
+      "affiche": "Afis / Fliyër",
+      "bache": "Baas / Roll-up",
+      "carte": "Kartuw Visite",
+      "social": "Pakk Reseau Sosiyo",
+      "video": "Montaas Widewo",
+      "site": "Sit Web",
+      "charte": "Sartu Nataal bu Màtt"
+    }
+  },
+  "timer": {
+    "titlePrefix": "Waxtuwu",
+    "titleHighlight": "Faktir ci Waxtu",
+    "subtitle": "Nattal sa waxtu liggéey ci saa si te xayma xaalis bi nga war a faktir.",
+    "hourlyRateLabel": "Njëg ci Waxtu (FCFA/w)",
+    "taskPlaceholder": "Turu liggéey bi / proze bi...",
+    "defaultSessionName": "Waxtu liggéey",
+    "pause": "Taxaw",
+    "start": "Tàmbali",
+    "resetTitle": "Tàmbaliwaat",
+    "savedSessions": "Waxtu yi ñu denc ({{count}})",
+    "total": "Mboolem : {{amount}}",
+    "perHour": "{{rate}}/w",
+    "generateInvoice": "Sos faktir ak waxtu yii ({{amount}})"
+  },
+  "watermark": {
+    "titlePrefix": "Yokk",
+    "titleHighlight": "Màndarga (Filigrane)",
+    "subtitle": "Aar say nataal ak ab màndarga bu jëmmal. Yokkal sa tur walla sa sit web.",
+    "dropzoneTitle": "Rëbbal walla bësal ngir duggal",
+    "dropzoneFormats": "JPG, PNG, WebP",
+    "previewAlt": "Xool",
+    "settingsTitle": "Tannéefi màndarga bi",
+    "textLabel": "Mbind",
+    "textPlaceholder": "Sa mbind...",
+    "sizeLabel": "Dayo ({{size}}px)",
+    "opacityLabel": "Leer ({{opacity}}%)",
+    "colorLabel": "Melo",
+    "positionLabel": "Bérab",
+    "applyBtn": "Def màndarga bi",
+    "ctaTitle": "Soxla nga màndarga bu màtt?",
+    "ctaSubtitle": "Jox Hadara Studio sos sa logo ak say jumtukaayi marka."
+  },
+  "compressor": {
+    "titlePrefix": "Wàññikatu",
+    "titleHighlight": "Diisaayu Nataal",
+    "subtitle": "Wàññil diisaayu say nataal ngir web te duñu ñàkk rafetaay. Soppi ko ci JPG, PNG walla WebP.",
+    "dropzoneTitle": "Rëbbal nataal fii",
+    "dropzoneFormats": "walla bësal ngir tann — JPG, PNG, WebP",
+    "settingsTitle": "Tannéef yi",
+    "qualityLabel": "Baaxaay ({{quality}}%)",
+    "light": "Woyof",
+    "balanced": "Yamale",
+    "maxQuality": "Baaxaay bu kawe",
+    "outputFormat": "Naka lay génne",
+    "compressed": "Wàññi nañu ko",
+    "compressing": "Mi ngi wàññi...",
+    "downloadFormat": "Yebbi ({{format}})",
+    "units": {
+      "bytes": "{{value}} o",
+      "kb": "{{value}} Ko",
+      "mb": "{{value}} Mo"
+    },
+    "ctaTitle": "Sa sit soxla na nataal yu rafet?",
+    "ctaSubtitle": "Nataal HD, nataal yu ñu jubbanti — jox ko Hadara Studio.",
+    "ctaBtn": "Tàmbali ab Brief"
+  },
+  "mockup": {
+    "titlePrefix": "Soskatu",
+    "titleHighlight": "Mockups Device",
+    "subtitle": "Rafetal say nataali ekraŋ ci biir iPhone, MacBook walla nawigateer web.",
+    "dropzoneTitle": "Rëbbal nataali ekraŋ fii",
+    "dropzoneFormats": "walla bësal ngir tann — JPG, PNG, WebP",
+    "devices": {
+      "iphone": "iPhone 15 Pro",
+      "macbook": "MacBook Air",
+      "browser": "Nawigateer Web"
+    },
+    "gradients": {
+      "gold": "Wurus Hadara",
+      "night": "Bëlo Guddi",
+      "emerald": "Emerod",
+      "purple": "Wiyoole Lëndëm",
+      "neutral": "Digg-dóomu"
+    },
+    "ctaTitle": "Soxla nga wone proze bu jëmmal?",
+    "ctaSubtitle": "Nu ngi sos ay nataal yu rafet ngir say kiliyaan ak reseau sosiyo."
+  },
+  "upscale": {
+    "titlePrefix": "Rafetalkat &",
+    "titleHighlight": "Màggalkat HD (2x/4x)",
+    "subtitle": "Jóge ci Upscayl — Yokk xeraayu say nataal ak say logo ci HD te duñu ñàkk leer ci sa nawigateer.",
+    "dropzoneTitle": "Rëbbal nataal bu tuuti xeraay fii",
+    "dropzoneFormats": "walla bësal ngir tann — JPG, PNG, WebP (Logo, Nataal, Mokëpp)",
+    "scaleFactorLabel": "Dayoo màggal",
+    "scale2x": "2x HD",
+    "scale4x": "4x Ultra HD",
+    "renderModeLabel": "Naka lay mel",
+    "presets": {
+      "sharp": "Leer bu kawe (Logo)",
+      "balanced": "Yamale (Nataal)",
+      "smooth": "Nooy"
+    },
+    "sharpnessLabel": "Leeraay",
+    "resultTitle": "Njeexital bu Màgg ({{scale}}x HD)",
+    "processing": "Mi ngi rafetal leeraay HD bi...",
+    "downloadHd": "Yebbi nataal HD ({{w}}×{{h}} px)",
+    "restartTitle": "Tàmbaliwaat",
+    "ctaTitle": "Sa logo soxla na wektorisasioŋ bu rafet?",
+    "ctaSubtitle": "Jox Hadara Studio defaraat ak génne HD sa logo."
+  },
+  "wordCloud": {
+    "badge": "Hadara Visual Tools — Amul fay",
+    "titlePrefix": "Atelier",
+    "titleHighlight": "Shape Cloud",
+    "subtitle": "Niirug baat yu wektoriyel ngir móol. Wërngël, xol, biddiiw walla sa melokaan.",
+    "emptyCanvas": "Bindal mbind ngir sos niirug baat bi.",
+    "sectionContent": "01 — Mbind mi",
+    "presets": {
+      "hadara": "✨ Hadara Studio",
+      "tech": "🤖 IA & Tek",
+      "marketing": "🎯 Marketing"
+    },
+    "textPlaceholder": "Takkal sa mbind, artiikal, brief…",
+    "readingMode": "Naka lay jànge",
+    "freeText": "📄 Mbind mu rëy",
+    "freeTextDesc": "Xaajale ak espas",
+    "nameList": "👤 Limu tur",
+    "nameListDesc": "Xaajale ak wirgul",
+    "nameListHint": "✓ Limu tur mi ngi dox — bépp tur ci diggante wirgul dañu koy jàpp ni tur bu màtt.",
+    "removeStopWords": "Dindi baat yi gëna bari (le, de, the…)",
+    "forceLowercase": "Lépp ci tuuti araf",
+    "sectionShape": "02 — Melokaan (Shape Cloud)",
+    "shapes": {
+      "rectangle": "Noonu",
+      "circle": "Wërngël",
+      "heart": "Xol",
+      "star": "Biddiiw",
+      "hexagon": "Egzagon",
+      "cloud": "Niir"
+    },
+    "silhouetteImported": "✓ Melokaan bi duggal nañu ko",
+    "importSilhouette": "Duggal sama melokaan (PNG)",
+    "sectionComposition": "03 — Tëralin",
+    "density": "Gëstu",
+    "densityLevels": ["", "Yàgg", "Woyof", "Yamale", "Dajale", "Fatt"],
+    "densityMin": "Yàgg",
+    "densityMax": "Fatt",
+    "maxWords": "Baat yi ëpp ({{count}})",
+    "maxFontSize": "Dayo bu ëpp ({{size}}px)",
+    "rotationScale": "Wëndeel & Dayo",
+    "rotations": {
+      "none": "Tëdd",
+      "classic": "Klasik",
+      "dynamic": "Dinamik",
+      "random": "Noonu"
+    },
+    "sizingSmooth": "Dayo bu nooy",
+    "sizingSmoothDesc": "Ndànk-ndànk",
+    "sizingContrast": "Wuute gu mag",
+    "sizingContrastDesc": "Mel ni afis",
+    "fontLabel": "Mbind",
+    "fonts": {
+      "sans": "Modern Sans (Plus Jakarta)",
+      "serif": "Élégant Serif (Playfair)",
+      "mono": "Code Monospace",
+      "impact": "Bold Impact"
+    },
+    "sectionStyle": "04 — Melo & Melokaan",
+    "bgModes": {
+      "dark": "🌙 Gannaaw gu lëndëm",
+      "whiteColor": "☀️ Gannaaw gu weex",
+      "whiteBlack": "⬛ Ñuul & Weex",
+      "transparent": "✦ Leer"
+    },
+    "computing": "Mi ngi xayma tëralin bi…",
+    "statsPlaced": "{{count}} baat lañu teg",
+    "statsCollisions_one": "{{count}} tëkku",
+    "statsCollisions_other": "{{count}} tëkku",
+    "statsFillRate": "{{rate}}% ci melokaan bi lañu jëfandikoo",
+    "regenerate": "Sos beneen tëralin (benn tannéef)",
+    "exportTitle": "Génne nataal bi",
+    "formatLabel": "Naka lay mel",
+    "formatHints": {
+      "svg": "SVG wektoriyel — man nañu ko soppi ci Illustrator/Inkscape",
+      "jpg": "JPG bu wàññi — gannaaw gu weex ci saa si",
+      "png": "PNG bu leer — baax na ngir móol"
+    },
+    "qualityLabel": "Baaxaay",
+    "qualities": {
+      "standard": "Nite (1300×900)",
+      "hd": "HD (2600×1800)",
+      "ultrahd": "Ultra HD (3900×2700)"
+    },
+    "jpgTransparentWarning": "⚠️ Gannaaw gu leer gi dina soppeeku weex ci JPG.",
+    "preparing": "Mi ngi waajal…",
+    "prepareFile": "Waajal kayit bi",
+    "iosSafariHint1": "Ci iPhone Safari, su yebbi gi tàmbaliwul :",
+    "iosSafariOpen": "Ubbi kayit bi",
+    "iosSafariHint2": "te bës bu yàgg → Denc.",
+    "extractedWordsTitle": "Baat yi ñu génne — bësal ngir dindi",
+    "ctaTitle": "Soxla nga nataalu marka bu am doole?",
+    "ctaSubtitle": "Afis, màndarga, jumtukaayi marketing — jox ko Hadara Studio."
+  }
+}

@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { User, Building, Phone, MapPin, Mail } from 'lucide-react';
+import { User, Building, Phone } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { BriefData } from '../../types';
 import { HadaraClientCombobox } from '../HadaraClientCombobox';
 
@@ -12,6 +13,8 @@ interface Step1ContactProps {
 }
 
 export const Step1Contact: React.FC<Step1ContactProps> = ({ formData, setFormData, direction, stepVariants }) => {
+  const { t } = useTranslation('brief');
+
   return (
     <motion.div
       key="step-1"
@@ -26,10 +29,10 @@ export const Step1Contact: React.FC<Step1ContactProps> = ({ formData, setFormDat
       <div className="border-b border-slate-800 pb-3">
         <h3 className="text-lg font-bold text-slate-100 flex items-center space-x-2">
           <User className="w-5 h-5 text-amber-400" />
-          <span>1. Informations & Coordonnées Client</span>
+          <span>{t('step1.title')}</span>
         </h3>
         <p className="text-xs text-slate-400 mt-1">
-          Sélectionnez un client existant ou créez-en un nouveau.
+          {t('step1.subtitle')}
         </p>
       </div>
 
@@ -51,7 +54,7 @@ export const Step1Contact: React.FC<Step1ContactProps> = ({ formData, setFormDat
 
       {formData.clientName && (
         <div className="mt-4 p-4 rounded-xl border border-slate-800 bg-slate-900/50 flex flex-col space-y-2">
-          <div className="text-sm font-bold text-slate-200">Client sélectionné :</div>
+          <div className="text-sm font-bold text-slate-200">{t('step1.selectedClient')}</div>
           <div className="flex items-center space-x-2 text-slate-300 text-sm">
             <User className="w-4 h-4 text-slate-500" />
             <span>{formData.clientName}</span>

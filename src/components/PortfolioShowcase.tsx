@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Tilt from 'react-parallax-tilt';
+import { useTranslation } from 'react-i18next';
+import { TFunction } from 'i18next';
 import { 
-  Palette, 
   Sparkles, 
   ArrowRight, 
   CheckCircle2, 
@@ -14,13 +15,12 @@ import {
   RotateCcw,
   Check,
   X,
-  HelpCircle,
-  ShieldCheck,
   Send
 } from 'lucide-react';
 
 import { SamplePortfolioItem } from '../types';
 import heroArtistImg from '../assets/hero-artist.jpg';
+import i18n from '../i18n';
 
 interface PortfolioShowcaseProps {
   items?: SamplePortfolioItem[];
@@ -40,278 +40,86 @@ const itemVariants = {
   show: { opacity: 1, y: 0, transition: { type: 'spring', stiffness: 300, damping: 24 } }
 };
 
-export const DEFAULT_PORTFOLIO_MODELS: SamplePortfolioItem[] = [
-  {
-    id: 'model-pack-hadara',
-    title: 'Pack Hadara Événement',
-    subtitle: 'Solution 360° intégrale pour vos événements majeurs (Ziarra, Gamou, Magal & Conférences)',
-    category: 'Packages Booster',
-    description: 'Ne commandez plus vos visuels au compte-gouttes. Obtenez une identité événementielle globale et parfaitement harmonisée sur tous vos supports physiques et digitaux.',
-    problemSolved: 'Évite le manque de cohérence visuelle et les retards en confiant la création globale de l’événement à un studio unique.',
-    badge: '👑 Premium',
-    priceEstimate: 'À partir de 75 000 FCFA',
-    deliveryTime: '3 à 5 jours',
-    includedRevisions: '3 révisions incluses',
-    imageTheme: 'Identité Événementielle 360° Signature',
-    colorBg: 'from-[#451a03] via-[#78350f] to-[#1c0d02]',
-    accentHex: '#f59e0b',
-    isBriefIntelligentEligible: true,
-    features: [
-      'Logo & Monogramme officiel de l’événement',
-      'Affiche principale A3/A4 HD (300 DPI)',
-      'Bâche Grand Format XXL (3x2m ou 5x2m)',
-      'Flyer A5 recto/verso prêt à imprimer',
-      'Visuel d’annonce Facebook & Instagram (1:1)',
-      'Story verticale WhatsApp (16:9)',
-      'Bannière de couverture Facebook HD',
-      'Badge d’accréditation Organisateur / VIP',
-      'Certificat / Attestation de participation'
-    ],
-    notIncluded: [
-      'Impression physique (devis imprimeur sur mesure disponible)',
-      'Rédaction de contenus rédactionnels'
-    ],
-    faq: [
-      { question: 'Puis-je adapter les dimensions de la bâche ?', answer: 'Oui, les visuels sont livrés en format grand format entièrement personnalisable selon les contraintes de votre imprimeur.' },
-      { question: 'Comment suivre mon projet ?', answer: 'Vous bénéficiez de votre Espace Client sécurisé avec suivi de projet étape par étape et téléchargement des versions HD.' }
-    ]
-  },
-  {
-    id: 'model-logo-master',
-    title: 'Identité Visuelle Hadara Master',
-    subtitle: 'Création de marque institutionnelle ou commerciale d’excellence',
-    category: 'Identité & Logo',
-    description: 'Conception sur-mesure de votre logo et charte graphique. Une image de marque forte et mémorable qui inspire confiance à vos clients dès le premier regard.',
-    problemSolved: 'Donne à votre entreprise ou organisation une crédibilité haut de gamme et un ancrage visuel mémorable.',
-    badge: '👑 Premium',
-    priceEstimate: 'À partir de 80 000 FCFA',
-    deliveryTime: '4 à 6 jours',
-    includedRevisions: '3 révisions incluses',
-    imageTheme: 'Logo Master Vectoriel & Charte Graphique',
-    colorBg: 'from-[#1c1917] via-[#292524] to-[#0c0a09]',
-    accentHex: '#816C07',
-    isBriefIntelligentEligible: true,
-    features: [
-      'Logo principal (Concept original)',
-      'Logo secondaire / version compacte',
-      'Version monochrome (Noir & Blanc pure)',
-      'Favicon optimisé pour site web & applications',
-      'Palette de couleurs officielles (HEX, CMJN, RVB)',
-      'Typographies de marque recommandées',
-      'Guide d’utilisation officiel de la charte',
-      'Export vectoriel (AI, SVG, PDF, PNG HD 300DPI)'
-    ],
-    notIncluded: ['Dépôt de marque officiel auprès de l’OAPI']
-  },
-  {
-    id: 'model-branding-pro',
-    title: 'Pack Branding Professionnel',
-    subtitle: 'Identité complète avec supports de papeterie d’entreprise',
-    category: 'Identité & Logo',
-    description: 'Tout le nécessaire pour lancer ou moderniser votre entreprise avec professionnalisme : logo master, cartes de visite et papier en-tête.',
-    problemSolved: 'Équipe vos équipes commerciales de supports physiques et digitaux prêts à prospecter.',
-    badge: '⭐ Recommandé',
-    priceEstimate: 'À partir de 95 000 FCFA',
-    deliveryTime: '5 à 7 jours',
-    includedRevisions: '3 révisions incluses',
-    imageTheme: 'Logo + Cartes de Visite + Papier En-tête',
-    colorBg: 'from-[#311042] via-[#1f0a2b] to-[#0c0412]',
-    accentHex: '#ec4899',
-    isBriefIntelligentEligible: true,
-    features: [
-      'Logo Master Vectoriel complet',
-      'Carte de visite recto/verso personnalisée',
-      'Papier en-tête officiel (Formats Word & PDF)',
-      'Signature d’e-mail professionnelle HTML / Image',
-      'Fichiers prêts pour imprimerie & utilisation web'
-    ]
-  },
-  {
-    id: 'model-affiche-event',
-    title: 'Affiche d’Événement & Cérémonie',
-    subtitle: 'Conception graphique solennelle & d’impact (Ziarra, Gamou, Magal, Conférences)',
-    category: 'Communication Visuelle',
-    description: 'Affiches captivantes alliant la richesse de la typographie traditionnelle et la rigueur de la mise en page moderne.',
-    problemSolved: 'Assure une visibilité maximale et une haute qualité esthétique pour remplir vos salles et lieux de rassemblement.',
-    badge: '🟢 Populaire',
-    priceEstimate: 'À partir de 35 000 FCFA',
-    deliveryTime: '2 à 3 jours',
-    includedRevisions: '2 révisions incluses',
-    imageTheme: 'Affiche Solennelle, Spirituelle & Corporate',
-    colorBg: 'from-[#141c2e] via-[#0d131f] to-[#0a0f18]',
-    accentHex: '#fbbf24',
-    isBriefIntelligentEligible: true,
-    features: [
-      'Fichier HD Haute Résolution (300 DPI)',
-      'PDF haute qualité prêt pour imprimerie',
-      'Version Réseaux Sociaux optimisée (Square 1:1)',
-      'Déclinaison Story WhatsApp & Instagram (16:9)',
-      '2 Révisions incluses'
-    ]
-  },
-  {
-    id: 'model-social-media',
-    title: 'Pack Visuels Réseaux Sociaux & Stories',
-    subtitle: 'Série de visuels captivants et harmonieux pour votre communication digitale',
-    category: 'Communication Visuelle',
-    description: 'Déclinez votre message sur toutes vos plateformes grâce à des créations au format exact de chaque réseau.',
-    problemSolved: 'Maintient l’engagement de vos abonnés sur WhatsApp, Facebook et Instagram sans visuels amateurs.',
-    badge: '🟢 Populaire',
-    priceEstimate: 'À partir de 30 000 FCFA',
-    deliveryTime: '2 à 3 jours',
-    includedRevisions: '2 révisions incluses',
-    imageTheme: 'Pack de 5 Visuels Web & Story',
-    colorBg: 'from-[#1e1b4b] via-[#311b92] to-[#0f051d]',
-    accentHex: '#a855f7',
-    isBriefIntelligentEligible: true,
-    features: [
-      '5 Visuels Carrés (Facebook & Instagram 1:1)',
-      '5 Stories Verticales (WhatsApp & Instagram 16:9)',
-      'Direction artistique et couleurs cohérentes',
-      'Exportation rapide PNG HD'
-    ]
-  },
-  {
-    id: 'model-bache-xxl',
-    title: 'Bâche Événementielle Grand Format XXL',
-    subtitle: 'Signalétique grand format & décors de scène (3x2m, 5x2m, etc.)',
-    category: 'Grand Format (Bâches)',
-    description: 'Création graphique sur-mesure conçue spécialement pour l’impression grand format sans pixellisation.',
-    problemSolved: 'Garantit une impression géante parfaitement nette sans flou ni déformation.',
-    badge: '💼 Professionnel',
-    priceEstimate: 'À partir de 50 000 FCFA',
-    deliveryTime: '2 à 4 jours',
-    includedRevisions: '2 révisions incluses',
-    imageTheme: 'Bâche Grand Format & Podium',
-    colorBg: 'from-[#064e3b] via-[#022c22] to-[#01140e]',
-    accentHex: '#34d399',
-    isBriefIntelligentEligible: true,
-    features: [
-      'Format vectoriel grand format sans limite de taille',
-      'Contrôle des marges de sécurité et fonds perdus',
-      'Emplacements repérés pour œillets d’accroche',
-      'Export PDF Imprimeur CMJN HD'
-    ]
-  },
-  {
-    id: 'model-rollup',
-    title: 'Roll-up & Kakémono de Présentation',
-    subtitle: 'Stand d’exposition & accueil institutionnel (85x200cm)',
-    category: 'Grand Format (Bâches)',
-    description: 'Visuel vertical élégant et impactant pour vos salons, forums, conférences et halls d’accueil.',
-    problemSolved: 'Capte l’attention des visiteurs à distance sur vos lieux d’exposition.',
-    badge: '💼 Professionnel',
-    priceEstimate: 'À partir de 25 000 FCFA',
-    deliveryTime: '2 jours',
-    includedRevisions: '2 révisions incluses',
-    imageTheme: 'Roll-Up Stand & Signalétique Verticale',
-    colorBg: 'from-[#1e293b] via-[#0f172a] to-[#020617]',
-    accentHex: '#cbd5e1',
-    isBriefIntelligentEligible: true,
-    features: [
-      'Gabarit 85x200cm ou 120x200cm prêt',
-      'Structuration hiérarchisée lisible de loin',
-      'Fichier PDF CMJN prêt pour impression'
-    ]
-  },
-  {
-    id: 'model-web-vitrine',
-    title: 'Site Web Vitrine Professionnel',
-    subtitle: 'Conçu avec les technologies d’intelligence artificielle',
-    category: 'Création Web',
-    description: 'Site web ultra-moderne, rapide et optimisé pour smartphone. Présentez vos activités et recevez vos briefs clients en ligne.',
-    problemSolved: 'Passez d’une simple présence sur réseaux sociaux à une plateforme professionnelle d’acquisition client.',
-    badge: '🚀 Nouveau',
-    priceEstimate: 'À partir de 150 000 FCFA',
-    deliveryTime: '5 à 10 jours',
-    includedRevisions: '3 révisions incluses',
-    imageTheme: 'Site Web Responsive & UI Premium',
-    colorBg: 'from-[#0f2027] via-[#203a43] to-[#2c5364]',
-    accentHex: '#38bdf8',
-    isBriefIntelligentEligible: true,
-    features: [
-      'Design Responsive (Mobile, Tablette, PC)',
-      'Formulaire interactif de demande de devis',
-      'Bouton d’action WhatsApp direct',
-      'Optimisation SEO de base pour Google',
-      'Hébergement & Nom de Domaine inclus (1 an)'
-    ]
-  },
-  {
-    id: 'model-edition',
-    title: 'Brochure, Dépliant & Catalogue',
-    subtitle: 'Mise en page éditoriale professionnelle',
-    category: 'Supports Imprimés',
-    description: 'Mise en valeur de vos produits et prestations à travers des dépliants 2 ou 3 volets, brochures ou magazines institutionnels.',
-    problemSolved: 'Présente vos offres de manière claire et structurée lors de vos rendez-vous d’affaires.',
-    badge: '💼 Professionnel',
-    priceEstimate: 'À partir de 40 000 FCFA',
-    deliveryTime: '3 à 5 jours',
-    includedRevisions: '2 révisions incluses',
-    imageTheme: 'Dépliant 3 volets, Brochure & Catalogue',
-    colorBg: 'from-[#334155] via-[#1e293b] to-[#0f051d]',
-    accentHex: '#94a3b8',
-    features: [
-      'Dépliant 2 ou 3 volets / Brochure',
-      'Mise en page typographique soignée',
-      'Export PDF Imprimeur CMJN avec fond perdu'
-    ]
-  },
-  {
-    id: 'model-papeterie',
-    title: 'Carte de Visite, Badge & Certificat',
-    subtitle: 'Supports de papeterie et d’accréditation',
-    category: 'Papeterie & Badges',
-    description: 'Supports officiels pour vos collaborateurs, invités VIP et participants d’événements.',
-    problemSolved: 'Uniformise la présentation des cartes et badges d’accréditation.',
-    badge: '🟢 Populaire',
-    priceEstimate: 'À partir de 20 000 FCFA',
-    deliveryTime: '1 à 2 jours',
-    includedRevisions: '2 révisions incluses',
-    imageTheme: 'Carte de visite, Badge VIP & Certificat',
-    colorBg: 'from-[#065f46] via-[#047857] to-[#022c22]',
-    accentHex: '#10b981',
-    features: [
-      'Cartes de visite recto/verso personnalisées',
-      'Badges d’accréditation de conférences / VIP',
-      'Certificats & Diplômes de participation',
-      'Fichiers imprimables HD'
-    ]
-  },
-  {
-    id: 'model-audiovisuel',
-    title: 'Montage Vidéo & Capsule Promotionnelle',
-    subtitle: 'Montage dynamique avec habillage graphique',
-    category: 'Audiovisuel & Montage',
-    description: 'Transformez vos rushs vidéo bruts en séquences dynamiques prêtes à diffuser sur Reels, TikTok et YouTube.',
-    problemSolved: 'Rend vos vidéos professionnelles grâce au rythme de montage et au sous-titrage moderne.',
-    badge: '🚀 Nouveau',
-    priceEstimate: 'À partir de 45 000 FCFA',
-    deliveryTime: '2 à 4 jours',
-    includedRevisions: '2 révisions incluses',
-    imageTheme: 'Montage Vidéo & Habillage Graphique',
-    colorBg: 'from-[#881337] via-[#4c0519] to-[#1f030b]',
-    accentHex: '#f43f5e',
-    features: [
-      'Montage dynamique sur Adobe Premiere Pro',
-      'Sous-titrage stylisé & animations de texte',
-      'Habillage graphique & sonorisation libre de droits',
-      'Export MP4 HD optimisé Réseaux'
-    ]
-  }
+const PORTFOLIO_MODEL_BASE: Array<{
+  id: string;
+  filterKey: string;
+  colorBg: string;
+  accentHex: string;
+  isBriefIntelligentEligible?: boolean;
+  hasNotIncluded?: boolean;
+}> = [
+  { id: 'model-pack-hadara', filterKey: 'pack_hadara', colorBg: 'from-[#451a03] via-[#78350f] to-[#1c0d02]', accentHex: '#f59e0b', isBriefIntelligentEligible: true, hasNotIncluded: true },
+  { id: 'model-logo-master', filterKey: 'identite', colorBg: 'from-[#1c1917] via-[#292524] to-[#0c0a09]', accentHex: '#816C07', isBriefIntelligentEligible: true, hasNotIncluded: true },
+  { id: 'model-branding-pro', filterKey: 'identite', colorBg: 'from-[#311042] via-[#1f0a2b] to-[#0c0412]', accentHex: '#ec4899', isBriefIntelligentEligible: true },
+  { id: 'model-affiche-event', filterKey: 'communication', colorBg: 'from-[#141c2e] via-[#0d131f] to-[#0a0f18]', accentHex: '#fbbf24', isBriefIntelligentEligible: true },
+  { id: 'model-social-media', filterKey: 'communication', colorBg: 'from-[#1e1b4b] via-[#311b92] to-[#0f051d]', accentHex: '#a855f7', isBriefIntelligentEligible: true },
+  { id: 'model-bache-xxl', filterKey: 'grandformat', colorBg: 'from-[#064e3b] via-[#022c22] to-[#01140e]', accentHex: '#34d399', isBriefIntelligentEligible: true },
+  { id: 'model-rollup', filterKey: 'grandformat', colorBg: 'from-[#1e293b] via-[#0f172a] to-[#020617]', accentHex: '#cbd5e1', isBriefIntelligentEligible: true },
+  { id: 'model-web-vitrine', filterKey: 'web', colorBg: 'from-[#0f2027] via-[#203a43] to-[#2c5364]', accentHex: '#38bdf8', isBriefIntelligentEligible: true },
+  { id: 'model-edition', filterKey: 'edition', colorBg: 'from-[#334155] via-[#1e293b] to-[#0f051d]', accentHex: '#94a3b8' },
+  { id: 'model-papeterie', filterKey: 'papeterie', colorBg: 'from-[#065f46] via-[#047857] to-[#022c22]', accentHex: '#10b981' },
+  { id: 'model-audiovisuel', filterKey: 'audiovisuel', colorBg: 'from-[#881337] via-[#4c0519] to-[#1f030b]', accentHex: '#f43f5e' },
 ];
+
+export function getDefaultPortfolioModels(t: TFunction): SamplePortfolioItem[] {
+  return PORTFOLIO_MODEL_BASE.map((base) => {
+    const key = `brief:portfolio.models.${base.id}`;
+    const notInc = base.hasNotIncluded
+      ? (t(`${key}.notIncluded`, { returnObjects: true }) as string[])
+      : undefined;
+    return {
+      id: base.id,
+      title: t(`${key}.title`),
+      subtitle: t(`${key}.subtitle`),
+      category: t(`${key}.category`),
+      description: t(`${key}.description`),
+      problemSolved: t(`${key}.problemSolved`),
+      badge: t(`${key}.badge`),
+      priceEstimate: t(`${key}.priceEstimate`),
+      deliveryTime: t(`${key}.deliveryTime`),
+      includedRevisions: t(`${key}.includedRevisions`),
+      imageTheme: t(`${key}.imageTheme`),
+      colorBg: base.colorBg,
+      accentHex: base.accentHex,
+      isBriefIntelligentEligible: base.isBriefIntelligentEligible,
+      features: t(`${key}.features`, { returnObjects: true }) as string[],
+      ...(notInc ? { notIncluded: notInc } : {}),
+    };
+  });
+}
+
+export const DEFAULT_PORTFOLIO_MODELS: SamplePortfolioItem[] = getDefaultPortfolioModels(i18n.t.bind(i18n));
+
+const FILTER_IDS = [
+  'all',
+  'pack_hadara',
+  'identite',
+  'communication',
+  'grandformat',
+  'edition',
+  'papeterie',
+  'audiovisuel',
+  'web',
+] as const;
 
 export const PortfolioShowcase: React.FC<PortfolioShowcaseProps> = ({
   items,
   onSelectCategoryForBrief,
 }) => {
+  const { t } = useTranslation(['brief', 'common']);
   const [selectedFilter, setSelectedFilter] = useState<string>('all');
   const [activeModalItem, setActiveModalItem] = useState<SamplePortfolioItem | null>(null);
 
-  const displayItems = (items && items.length > 0) ? items : DEFAULT_PORTFOLIO_MODELS;
+  const defaultModels = getDefaultPortfolioModels(t);
+  const displayItems = (items && items.length > 0) ? items : defaultModels;
+
+  const filterKeyById = new Map(PORTFOLIO_MODEL_BASE.map((m) => [m.id, m.filterKey]));
 
   const filteredItems = displayItems.filter((item) => {
     if (selectedFilter === 'all') return true;
+    const mappedKey = filterKeyById.get(item.id);
+    if (mappedKey) return mappedKey === selectedFilter;
+
     const cat = (item.category || '').toLowerCase();
     const title = (item.title || '').toLowerCase();
     
@@ -349,15 +157,15 @@ export const PortfolioShowcase: React.FC<PortfolioShowcaseProps> = ({
 
         <div className="inline-flex items-center space-x-2 px-4 py-2 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-300 text-xs font-semibold shadow-[0_0_15px_rgba(245,158,11,0.15)]">
           <Sparkles className="w-4 h-4 text-amber-400" />
-          <span>Studio Hadara — El Hadji Abdoulaye Niass</span>
+          <span>{t('brief:portfolio.badge')}</span>
         </div>
 
         <h2 className="text-3xl sm:text-5xl font-serif font-extrabold text-slate-100 tracking-tight">
-          Nos Prestations & <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-amber-600">Solutions Studio</span>
+          {t('brief:portfolio.titlePrefix')} <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-amber-600">{t('brief:portfolio.titleHighlight')}</span>
         </h2>
 
         <p className="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto">
-          Chaque projet est unique. Notre système analyse automatiquement votre brief afin de vous proposer une estimation personnalisée adaptée à vos besoins.
+          {t('brief:portfolio.subtitle')}
         </p>
 
         {/* External Behance Link Banner */}
@@ -369,34 +177,24 @@ export const PortfolioShowcase: React.FC<PortfolioShowcaseProps> = ({
             className="inline-flex items-center space-x-2 sm:space-x-3 px-4 py-3 sm:px-6 sm:py-3.5 rounded-2xl bg-[#0057ff]/10 border border-[#0057ff]/30 hover:bg-[#0057ff]/20 font-serif font-bold text-xs sm:text-sm shadow-xl hover:shadow-[#0057ff]/20 transition-all group max-w-full"
           >
             <Globe className="w-4 h-4 sm:w-5 sm:h-5 text-[#0057ff] shrink-0" />
-            <span className="text-slate-200 truncate">Portfolio Behance Officiel</span>
+            <span className="text-slate-200 truncate">{t('brief:portfolio.behanceLink')}</span>
             <ExternalLink className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-slate-400 group-hover:translate-x-1 transition-transform shrink-0" />
           </a>
         </div>
 
         {/* Filter Tabs */}
         <div className="flex flex-wrap items-center justify-center gap-2 pt-6">
-          {[
-            { id: 'all', label: 'Tous les services' },
-            { id: 'pack_hadara', label: '👑 Packs Signature' },
-            { id: 'identite', label: 'Identité & Logo' },
-            { id: 'communication', label: 'Communication & Affiches' },
-            { id: 'grandformat', label: 'Grand Format (Bâches)' },
-            { id: 'edition', label: 'Supports Imprimés' },
-            { id: 'papeterie', label: 'Papeterie & Badges' },
-            { id: 'audiovisuel', label: 'Montage Vidéo' },
-            { id: 'web', label: 'Création Web' },
-          ].map((tab) => (
+          {FILTER_IDS.map((filterId) => (
             <button
-              key={tab.id}
-              onClick={() => setSelectedFilter(tab.id)}
+              key={filterId}
+              onClick={() => setSelectedFilter(filterId)}
               className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all ${
-                selectedFilter === tab.id
+                selectedFilter === filterId
                   ? 'bg-amber-400 text-slate-950 shadow-lg shadow-amber-400/20 scale-105'
                   : 'bg-slate-900/60 text-slate-300 border border-slate-800 hover:border-slate-600 hover:bg-slate-800 backdrop-blur-sm'
               }`}
             >
-              {tab.label}
+              {t(`brief:portfolio.filters.${filterId}`)}
             </button>
           ))}
         </div>
@@ -498,7 +296,7 @@ export const PortfolioShowcase: React.FC<PortfolioShowcaseProps> = ({
                   {/* Checklist of deliverables */}
                   <div className="space-y-2 pt-2 border-t border-slate-800/80">
                     <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">
-                      Livrables inclus :
+                      {t('brief:portfolio.deliverablesIncluded')}
                     </p>
                     <ul className="space-y-1 text-xs text-slate-300">
                       {(item.features || []).slice(0, 4).map((feat, idx) => (
@@ -509,7 +307,7 @@ export const PortfolioShowcase: React.FC<PortfolioShowcaseProps> = ({
                       ))}
                       {(item.features || []).length > 4 && (
                         <li className="text-[10px] text-amber-400 font-semibold pl-5">
-                          + {(item.features || []).length - 4} autres livrables...
+                          {t('brief:portfolio.moreDeliverables', { count: (item.features || []).length - 4 })}
                         </li>
                       )}
                     </ul>
@@ -525,7 +323,7 @@ export const PortfolioShowcase: React.FC<PortfolioShowcaseProps> = ({
                     }}
                     className="flex-1 py-3 px-4 rounded-xl font-bold text-slate-950 text-xs bg-gradient-to-r from-amber-400 to-amber-300 hover:from-amber-300 hover:to-amber-200 transition-all flex items-center justify-center space-x-1.5 shadow-lg shadow-amber-400/20 active:scale-95"
                   >
-                    <span>Commander</span>
+                    <span>{t('brief:portfolio.orderBtn')}</span>
                     <Send className="w-3.5 h-3.5" />
                   </button>
 
@@ -535,10 +333,10 @@ export const PortfolioShowcase: React.FC<PortfolioShowcaseProps> = ({
                       setActiveModalItem(item);
                     }}
                     className="py-3 px-3.5 rounded-xl font-medium text-slate-300 text-xs bg-slate-800/80 hover:bg-slate-800 hover:text-white border border-slate-700 transition-all flex items-center space-x-1"
-                    title="Voir les détails complets"
+                    title={t('brief:portfolio.detailsTitle')}
                   >
                     <Eye className="w-3.5 h-3.5 text-amber-400" />
-                    <span className="hidden sm:inline">Détails</span>
+                    <span className="hidden sm:inline">{t('brief:portfolio.detailsBtn')}</span>
                   </button>
                 </div>
               </div>
@@ -589,22 +387,22 @@ export const PortfolioShowcase: React.FC<PortfolioShowcaseProps> = ({
               <div className="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-between text-xs text-amber-300 font-medium">
                 <span className="flex items-center space-x-2">
                   <Sparkles className="w-4 h-4 text-amber-400 shrink-0" />
-                  <span>✨ Disponible avec Brief Intelligent & Suivi Espace Client</span>
+                  <span>{t('brief:portfolio.modal.saasTag')}</span>
                 </span>
-                <span className="hidden sm:inline text-[11px] font-mono text-emerald-400 font-bold">Calcul IA</span>
+                <span className="hidden sm:inline text-[11px] font-mono text-emerald-400 font-bold">{t('brief:portfolio.modal.aiCalc')}</span>
               </div>
 
               {/* Value Proposition */}
               {activeModalItem.problemSolved && (
                 <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-1">
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-amber-400">Objectif du service :</p>
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-amber-400">{t('brief:portfolio.modal.objectiveLabel')}</p>
                   <p className="text-xs text-slate-300 italic">{activeModalItem.problemSolved}</p>
                 </div>
               )}
 
               {/* Description */}
               <div className="space-y-2">
-                <p className="text-xs font-bold text-slate-400 uppercase tracking-wider">Description :</p>
+                <p className="text-xs font-bold text-slate-400 uppercase tracking-wider">{t('brief:portfolio.modal.descriptionLabel')}</p>
                 <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
                   {activeModalItem.description}
                 </p>
@@ -615,16 +413,16 @@ export const PortfolioShowcase: React.FC<PortfolioShowcaseProps> = ({
                 <div className="flex items-center space-x-3">
                   <Clock className="w-5 h-5 text-amber-400 shrink-0" />
                   <div>
-                    <p className="text-[10px] uppercase font-bold text-slate-400">Délai estimé</p>
-                    <p className="text-xs font-bold text-slate-100">{activeModalItem.deliveryTime || '2 à 3 jours'}</p>
+                    <p className="text-[10px] uppercase font-bold text-slate-400">{t('brief:portfolio.modal.estimatedDelay')}</p>
+                    <p className="text-xs font-bold text-slate-100">{activeModalItem.deliveryTime || t('brief:portfolio.modal.defaultDelay')}</p>
                   </div>
                 </div>
 
                 <div className="flex items-center space-x-3">
                   <RotateCcw className="w-5 h-5 text-emerald-400 shrink-0" />
                   <div>
-                    <p className="text-[10px] uppercase font-bold text-slate-400">Révisions incluses</p>
-                    <p className="text-xs font-bold text-slate-100">{activeModalItem.includedRevisions || '2 révisions incluses'}</p>
+                    <p className="text-[10px] uppercase font-bold text-slate-400">{t('brief:portfolio.modal.revisionsLabel')}</p>
+                    <p className="text-xs font-bold text-slate-100">{activeModalItem.includedRevisions || t('brief:portfolio.modal.defaultRevisions')}</p>
                   </div>
                 </div>
               </div>
@@ -633,7 +431,7 @@ export const PortfolioShowcase: React.FC<PortfolioShowcaseProps> = ({
               <div className="space-y-3">
                 <p className="text-xs font-bold text-slate-200 uppercase tracking-wider flex items-center space-x-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                  <span>Ce qui est inclus dans votre livraison :</span>
+                  <span>{t('brief:portfolio.modal.includedTitle')}</span>
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 bg-slate-950 p-4 rounded-2xl border border-slate-800">
                   {(activeModalItem.features || []).map((feat, idx) => (
@@ -650,7 +448,7 @@ export const PortfolioShowcase: React.FC<PortfolioShowcaseProps> = ({
                 <div className="space-y-2">
                   <p className="text-xs font-bold text-slate-400 uppercase tracking-wider flex items-center space-x-1.5">
                     <X className="w-4 h-4 text-rose-400" />
-                    <span>Non inclus / En option :</span>
+                    <span>{t('brief:portfolio.modal.notIncludedTitle')}</span>
                   </p>
                   <ul className="space-y-1 text-xs text-slate-400 pl-2">
                     {activeModalItem.notIncluded.map((item, i) => (
@@ -665,19 +463,19 @@ export const PortfolioShowcase: React.FC<PortfolioShowcaseProps> = ({
 
               {/* Collaboration Workflow */}
               <div className="space-y-2 border-t border-slate-800 pt-4">
-                <p className="text-xs font-bold text-amber-400 uppercase tracking-wider">Processus de création en 3 étapes :</p>
+                <p className="text-xs font-bold text-amber-400 uppercase tracking-wider">{t('brief:portfolio.modal.processTitle')}</p>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-[11px] text-slate-300">
                   <div className="p-3 rounded-xl bg-slate-950 border border-slate-800">
-                    <strong className="text-amber-300 block mb-1">1. Brief Intelligent</strong>
-                    Remplissez le formulaire guidé en 2 minutes.
+                    <strong className="text-amber-300 block mb-1">{t('brief:portfolio.modal.step1Title')}</strong>
+                    {t('brief:portfolio.modal.step1Desc')}
                   </div>
                   <div className="p-3 rounded-xl bg-slate-950 border border-slate-800">
-                    <strong className="text-amber-300 block mb-1">2. Proposition V1</strong>
-                    Conception et première version transmise.
+                    <strong className="text-amber-300 block mb-1">{t('brief:portfolio.modal.step2Title')}</strong>
+                    {t('brief:portfolio.modal.step2Desc')}
                   </div>
                   <div className="p-3 rounded-xl bg-slate-950 border border-slate-800">
-                    <strong className="text-amber-300 block mb-1">3. Validation & HD</strong>
-                    Ajustements puis livraison de vos fichiers HD.
+                    <strong className="text-amber-300 block mb-1">{t('brief:portfolio.modal.step3Title')}</strong>
+                    {t('brief:portfolio.modal.step3Desc')}
                   </div>
                 </div>
               </div>
@@ -688,7 +486,7 @@ export const PortfolioShowcase: React.FC<PortfolioShowcaseProps> = ({
                   onClick={() => setActiveModalItem(null)}
                   className="px-5 py-3 rounded-xl text-xs font-medium text-slate-400 hover:text-white hover:bg-slate-800 transition-colors text-center"
                 >
-                  Fermer
+                  {t('common:actions.close')}
                 </button>
 
                 <button
@@ -699,7 +497,7 @@ export const PortfolioShowcase: React.FC<PortfolioShowcaseProps> = ({
                   }}
                   className="px-5 sm:px-6 py-3.5 rounded-xl font-bold text-slate-950 text-xs bg-gradient-to-r from-amber-400 to-amber-300 hover:from-amber-300 hover:to-amber-200 transition-all flex items-center justify-center space-x-2 shadow-xl shadow-amber-400/20"
                 >
-                  <span>Obtenir une estimation avec Brief Intelligent ✨</span>
+                  <span>{t('brief:portfolio.modal.ctaBtn')}</span>
                   <ArrowRight className="w-4 h-4 shrink-0" />
                 </button>
               </div>

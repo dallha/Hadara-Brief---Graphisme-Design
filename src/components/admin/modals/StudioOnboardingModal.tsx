@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { StudioTenantConfig } from '../../../types';
-import { Building, X, Sparkles, Check, Globe, CreditCard, Shield } from 'lucide-react';
+import { Building, X } from 'lucide-react';
 
 interface StudioOnboardingModalProps {
   isOpen: boolean;
@@ -13,6 +14,7 @@ export const StudioOnboardingModal: React.FC<StudioOnboardingModalProps> = ({
   onClose,
   onStudioCreated,
 }) => {
+  const { t } = useTranslation('billing');
   const [studioName, setStudioName] = useState('');
   const [ownerName, setOwnerName] = useState('');
   const [ownerEmail, setOwnerEmail] = useState('');
@@ -58,8 +60,8 @@ export const StudioOnboardingModal: React.FC<StudioOnboardingModalProps> = ({
               <Building className="w-6 h-6" />
             </div>
             <div>
-              <h2 className="text-xl font-serif font-bold text-slate-100">Créer un Nouveau Studio (Multi-Tenant SaaS)</h2>
-              <p className="text-xs text-slate-400">Déployer une instance Hadara Suite dédiée avec marque blanche</p>
+              <h2 className="text-xl font-serif font-bold text-slate-100">{t('modals.studioOnboarding.title')}</h2>
+              <p className="text-xs text-slate-400">{t('modals.studioOnboarding.subtitle')}</p>
             </div>
           </div>
           <button onClick={onClose} className="p-2 rounded-xl bg-slate-800 text-slate-400 hover:text-slate-200">
@@ -72,10 +74,10 @@ export const StudioOnboardingModal: React.FC<StudioOnboardingModalProps> = ({
           
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block font-bold text-slate-300 mb-1">Nom du Studio Graphique *</label>
+              <label className="block font-bold text-slate-300 mb-1">{t('modals.studioOnboarding.studioName')}</label>
               <input
                 type="text"
-                placeholder="ex: Design Studio Dakar"
+                placeholder={t('modals.studioOnboarding.studioNamePlaceholder')}
                 value={studioName}
                 onChange={(e) => setStudioName(e.target.value)}
                 required
@@ -83,10 +85,10 @@ export const StudioOnboardingModal: React.FC<StudioOnboardingModalProps> = ({
               />
             </div>
             <div>
-              <label className="block font-bold text-slate-300 mb-1">Nom du Fondateur / Designer *</label>
+              <label className="block font-bold text-slate-300 mb-1">{t('modals.studioOnboarding.ownerName')}</label>
               <input
                 type="text"
-                placeholder="ex: Cheikh Ndiaye"
+                placeholder={t('modals.studioOnboarding.ownerNamePlaceholder')}
                 value={ownerName}
                 onChange={(e) => setOwnerName(e.target.value)}
                 required
@@ -96,10 +98,10 @@ export const StudioOnboardingModal: React.FC<StudioOnboardingModalProps> = ({
           </div>
 
           <div>
-            <label className="block font-bold text-slate-300 mb-1">Domaine Personnalisé (Marque Blanche)</label>
+            <label className="block font-bold text-slate-300 mb-1">{t('modals.studioOnboarding.customDomain')}</label>
             <input
               type="text"
-              placeholder="ex: studio-dakar.com"
+              placeholder={t('modals.studioOnboarding.customDomainPlaceholder')}
               value={customDomain}
               onChange={(e) => setCustomDomain(e.target.value)}
               className="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-slate-100 focus:border-amber-400 focus:outline-none font-mono"
@@ -108,7 +110,7 @@ export const StudioOnboardingModal: React.FC<StudioOnboardingModalProps> = ({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block font-bold text-slate-300 mb-1">Numéro Wave</label>
+              <label className="block font-bold text-slate-300 mb-1">{t('modals.studioOnboarding.waveNumber')}</label>
               <input
                 type="text"
                 value={waveNumber}
@@ -117,7 +119,7 @@ export const StudioOnboardingModal: React.FC<StudioOnboardingModalProps> = ({
               />
             </div>
             <div>
-              <label className="block font-bold text-slate-300 mb-1">Numéro Orange Money</label>
+              <label className="block font-bold text-slate-300 mb-1">{t('modals.studioOnboarding.omNumber')}</label>
               <input
                 type="text"
                 value={omNumber}
@@ -129,12 +131,12 @@ export const StudioOnboardingModal: React.FC<StudioOnboardingModalProps> = ({
 
           {/* Plan Picker */}
           <div>
-            <label className="block font-bold text-slate-300 mb-2">Formule d'Abonnement SaaS :</label>
+            <label className="block font-bold text-slate-300 mb-2">{t('modals.studioOnboarding.planLabel')}</label>
             <div className="grid grid-cols-3 gap-2">
               {[
-                { id: 'starter', title: 'Starter Studio', price: '25k / mois' },
-                { id: 'pro_studio', title: 'Pro Studio (IA)', price: '45k / mois' },
-                { id: 'enterprise_saas', title: 'Enterprise WhiteLabel', price: '85k / mois' },
+                { id: 'starter' },
+                { id: 'pro_studio' },
+                { id: 'enterprise_saas' },
               ].map((p) => (
                 <button
                   type="button"
@@ -144,8 +146,8 @@ export const StudioOnboardingModal: React.FC<StudioOnboardingModalProps> = ({
                     plan === p.id ? 'bg-amber-400/20 border-amber-400 text-amber-300' : 'bg-slate-950 border-slate-800 text-slate-400'
                   }`}
                 >
-                  <p className="font-bold text-[11px]">{p.title}</p>
-                  <p className="text-[10px] font-mono mt-0.5">{p.price}</p>
+                  <p className="font-bold text-[11px]">{t(`modals.studioOnboarding.plans.${p.id}.title`)}</p>
+                  <p className="text-[10px] font-mono mt-0.5">{t(`modals.studioOnboarding.plans.${p.id}.price`)}</p>
                 </button>
               ))}
             </div>
@@ -157,13 +159,13 @@ export const StudioOnboardingModal: React.FC<StudioOnboardingModalProps> = ({
               onClick={onClose}
               className="px-4 py-2.5 rounded-xl bg-slate-800 text-slate-300 font-bold text-xs"
             >
-              Annuler
+              {t('common:actions.cancel')}
             </button>
             <button
               type="submit"
               className="px-6 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs shadow-lg"
             >
-              Déployer l'Instance Studio
+              {t('modals.studioOnboarding.deployBtn')}
             </button>
           </div>
 

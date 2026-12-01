@@ -816,7 +816,7 @@ export const GraphistePrintDashboard: React.FC = () => {
   }
 
   return (
-    <div dir={isRtl ? 'rtl' : 'ltr'} className="min-h-screen bg-[#F6F4EE] text-[#18232E] pb-20">
+    <div dir={isRtl ? 'rtl' : 'ltr'} className="min-h-screen bg-[#F6F4EE] text-[#18232E] pb-20 print:bg-white print:pb-0 print:min-h-0">
       {/* Header */}
       <header className="bg-[#172B3A] text-white border-b border-[#C8A44D]/30 print:hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-4">
@@ -1409,13 +1409,13 @@ export const GraphistePrintDashboard: React.FC = () => {
                 {t('dashboard.branches.empty')}
               </div>
             ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 print:grid-cols-2 print:gap-6">
                 {branches.map((branch) => {
                   const orderUrl = `${window.location.origin}/print/${branch.slug}`;
                   return (
                     <div
                       key={branch.id}
-                      className="bg-white rounded-3xl border border-[#172B3A]/15 p-5 shadow-sm flex flex-col justify-between gap-4 break-inside-avoid"
+                      className="bg-white rounded-3xl border border-[#172B3A]/15 p-5 shadow-sm flex flex-col justify-between gap-4 break-inside-avoid print:shadow-none print:border-[#172B3A]/30 print:p-6"
                     >
                       <div className="space-y-2">
                         <div className="flex items-center justify-between">

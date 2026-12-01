@@ -571,6 +571,7 @@
 @media print {
   html, body, #root {
     background-color: white !important;
+    background-image: none !important;
     background: white !important;
     color: black !important;
   }

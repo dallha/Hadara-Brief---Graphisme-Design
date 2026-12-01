@@ -96,7 +96,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab }) => {
       </div>
 
       {/* DESKTOP & IPAD FLOATING NAVBAR */}
-      <header className="hidden md:flex fixed bottom-4 lg:bottom-6 inset-x-0 z-50 justify-center px-3 lg:px-4 pointer-events-none">
+      <header className="hidden md:flex fixed bottom-4 lg:bottom-6 inset-x-0 z-50 justify-center px-3 lg:px-4 pointer-events-none print:hidden">
         <motion.div 
           initial={{ y: 100, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}

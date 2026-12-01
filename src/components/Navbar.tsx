@@ -95,14 +95,14 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab }) => {
         />
       </div>
 
-      {/* DESKTOP FLOATING NAVBAR */}
-      <header className="hidden md:flex fixed bottom-6 inset-x-0 z-50 justify-center px-4 pointer-events-none">
+      {/* DESKTOP & IPAD FLOATING NAVBAR */}
+      <header className="hidden md:flex fixed bottom-4 lg:bottom-6 inset-x-0 z-50 justify-center px-3 lg:px-4 pointer-events-none">
         <motion.div 
           initial={{ y: 100, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ type: 'spring', stiffness: 200, damping: 20 }}
           className={cn(
-            "pointer-events-auto flex items-center justify-between gap-6 px-4 py-3 rounded-full transition-all duration-500",
+            "pointer-events-auto flex items-center justify-between gap-2 lg:gap-4 xl:gap-6 max-w-[calc(100vw-1.5rem)] px-3 lg:px-4 py-2.5 lg:py-3 rounded-full transition-all duration-500",
             scrolled 
               ? "bg-slate-900/80 backdrop-blur-xl border border-slate-700/50 shadow-2xl shadow-black/20"
               : "bg-slate-950/80 backdrop-blur-lg border border-slate-800/80 shadow-2xl"
@@ -111,10 +111,10 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab }) => {
           {/* Logo */}
           <div
             onClick={() => handleTabChange('home')}
-            className="flex items-center gap-3 cursor-pointer group shrink-0"
+            className="flex items-center gap-2 lg:gap-3 cursor-pointer group shrink-0"
           >
-            <HadaraLogo size="sm" className="w-10 h-10" />
-            <div className={cn("flex flex-col transition-opacity duration-300", scrolled ? "opacity-0 w-0 overflow-hidden" : "opacity-100")}>
+            <HadaraLogo size="sm" className="w-9 h-9 lg:w-10 lg:h-10" />
+            <div className={cn("hidden xl:flex flex-col transition-opacity duration-300", scrolled ? "opacity-0 w-0 overflow-hidden" : "opacity-100")}>
               <span className="font-serif text-lg font-bold text-slate-100 tracking-wide group-hover:text-amber-400 transition-colors">
                 Hadara
               </span>
@@ -123,14 +123,14 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab }) => {
 
           {/* Links */}
           <nav className={cn(
-            "flex items-center gap-1 px-2 py-1.5 rounded-full transition-all duration-300",
+            "flex items-center gap-0.5 lg:gap-1 px-1.5 lg:px-2 py-1 lg:py-1.5 rounded-full transition-all duration-300 overflow-x-auto scrollbar-hide min-w-0",
             !scrolled && "bg-slate-900/60 backdrop-blur-md border border-slate-700/50"
           )}>
             {navItems.map(({ id, label }) => (
               <button
                 key={id}
                 onClick={() => handleTabChange(id)}
-                className="relative px-4 py-2 rounded-full text-sm font-medium transition-colors"
+                className="relative px-2.5 lg:px-3.5 py-1.5 lg:py-2 rounded-full text-xs lg:text-sm font-medium transition-colors whitespace-nowrap shrink-0"
               >
                 {activeTab === id && (
                   <motion.div
@@ -149,7 +149,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab }) => {
             ))}
             <button
               onClick={() => handleTabChange('print')}
-              className="relative px-4 py-2 rounded-full text-sm font-medium transition-colors flex items-center gap-1.5 text-amber-300 hover:text-amber-200"
+              className="relative px-2.5 lg:px-3.5 py-1.5 lg:py-2 rounded-full text-xs lg:text-sm font-medium transition-colors flex items-center gap-1.5 text-amber-300 hover:text-amber-200 whitespace-nowrap shrink-0"
             >
               <Printer className="w-3.5 h-3.5" />
               <span className="font-sans">{t('nav.print')}</span>
@@ -157,7 +157,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab }) => {
           </nav>
 
           {/* Actions */}
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex items-center gap-2 lg:gap-3 shrink-0">
             <LanguageSwitcher
               compact
               className="bg-slate-900/60 backdrop-blur-md border-slate-700/50 text-slate-200 hover:border-amber-400/50 rounded-full px-3 py-2"
@@ -206,7 +206,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab }) => {
             <button
               onClick={() => handleTabChange('brief')}
               className={cn(
-                "px-5 py-2.5 rounded-full font-sans font-bold text-sm transition-all flex items-center gap-2 shadow-lg hover:scale-105 active:scale-95",
+                "px-3 lg:px-5 py-2 lg:py-2.5 rounded-full font-sans font-bold text-xs lg:text-sm transition-all flex items-center gap-1.5 lg:gap-2 shadow-lg hover:scale-105 active:scale-95 whitespace-nowrap",
                 activeTab === 'brief'
                   ? "bg-slate-800 text-amber-400 border border-slate-700"
                   : "bg-amber-400 hover:bg-amber-300 text-slate-950 shadow-amber-400/20"

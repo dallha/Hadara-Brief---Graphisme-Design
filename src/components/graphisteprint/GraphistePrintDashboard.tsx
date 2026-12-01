@@ -390,9 +390,12 @@ export const GraphistePrintDashboard: React.FC = () => {
     setSelectedOrder(null);
   };
 
+  const viteEnv = (import.meta as unknown as { env?: Record<string, unknown> }).env;
+  const showDemoMode = Boolean(viteEnv?.DEV) || viteEnv?.VITE_GP_SHOW_DEMO === 'true';
+
   const fillDemoAccount = (demoUsername: string) => {
     setUsername(demoUsername);
-    const envDemoPass = (import.meta as unknown as { env?: Record<string, string> }).env?.VITE_GP_DEMO_PASSWORD;
+    const envDemoPass = typeof viteEnv?.VITE_GP_DEMO_PASSWORD === 'string' ? viteEnv.VITE_GP_DEMO_PASSWORD : '';
     if (envDemoPass) {
       setPassword(envDemoPass);
     }
@@ -706,10 +709,12 @@ export const GraphistePrintDashboard: React.FC = () => {
 
           <div className="bg-white rounded-3xl border border-[#172B3A]/10 shadow-xl p-6 sm:p-8 space-y-6">
             <div className="space-y-1.5">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#C8A44D]/15 text-[#172B3A] text-xs font-bold">
-                <ShieldCheck className="w-3.5 h-3.5 text-[#C8A44D]" />
-                <span>{t('dashboard.header.demoBadge')}</span>
-              </div>
+              {showDemoMode && (
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#C8A44D]/15 text-[#172B3A] text-xs font-bold">
+                  <ShieldCheck className="w-3.5 h-3.5 text-[#C8A44D]" />
+                  <span>{t('dashboard.header.demoBadge')}</span>
+                </div>
+              )}
               <h2 className="text-2xl font-serif font-extrabold text-[#172B3A]">{t('dashboard.auth.title')}</h2>
               <p className="text-xs text-slate-600 leading-relaxed">{t('dashboard.auth.subtitle')}</p>
             </div>
@@ -760,28 +765,30 @@ export const GraphistePrintDashboard: React.FC = () => {
               </button>
             </form>
 
-            <div className="pt-4 border-t border-slate-100 space-y-2.5">
-              <p className="text-xs font-bold text-[#172B3A]">{t('dashboard.auth.demoTitle')}</p>
-              <p className="text-[11px] text-slate-500">{t('dashboard.auth.demoHint')}</p>
-              <div className="grid grid-cols-1 gap-2">
-                {(['owner', 'manager', 'operator'] as const).map((role) => {
-                  const uname = `gp_${role}`;
-                  return (
-                    <button
-                      key={role}
-                      type="button"
-                      onClick={() => fillDemoAccount(uname)}
-                      className="flex items-center justify-between px-3 py-2 rounded-xl border border-[#335A79]/25 bg-[#F6F4EE] hover:bg-[#C8A44D]/15 text-xs font-semibold text-[#172B3A] transition-colors"
-                    >
-                      <span>{t(`dashboard.auth.roles.${role}`)}</span>
-                      <span className="font-mono text-[11px] text-[#335A79]" dir="ltr">
-                        {uname}
-                      </span>
-                    </button>
-                  );
-                })}
+            {showDemoMode && (
+              <div className="pt-4 border-t border-slate-100 space-y-2.5">
+                <p className="text-xs font-bold text-[#172B3A]">{t('dashboard.auth.demoTitle')}</p>
+                <p className="text-[11px] text-slate-500">{t('dashboard.auth.demoHint')}</p>
+                <div className="grid grid-cols-1 gap-2">
+                  {(['owner', 'manager', 'operator'] as const).map((role) => {
+                    const uname = `gp_${role}`;
+                    return (
+                      <button
+                        key={role}
+                        type="button"
+                        onClick={() => fillDemoAccount(uname)}
+                        className="flex items-center justify-between px-3 py-2 rounded-xl border border-[#335A79]/25 bg-[#F6F4EE] hover:bg-[#C8A44D]/15 text-xs font-semibold text-[#172B3A] transition-colors"
+                      >
+                        <span>{t(`dashboard.auth.roles.${role}`)}</span>
+                        <span className="font-mono text-[11px] text-[#335A79]" dir="ltr">
+                          {uname}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
-            </div>
+            )}
           </div>
         </div>
       </div>

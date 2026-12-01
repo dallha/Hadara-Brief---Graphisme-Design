@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { QRCodeSVG } from 'qrcode.react';
+import html2canvas from 'html2canvas';
 import { jsPDF } from 'jspdf';
 import {
   AlertCircle,
@@ -183,7 +184,7 @@ function statusBadgeClass(status: string): string {
   return 'bg-[#C8A44D]/20 text-[#18232E] border-[#C8A44D]/50';
 }
 
-export const GraphistePrintDashboard: React.FC = () => {
+export const GraphistePrintDashboard: React.FC<{ onRequireAuth?: () => void }> = ({ onRequireAuth }) => {
   const { t, i18n } = useTranslation('graphisteprint');
   const isRtl = i18n.language === 'ar';
 
@@ -317,6 +318,7 @@ export const GraphistePrintDashboard: React.FC = () => {
           }
           setToken(null);
           setUser(null);
+          onRequireAuth?.();
         }
       } finally {
         if (!cancelled) setCheckingSession(false);
@@ -325,7 +327,7 @@ export const GraphistePrintDashboard: React.FC = () => {
     return () => {
       cancelled = true;
     };
-  }, [token, fetchDashboardData]);
+  }, [token, fetchDashboardData, onRequireAuth]);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -389,6 +391,7 @@ export const GraphistePrintDashboard: React.FC = () => {
     setBranches([]);
     setTeam([]);
     setSelectedOrder(null);
+    onRequireAuth?.();
   };
 
   const viteEnv = (import.meta as unknown as { env?: Record<string, unknown> }).env;
@@ -620,193 +623,95 @@ export const GraphistePrintDashboard: React.FC = () => {
   const escapeHtml = (val: string) =>
     val.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-  const handlePrintBranchPoster = (branch: PrintShopBranch) => {
+  const generateBranchPosterPdf = async (branch: PrintShopBranch, mode: 'print' | 'download') => {
     const container = document.querySelector(`[data-qr-branch="${branch.id}"]`);
     const svgEl = container?.querySelector('svg');
     if (!svgEl) return;
 
     const svgClone = svgEl.cloneNode(true) as SVGElement;
-    svgClone.setAttribute('width', '260');
-    svgClone.setAttribute('height', '260');
+    svgClone.setAttribute('width', '340');
+    svgClone.setAttribute('height', '340');
     const svgMarkup = new XMLSerializer().serializeToString(svgClone);
     const orderUrl = `${window.location.origin}/print/${branch.slug}`;
-    const dirAttr = isRtl ? 'rtl' : 'ltr';
 
-    const html = `<!doctype html>
-<html lang="${i18n.language}" dir="${dirAttr}">
-<head>
-  <meta charset="utf-8" />
-  <title>${escapeHtml(branch.name)} - QR</title>
-  <style>
-    @page { size: A4 portrait; margin: 16mm; }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #ffffff;
-      color: #18232E;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-    }
-    .poster {
-      width: 100%;
-      max-width: 170mm;
-      border: 2px solid #172B3A;
-      border-radius: 20px;
-      padding: 28px 24px;
-      text-align: center;
-      background: #ffffff;
-    }
-    .brand {
-      display: inline-block;
-      padding: 6px 16px;
-      border-radius: 999px;
-      background: #172B3A;
-      color: #C8A44D;
-      font-weight: 800;
-      font-size: 13px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-bottom: 14px;
-    }
-    h1 { font-size: 28px; color: #172B3A; margin-bottom: 8px; }
-    .meta { font-size: 13px; color: #335A79; margin-bottom: 20px; line-height: 1.5; }
-    .qr-box {
-      display: inline-flex;
-      padding: 18px;
-      border-radius: 18px;
-      border: 2px solid #C8A44D;
-      background: #F6F4EE;
-      margin: 8px 0 18px;
-    }
-    .qr-inner { background: #ffffff; padding: 12px; border-radius: 12px; }
-    .title { font-size: 18px; font-weight: 800; color: #172B3A; margin-bottom: 6px; }
-    .subtitle { font-size: 14px; color: #475569; margin-bottom: 16px; }
-    .url {
-      display: inline-block;
-      padding: 8px 14px;
-      border-radius: 10px;
-      background: #F6F4EE;
-      color: #172B3A;
-      font-family: monospace;
-      font-size: 12px;
-      direction: ltr;
-    }
-  </style>
-</head>
-<body>
-  <div class="poster">
-    <div class="brand">${escapeHtml(t('shared.brandName'))}</div>
-    <h1>${escapeHtml(branch.name)}</h1>
-    <div class="meta">
-      ${branch.address ? `<div>${escapeHtml(branch.address)}</div>` : ''}
-      ${branch.phone ? `<div dir="ltr">${escapeHtml(branch.phone)}</div>` : ''}
-    </div>
-    <div class="qr-box"><div class="qr-inner">${svgMarkup}</div></div>
-    <div class="title">${escapeHtml(t('dashboard.branches.qrTitle'))}</div>
-    <div class="subtitle">${escapeHtml(t('dashboard.branches.qrSubtitle'))}</div>
-    <div class="url">${escapeHtml(orderUrl)}</div>
-  </div>
-</body>
-</html>`;
+    const wrapper = document.createElement('div');
+    wrapper.setAttribute('dir', isRtl ? 'rtl' : 'ltr');
+    wrapper.style.position = 'fixed';
+    wrapper.style.left = '-99999px';
+    wrapper.style.top = '0';
+    wrapper.style.width = '794px';
+    wrapper.style.height = '1123px';
+    wrapper.style.background = '#FFFFFF';
+    wrapper.style.padding = '56px';
+    wrapper.style.boxSizing = 'border-box';
+    wrapper.style.fontFamily = 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+    wrapper.style.color = '#18232E';
+    wrapper.innerHTML = `
+      <div style="width:100%;height:100%;border:4px solid #172B3A;border-radius:28px;padding:48px 40px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;background:#FFFFFF;">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:14px;">
+          <div style="padding:10px 24px;border-radius:999px;background:#172B3A;color:#C8A44D;font-weight:800;font-size:15px;letter-spacing:0.08em;text-transform:uppercase;">
+            ${escapeHtml(t('shared.brandName'))}
+          </div>
+          <h1 style="margin:8px 0 0;font-size:36px;font-weight:800;color:#172B3A;line-height:1.2;">
+            ${escapeHtml(branch.name)}
+          </h1>
+          <div style="font-size:16px;color:#335A79;line-height:1.6;">
+            ${branch.address ? `<div>${escapeHtml(branch.address)}</div>` : ''}
+            ${branch.phone ? `<div dir="ltr" style="margin-top:4px;font-weight:600;">${escapeHtml(branch.phone)}</div>` : ''}
+          </div>
+        </div>
 
-    const iframe = document.createElement('iframe');
-    iframe.style.position = 'fixed';
-    iframe.style.right = '0';
-    iframe.style.bottom = '0';
-    iframe.style.width = '0';
-    iframe.style.height = '0';
-    iframe.style.border = '0';
-    document.body.appendChild(iframe);
+        <div style="padding:28px;border-radius:28px;border:3px solid #C8A44D;background:#F6F4EE;display:inline-flex;align-items:center;justify-content:center;">
+          <div style="background:#FFFFFF;padding:18px;border-radius:18px;display:inline-flex;">
+            ${svgMarkup}
+          </div>
+        </div>
 
-    const doc = iframe.contentWindow?.document;
-    if (!doc) {
-      document.body.removeChild(iframe);
-      return;
+        <div style="display:flex;flex-direction:column;align-items:center;gap:12px;width:100%;">
+          <div style="font-size:24px;font-weight:800;color:#172B3A;">
+            ${escapeHtml(t('dashboard.branches.qrTitle'))}
+          </div>
+          <div style="font-size:17px;color:#475569;max-width:520px;line-height:1.4;">
+            ${escapeHtml(t('dashboard.branches.qrSubtitle'))}
+          </div>
+          <div dir="ltr" style="margin-top:8px;padding:12px 20px;border-radius:12px;background:#F6F4EE;border:1px solid rgba(23,43,58,0.15);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;color:#172B3A;word-break:break-all;">
+            ${escapeHtml(orderUrl)}
+          </div>
+        </div>
+      </div>
+    `;
+
+    document.body.appendChild(wrapper);
+    try {
+      const canvas = await html2canvas(wrapper, {
+        scale: 2,
+        backgroundColor: '#FFFFFF',
+        useCORS: true,
+        logging: false,
+      });
+      const imgData = canvas.toDataURL('image/png');
+      const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+      pdf.addImage(imgData, 'PNG', 0, 0, 210, 297);
+      if (mode === 'download') {
+        pdf.save(`affiche-qr-${branch.slug}.pdf`);
+      } else {
+        pdf.autoPrint();
+        const blobUrl = pdf.output('bloburl');
+        window.open(blobUrl, '_blank', 'noopener,noreferrer');
+      }
+    } finally {
+      if (document.body.contains(wrapper)) {
+        document.body.removeChild(wrapper);
+      }
     }
-    doc.open();
-    doc.write(html);
-    doc.close();
-    setTimeout(() => {
-      iframe.contentWindow?.focus();
-      iframe.contentWindow?.print();
-      setTimeout(() => {
-        if (document.body.contains(iframe)) document.body.removeChild(iframe);
-      }, 1500);
-    }, 200);
+  };
+
+  const handlePrintBranchPoster = (branch: PrintShopBranch) => {
+    void generateBranchPosterPdf(branch, 'print');
   };
 
   const handleDownloadBranchPosterPdf = (branch: PrintShopBranch) => {
-    const container = document.querySelector(`[data-qr-branch="${branch.id}"]`);
-    const svgEl = container?.querySelector('svg');
-    if (!svgEl) return;
-
-    const svgData = new XMLSerializer().serializeToString(svgEl);
-    const svgBlob = new Blob([svgData], { type: 'image/svg+xml;charset=utf-8' });
-    const url = URL.createObjectURL(svgBlob);
-    const img = new Image();
-    img.onload = () => {
-      const canvas = document.createElement('canvas');
-      canvas.width = 600;
-      canvas.height = 600;
-      const ctx = canvas.getContext('2d');
-      if (ctx) {
-        ctx.fillStyle = '#FFFFFF';
-        ctx.fillRect(0, 0, 600, 600);
-        ctx.drawImage(img, 0, 0, 600, 600);
-      }
-      URL.revokeObjectURL(url);
-      const pngData = canvas.toDataURL('image/png');
-      const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
-      const pageW = pdf.internal.pageSize.getWidth();
-
-      pdf.setDrawColor(23, 43, 58);
-      pdf.setLineWidth(0.8);
-      pdf.roundedRect(18, 18, pageW - 36, 260, 6, 6);
-
-      pdf.setFont('helvetica', 'bold');
-      pdf.setFontSize(12);
-      pdf.setTextColor(200, 164, 77);
-      pdf.text(t('shared.brandName').toUpperCase(), pageW / 2, 34, { align: 'center' });
-
-      pdf.setFontSize(22);
-      pdf.setTextColor(23, 43, 58);
-      pdf.text(branch.name, pageW / 2, 48, { align: 'center' });
-
-      pdf.setFont('helvetica', 'normal');
-      pdf.setFontSize(11);
-      pdf.setTextColor(51, 90, 121);
-      let y = 58;
-      if (branch.address) {
-        pdf.text(branch.address, pageW / 2, y, { align: 'center' });
-        y += 6;
-      }
-      if (branch.phone) {
-        pdf.text(branch.phone, pageW / 2, y, { align: 'center' });
-      }
-
-      const qrSize = 85;
-      pdf.addImage(pngData, 'PNG', (pageW - qrSize) / 2, 82, qrSize, qrSize);
-
-      pdf.setFont('helvetica', 'bold');
-      pdf.setFontSize(15);
-      pdf.setTextColor(23, 43, 58);
-      pdf.text(t('dashboard.branches.qrTitle'), pageW / 2, 182, { align: 'center' });
-
-      pdf.setFont('helvetica', 'normal');
-      pdf.setFontSize(11);
-      pdf.setTextColor(71, 85, 105);
-      pdf.text(t('dashboard.branches.qrSubtitle'), pageW / 2, 191, { align: 'center' });
-
-      pdf.setFont('courier', 'normal');
-      pdf.setFontSize(10);
-      pdf.setTextColor(23, 43, 58);
-      pdf.text(`${window.location.origin}/print/${branch.slug}`, pageW / 2, 206, { align: 'center' });
-
-      pdf.save(`affiche-qr-${branch.slug}.pdf`);
-    };
-    img.src = url;
+    void generateBranchPosterPdf(branch, 'download');
   };
 
   const handleAddMember = async (e: React.FormEvent) => {
@@ -864,8 +769,8 @@ export const GraphistePrintDashboard: React.FC = () => {
     return { total: orders.length, pending, prod, ready };
   }, [orders]);
 
-  // Session loading view
-  if (checkingSession) {
+  // Session loading / redirecting to unified AdminLockScreen
+  if (checkingSession || !token || !user) {
     return (
       <div
         dir={isRtl ? 'rtl' : 'ltr'}
@@ -874,135 +779,6 @@ export const GraphistePrintDashboard: React.FC = () => {
         <div className="flex items-center gap-3 px-5 py-3 rounded-2xl bg-white border border-[#172B3A]/10 shadow-sm">
           <RefreshCw className="w-5 h-5 animate-spin text-[#335A79]" />
           <span className="text-sm font-semibold">{t('dashboard.auth.sessionChecking')}</span>
-        </div>
-      </div>
-    );
-  }
-
-  // Login Gate
-  if (!token || !user) {
-    return (
-      <div
-        dir={isRtl ? 'rtl' : 'ltr'}
-        className="min-h-screen bg-[#F6F4EE] text-[#18232E] py-10 px-4 flex flex-col items-center justify-center"
-      >
-        <div className="w-full max-w-md space-y-6">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2.5">
-              <div className="w-10 h-10 rounded-xl bg-[#172B3A] text-[#C8A44D] flex items-center justify-center shadow-md">
-                <Printer className="w-5 h-5" />
-              </div>
-              <div>
-                <h1 className="font-serif font-extrabold text-lg text-[#172B3A]">{t('shared.brandName')}</h1>
-                <p className="text-[11px] font-medium text-[#335A79]">{t('shared.poweredBy')}</p>
-              </div>
-            </div>
-            <LanguageSwitcher className="bg-white text-[#172B3A] border-[#172B3A]/20" compact />
-          </div>
-
-          <div className="bg-white rounded-3xl border border-[#172B3A]/10 shadow-xl p-6 sm:p-8 space-y-6">
-            <div className="space-y-1.5">
-              {showDemoMode && (
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#C8A44D]/15 text-[#172B3A] text-xs font-bold">
-                  <ShieldCheck className="w-3.5 h-3.5 text-[#C8A44D]" />
-                  <span>{t('dashboard.header.demoBadge')}</span>
-                </div>
-              )}
-              <h2 className="text-2xl font-serif font-extrabold text-[#172B3A]">{t('dashboard.auth.title')}</h2>
-              <p className="text-xs text-slate-600 leading-relaxed">{t('dashboard.auth.subtitle')}</p>
-            </div>
-
-            {authError && (
-              <div className="flex items-start gap-2.5 p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium">
-                <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
-                <span>{authError}</span>
-              </div>
-            )}
-
-            <form onSubmit={handleLogin} className="space-y-4">
-              <div>
-                <label className="block text-xs font-bold text-[#172B3A] mb-1.5">
-                  {t('dashboard.auth.usernameLabel')}
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={username}
-                  onChange={(e) => setUsername(e.target.value)}
-                  placeholder={t('dashboard.auth.usernamePlaceholder')}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#172B3A]/20 bg-[#F6F4EE]/50 text-sm focus:outline-none focus:border-[#335A79]"
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-bold text-[#172B3A] mb-1.5">
-                  {t('dashboard.auth.passwordLabel')}
-                </label>
-                <input
-                  type="password"
-                  required
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder={t('dashboard.auth.passwordPlaceholder')}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#172B3A]/20 bg-[#F6F4EE]/50 text-sm focus:outline-none focus:border-[#335A79]"
-                />
-              </div>
-
-              <button
-                type="submit"
-                disabled={authLoading}
-                className="w-full py-3 rounded-xl bg-[#172B3A] hover:bg-[#335A79] text-white font-bold text-sm transition-colors flex items-center justify-center gap-2 disabled:opacity-60"
-              >
-                <KeyRound className="w-4 h-4 text-[#C8A44D]" />
-                <span>{authLoading ? t('dashboard.auth.submitting') : t('dashboard.auth.submit')}</span>
-              </button>
-            </form>
-
-            <div className="pt-4 border-t border-slate-100 space-y-2">
-              <p className="text-[11px] font-semibold text-slate-500 text-center">{t('dashboard.auth.clientShortcutsTitle')}</p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                <a
-                  href="/print/dakar-plateau"
-                  className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-[#335A79]/25 bg-[#F6F4EE] hover:bg-[#C8A44D]/15 text-xs font-semibold text-[#172B3A] transition-colors"
-                >
-                  <Printer className="w-3.5 h-3.5 text-[#335A79]" />
-                  <span>{t('dashboard.auth.publicOrderLink')}</span>
-                </a>
-                <a
-                  href="/suivi"
-                  className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-[#335A79]/25 bg-[#F6F4EE] hover:bg-[#C8A44D]/15 text-xs font-semibold text-[#172B3A] transition-colors"
-                >
-                  <Search className="w-3.5 h-3.5 text-[#335A79]" />
-                  <span>{t('dashboard.auth.trackingLink')}</span>
-                </a>
-              </div>
-            </div>
-
-            {showDemoMode && (
-              <div className="pt-4 border-t border-slate-100 space-y-2.5">
-                <p className="text-xs font-bold text-[#172B3A]">{t('dashboard.auth.demoTitle')}</p>
-                <p className="text-[11px] text-slate-500">{t('dashboard.auth.demoHint')}</p>
-                <div className="grid grid-cols-1 gap-2">
-                  {(['owner', 'manager', 'operator'] as const).map((role) => {
-                    const uname = `gp_${role}`;
-                    return (
-                      <button
-                        key={role}
-                        type="button"
-                        onClick={() => fillDemoAccount(uname)}
-                        className="flex items-center justify-between px-3 py-2 rounded-xl border border-[#335A79]/25 bg-[#F6F4EE] hover:bg-[#C8A44D]/15 text-xs font-semibold text-[#172B3A] transition-colors"
-                      >
-                        <span>{t(`dashboard.auth.roles.${role}`)}</span>
-                        <span className="font-mono text-[11px] text-[#335A79]" dir="ltr">
-                          {uname}
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
-          </div>
         </div>
       </div>
     );

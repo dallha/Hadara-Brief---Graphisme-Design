@@ -127,6 +127,13 @@ export default function App() {
       return false;
     }
   });
+  const [isPrintStaffAuthenticated, setIsPrintStaffAuthenticated] = useState(() => {
+    try {
+      return !!localStorage.getItem('gp_token');
+    } catch {
+      return false;
+    }
+  });
 
   // Simple React state — resets to false on every page load, so splash
   // always appears when the user opens the site fresh. No sessionStorage needed.
@@ -512,6 +519,20 @@ export default function App() {
         setLockoutUntil(lTime);
         localStorage.setItem('admin_lockout_until', lTime.toString());
       } else {
+        // Fallback: check GraphistePrint staff credentials (e.g. gp_owner, gp_manager, gp_operator)
+        const gpRes = await fetch(`${API_BASE}/api/printshops/auth/login/`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', ...getLanguageHeaders() },
+          body: JSON.stringify({ username: adminUsernameInput, password: adminPasswordInput }),
+        });
+        if (gpRes.ok) {
+          const gpData = await gpRes.json();
+          localStorage.setItem('gp_token', gpData.token);
+          setIsPrintStaffAuthenticated(true);
+          setFailedAttempts(0);
+          localStorage.removeItem('admin_failed_attempts');
+          return;
+        }
         setAdminPasswordError(true);
         const newAttempts = failedAttempts + 1;
         setFailedAttempts(newAttempts);
@@ -529,7 +550,9 @@ export default function App() {
 
   const handleAdminLogout = () => {
     sessionStorage.removeItem('hadara_admin_token');
+    localStorage.removeItem('gp_token');
     setIsAdminAuthenticated(false);
+    setIsPrintStaffAuthenticated(false);
     navigate('/studio');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -721,7 +744,16 @@ export default function App() {
               <UpscaleTool onGoToBrief={() => goTo('brief')} />
             } />
             <Route path="/outils/graphisteprint" element={
-              <GraphistePrintDashboard />
+              (isAdminAuthenticated || isPrintStaffAuthenticated) ? (
+                <GraphistePrintDashboard
+                  onRequireAuth={() => {
+                    localStorage.removeItem('gp_token');
+                    setIsPrintStaffAuthenticated(false);
+                  }}
+                />
+              ) : (
+                AdminLockScreen
+              )
             } />
             <Route path="/print/:slug" element={
               <PublicOrderPage />

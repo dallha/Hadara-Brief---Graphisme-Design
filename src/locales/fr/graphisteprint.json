@@ -264,7 +264,7 @@
       "title": "Connexion Imprimerie",
       "subtitle": "Connectez-vous avec votre compte Propriétaire, Gérant ou Opérateur pour gérer les commandes.",
       "usernameLabel": "Nom d'utilisateur",
-      "usernamePlaceholder": "Ex : gp_owner",
+      "usernamePlaceholder": "Nom d'utilisateur",
       "passwordLabel": "Mot de passe",
       "passwordPlaceholder": "••••••••",
       "submit": "Se connecter",

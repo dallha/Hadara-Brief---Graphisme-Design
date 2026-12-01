@@ -264,7 +264,7 @@
       "title": "تسجيل دخول المطبعة",
       "subtitle": "سجّل الدخول بحساب المالك أو المدير أو المشغل لإدارة طلبات الطباعة.",
       "usernameLabel": "اسم المستخدم",
-      "usernamePlaceholder": "مثال: gp_owner",
+      "usernamePlaceholder": "اسم المستخدم",
       "passwordLabel": "كلمة المرور",
       "passwordPlaceholder": "••••••••",
       "submit": "دخول",

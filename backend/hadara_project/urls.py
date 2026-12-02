@@ -7,6 +7,7 @@ from django.views.generic import RedirectView
 from drf_spectacular.views import SpectacularAPIView, SpectacularRedocView, SpectacularSwaggerView
 
 urlpatterns = [
+    path('', RedirectView.as_view(url='/api/django-admin/', permanent=False)),
     path('admin/', RedirectView.as_view(url='/api/django-admin/', permanent=False, query_string=True)),
     re_path(r'^admin/(?P<subpath>.+)$', RedirectView.as_view(url='/api/django-admin/%(subpath)s', permanent=False, query_string=True)),
     path('api/django-admin/', admin.site.urls),

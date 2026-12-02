@@ -336,7 +336,10 @@ class BranchListCreateView(APIView):
         return [IsPrintShopMember()]
 
     def get(self, request):
-        branches = PrintBranch.objects.filter(shop=request.printshop).order_by('name')
+        qs = PrintBranch.objects.filter(shop=request.printshop)
+        if request.GET.get('include_inactive') != '1':
+            qs = qs.filter(is_active=True)
+        branches = qs.order_by('name')
         return Response(
             PrintBranchManageSerializer(branches, many=True).data,
             status=status.HTTP_200_OK,
@@ -355,7 +358,7 @@ class BranchListCreateView(APIView):
 
 
 class BranchDetailUpdateView(APIView):
-    """PATCH /api/printshops/branches/<branch_id>/ — Update a branch of the authenticated shop."""
+    """PATCH/DELETE /api/printshops/branches/<branch_id>/ — Update or delete/archive a branch."""
 
     authentication_classes = [PrintShopTokenAuthentication]
     permission_classes = [IsPrintShopOwnerOrManager]
@@ -375,6 +378,36 @@ class BranchDetailUpdateView(APIView):
         branch = serializer.save()
         return Response(
             PrintBranchManageSerializer(branch).data,
+            status=status.HTTP_200_OK,
+        )
+
+    def delete(self, request, branch_id):
+        branch = PrintBranch.objects.filter(id=branch_id, shop=request.printshop).first()
+        if branch is None:
+            return Response(
+                {'detail': _("Agence introuvable.")},
+                status=status.HTTP_404_NOT_FOUND,
+            )
+
+        if branch.orders.exists():
+            branch.is_active = False
+            branch.save(update_fields=['is_active'])
+            return Response(
+                {
+                    'deleted': False,
+                    'archived': True,
+                    'detail': _("Agence archivée car elle possède des commandes associées."),
+                },
+                status=status.HTTP_200_OK,
+            )
+
+        branch.delete()
+        return Response(
+            {
+                'deleted': True,
+                'archived': False,
+                'detail': _("Agence supprimée avec succès."),
+            },
             status=status.HTTP_200_OK,
         )
 

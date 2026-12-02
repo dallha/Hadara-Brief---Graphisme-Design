@@ -337,7 +337,7 @@ class PrintShopsAPITests(APITestCase):
         self.assertTrue(wa.data['whatsapp_url'].startswith('https://wa.me/221779998877?text='))
         self.assertIn(order_a.reference, wa.data['message'])
 
-        # Manager CAN create branch, CANNOT manage team
+        # Manager CAN create, update, and delete/archive branch, CANNOT manage team
         branch_resp = self.client.post(
             '/api/printshops/branches/',
             {'name': 'Agence Mermoz'},
@@ -345,6 +345,36 @@ class PrintShopsAPITests(APITestCase):
             **self._auth_headers(token_mgr),
         )
         self.assertEqual(branch_resp.status_code, status.HTTP_201_CREATED)
+        created_branch_id = branch_resp.data['id']
+
+        patch_resp = self.client.patch(
+            f'/api/printshops/branches/{created_branch_id}/',
+            {'name': 'Agence Mermoz 2', 'phone': '+221 33 800 00 00'},
+            format='json',
+            **self._auth_headers(token_mgr),
+        )
+        self.assertEqual(patch_resp.status_code, status.HTTP_200_OK)
+        self.assertEqual(patch_resp.data['name'], 'Agence Mermoz 2')
+
+        # Hard delete branch with no orders
+        del_resp = self.client.delete(
+            f'/api/printshops/branches/{created_branch_id}/',
+            **self._auth_headers(token_mgr),
+        )
+        self.assertEqual(del_resp.status_code, status.HTTP_200_OK)
+        self.assertTrue(del_resp.data['deleted'])
+        self.assertFalse(PrintBranch.objects.filter(id=created_branch_id).exists())
+
+        # Archive branch that has existing orders
+        arch_resp = self.client.delete(
+            f'/api/printshops/branches/{self.branch_a.id}/',
+            **self._auth_headers(token_mgr),
+        )
+        self.assertEqual(arch_resp.status_code, status.HTTP_200_OK)
+        self.assertTrue(arch_resp.data['archived'])
+        self.branch_a.refresh_from_db()
+        self.assertFalse(self.branch_a.is_active)
+
         self.assertEqual(
             self.client.get('/api/printshops/team/', **self._auth_headers(token_mgr)).status_code,
             status.HTTP_403_FORBIDDEN,

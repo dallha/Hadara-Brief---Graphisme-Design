@@ -18,6 +18,7 @@ import {
   MapPin,
   MessageCircle,
   Package,
+  Pencil,
   Phone,
   Plus,
   Printer,
@@ -244,6 +245,14 @@ export const GraphistePrintDashboard: React.FC<{ onRequireAuth?: () => void }> =
   const [branchPhone, setBranchPhone] = useState('');
   const [branchHours, setBranchHours] = useState('');
   const [creatingBranch, setCreatingBranch] = useState(false);
+  const [editingBranchId, setEditingBranchId] = useState<string | number | null>(null);
+  const [editBranchName, setEditBranchName] = useState('');
+  const [editBranchSlug, setEditBranchSlug] = useState('');
+  const [editBranchAddress, setEditBranchAddress] = useState('');
+  const [editBranchPhone, setEditBranchPhone] = useState('');
+  const [editBranchHours, setEditBranchHours] = useState('');
+  const [savingBranchEdit, setSavingBranchEdit] = useState(false);
+  const [deletingBranchId, setDeletingBranchId] = useState<string | number | null>(null);
   const [branchFeedback, setBranchFeedback] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
   const [copiedSlug, setCopiedSlug] = useState<string | null>(null);
 
@@ -639,6 +648,73 @@ export const GraphistePrintDashboard: React.FC<{ onRequireAuth?: () => void }> =
       setTimeout(() => setCopiedSlug(null), 2000);
     } catch {
       // ignore
+    }
+  };
+
+  const startEditBranch = (branch: PrintShopBranch) => {
+    setEditingBranchId(branch.id);
+    setEditBranchName(branch.name);
+    setEditBranchSlug(branch.slug);
+    setEditBranchAddress(branch.address || '');
+    setEditBranchPhone(branch.phone || '');
+    setEditBranchHours(branch.opening_hours || '');
+    setBranchFeedback(null);
+  };
+
+  const handleUpdateBranch = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!token || !editingBranchId || !editBranchName.trim()) return;
+    setSavingBranchEdit(true);
+    setBranchFeedback(null);
+    try {
+      const res = await fetch(`${API_BASE}/api/printshops/branches/${editingBranchId}/`, {
+        method: 'PATCH',
+        headers: buildAuthHeaders(token, true, selectedShopId || undefined),
+        body: JSON.stringify({
+          name: editBranchName.trim(),
+          slug: editBranchSlug.trim(),
+          address: editBranchAddress.trim(),
+          phone: editBranchPhone.trim(),
+          opening_hours: editBranchHours.trim(),
+        }),
+      });
+      if (!res.ok) throw new Error('branch-update-failed');
+      setEditingBranchId(null);
+      setBranchFeedback({ type: 'success', text: t('dashboard.branches.updatedSuccess') });
+      if (user) await fetchDashboardData(token, user.role);
+    } catch {
+      setBranchFeedback({ type: 'error', text: t('dashboard.branches.updateError') });
+    } finally {
+      setSavingBranchEdit(false);
+    }
+  };
+
+  const handleDeleteBranch = async (branch: PrintShopBranch) => {
+    if (!token) return;
+    if (!window.confirm(t('dashboard.branches.confirmDelete', { name: branch.name }))) {
+      return;
+    }
+    setDeletingBranchId(branch.id);
+    setBranchFeedback(null);
+    try {
+      const res = await fetch(`${API_BASE}/api/printshops/branches/${branch.id}/`, {
+        method: 'DELETE',
+        headers: buildAuthHeaders(token, false, selectedShopId || undefined),
+      });
+      if (!res.ok) throw new Error('branch-delete-failed');
+      const data = await res.json().catch(() => ({}));
+      if (editingBranchId === branch.id) setEditingBranchId(null);
+      setBranchFeedback({
+        type: 'success',
+        text: data?.archived
+          ? t('dashboard.branches.archivedSuccess')
+          : t('dashboard.branches.deletedSuccess'),
+      });
+      if (user) await fetchDashboardData(token, user.role);
+    } catch {
+      setBranchFeedback({ type: 'error', text: t('dashboard.branches.deleteError') });
+    } finally {
+      setDeletingBranchId(null);
     }
   };
 
@@ -1428,26 +1504,115 @@ export const GraphistePrintDashboard: React.FC<{ onRequireAuth?: () => void }> =
                       className="bg-white rounded-3xl border border-[#172B3A]/15 p-5 shadow-sm flex flex-col justify-between gap-4 break-inside-avoid print:shadow-none print:border-[#172B3A]/30 print:p-6"
                     >
                       <div className="space-y-2">
-                        <div className="flex items-center justify-between">
+                        <div className="flex items-start justify-between gap-2">
                           <h3 className="font-serif font-extrabold text-base text-[#172B3A] flex items-center gap-2">
-                            <Building2 className="w-4 h-4 text-[#C8A44D]" />
+                            <Building2 className="w-4 h-4 text-[#C8A44D] shrink-0" />
                             <span>{branch.name}</span>
                           </h3>
+                          {canManageQuotes && (
+                            <div className="flex items-center gap-1 print:hidden shrink-0">
+                              <button
+                                type="button"
+                                onClick={() => startEditBranch(branch)}
+                                aria-label={t('dashboard.branches.editButton')}
+                                title={t('dashboard.branches.editButton')}
+                                className="p-1.5 rounded-lg border border-[#172B3A]/15 hover:bg-[#F6F4EE] text-[#335A79]"
+                              >
+                                <Pencil className="w-3.5 h-3.5" />
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => handleDeleteBranch(branch)}
+                                disabled={deletingBranchId === branch.id}
+                                aria-label={t('dashboard.branches.deleteButton')}
+                                title={t('dashboard.branches.deleteButton')}
+                                className="p-1.5 rounded-lg border border-rose-200 hover:bg-rose-50 text-rose-600 disabled:opacity-50"
+                              >
+                                <Trash2 className="w-3.5 h-3.5" />
+                              </button>
+                            </div>
+                          )}
                         </div>
-                        <p className="text-[11px] font-mono text-[#335A79]">
-                          {t('dashboard.branches.slugLabel', { slug: branch.slug })}
-                        </p>
-                        {branch.address && (
-                          <p className="text-xs text-slate-600 flex items-center gap-1.5">
-                            <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                            <span>{branch.address}</span>
-                          </p>
-                        )}
-                        {branch.phone && (
-                          <p className="text-xs text-slate-600 flex items-center gap-1.5" dir="ltr">
-                            <Phone className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                            <span>{branch.phone}</span>
-                          </p>
+                        {editingBranchId === branch.id ? (
+                          <form onSubmit={handleUpdateBranch} className="space-y-2 pt-2 print:hidden">
+                            <input
+                              type="text"
+                              required
+                              value={editBranchName}
+                              onChange={(e) => setEditBranchName(e.target.value)}
+                              placeholder={t('dashboard.branches.namePlaceholder')}
+                              aria-label={t('dashboard.branches.nameLabel')}
+                              className="w-full px-2.5 py-1.5 rounded-lg border border-[#172B3A]/20 text-xs"
+                            />
+                            <input
+                              type="text"
+                              value={editBranchSlug}
+                              onChange={(e) => setEditBranchSlug(e.target.value)}
+                              placeholder={t('dashboard.branches.slugPlaceholder')}
+                              aria-label={t('dashboard.branches.slugInputLabel')}
+                              className="w-full px-2.5 py-1.5 rounded-lg border border-[#172B3A]/20 text-xs font-mono"
+                              dir="ltr"
+                            />
+                            <input
+                              type="text"
+                              value={editBranchAddress}
+                              onChange={(e) => setEditBranchAddress(e.target.value)}
+                              placeholder={t('dashboard.branches.addressPlaceholder')}
+                              aria-label={t('dashboard.branches.addressLabel')}
+                              className="w-full px-2.5 py-1.5 rounded-lg border border-[#172B3A]/20 text-xs"
+                            />
+                            <input
+                              type="text"
+                              value={editBranchPhone}
+                              onChange={(e) => setEditBranchPhone(e.target.value)}
+                              placeholder={t('dashboard.branches.phonePlaceholder')}
+                              aria-label={t('dashboard.branches.phoneLabel')}
+                              className="w-full px-2.5 py-1.5 rounded-lg border border-[#172B3A]/20 text-xs"
+                              dir="ltr"
+                            />
+                            <input
+                              type="text"
+                              value={editBranchHours}
+                              onChange={(e) => setEditBranchHours(e.target.value)}
+                              placeholder={t('dashboard.branches.hoursPlaceholder')}
+                              aria-label={t('dashboard.branches.hoursLabel')}
+                              className="w-full px-2.5 py-1.5 rounded-lg border border-[#172B3A]/20 text-xs"
+                            />
+                            <div className="flex items-center gap-2 pt-1">
+                              <button
+                                type="submit"
+                                disabled={savingBranchEdit}
+                                className="flex-1 py-1.5 px-3 rounded-lg bg-[#172B3A] hover:bg-[#335A79] text-white text-xs font-bold"
+                              >
+                                {savingBranchEdit ? t('dashboard.branches.savingEdit') : t('dashboard.branches.saveEdit')}
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => setEditingBranchId(null)}
+                                className="py-1.5 px-3 rounded-lg border border-[#172B3A]/20 text-xs font-semibold text-slate-600"
+                              >
+                                {t('dashboard.branches.cancelEdit')}
+                              </button>
+                            </div>
+                          </form>
+                        ) : (
+                          <>
+                            <p className="text-[11px] font-mono text-[#335A79]">
+                              {t('dashboard.branches.slugLabel', { slug: branch.slug })}
+                            </p>
+                            {branch.address && (
+                              <p className="text-xs text-slate-600 flex items-center gap-1.5">
+                                <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                                <span>{branch.address}</span>
+                              </p>
+                            )}
+                            {branch.phone && (
+                              <p className="text-xs text-slate-600 flex items-center gap-1.5" dir="ltr">
+                                <Phone className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                                <span>{branch.phone}</span>
+                              </p>
+                            )}
+                          </>
                         )}
                       </div>
 

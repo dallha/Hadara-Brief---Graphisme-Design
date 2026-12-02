@@ -394,7 +394,20 @@
       "printQr": "Imprimer la fiche QR",
       "slugLabel": "Identifiant : {{slug}}",
       "printPoster": "Imprimer affiche A4",
-      "downloadPosterPdf": "Télécharger PDF"
+      "downloadPosterPdf": "Télécharger PDF",
+      "editButton": "Modifier l’agence",
+      "deleteButton": "Supprimer l’agence",
+      "slugPlaceholder": "identifiant-url",
+      "slugInputLabel": "Identifiant URL",
+      "saveEdit": "Enregistrer",
+      "savingEdit": "Enregistrement...",
+      "cancelEdit": "Annuler",
+      "updatedSuccess": "Agence mise à jour.",
+      "updateError": "Impossible de modifier cette agence.",
+      "confirmDelete": "Supprimer ou archiver l’agence « {{name}} » ?",
+      "deletedSuccess": "Agence supprimée.",
+      "archivedSuccess": "Agence archivée (des commandes y sont liées).",
+      "deleteError": "Impossible de supprimer cette agence."
     },
     "team": {
       "title": "Gestion de l'équipe",

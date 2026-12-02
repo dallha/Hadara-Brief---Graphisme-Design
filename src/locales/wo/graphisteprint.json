@@ -394,7 +394,20 @@
       "printQr": "Móol kàrtu QR bi",
       "slugLabel": "Màndarga : {{slug}}",
       "printPoster": "Móol affiche A4",
-      "downloadPosterPdf": "Yebbi PDF"
+      "downloadPosterPdf": "Yebbi PDF",
+      "editButton": "Soppi bérab bi",
+      "deleteButton": "Màbb bérab bi",
+      "slugPlaceholder": "tur-u-lëkkalekaay",
+      "slugInputLabel": "Tur u lëkkalekaay",
+      "saveEdit": "Denc",
+      "savingEdit": "Mi ngi denc...",
+      "cancelEdit": "Neenal",
+      "updatedSuccess": "Bérab bi yeesal nañu ko.",
+      "updateError": "Mënuloo soppi bérab bii.",
+      "confirmDelete": "Ndax bëgg nga màbb walla denc bérab bi « {{name}} »?",
+      "deletedSuccess": "Bérab bi màbb nañu ko.",
+      "archivedSuccess": "Denc nañu bérab bi ndax am na komànd yu mu àndal.",
+      "deleteError": "Mënuloo màbb bérab bii."
     },
     "team": {
       "title": "Saytu liggéeykat yi",

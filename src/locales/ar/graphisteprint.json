@@ -394,7 +394,20 @@
       "printQr": "طباعة بطاقة QR",
       "slugLabel": "المعرف: {{slug}}",
       "printPoster": "طباعة ملصق A4",
-      "downloadPosterPdf": "تحميل PDF"
+      "downloadPosterPdf": "تحميل PDF",
+      "editButton": "تعديل الفرع",
+      "deleteButton": "حذف الفرع",
+      "slugPlaceholder": "معرف-الرابط",
+      "slugInputLabel": "معرف الرابط",
+      "saveEdit": "حفظ",
+      "savingEdit": "جاري الحفظ...",
+      "cancelEdit": "إلغاء",
+      "updatedSuccess": "تم تحديث الفرع.",
+      "updateError": "تعذر تعديل هذا الفرع.",
+      "confirmDelete": "هل تريد حذف أو أرشفة الفرع « {{name}} »؟",
+      "deletedSuccess": "تم حذف الفرع.",
+      "archivedSuccess": "تمت أرشفة الفرع لوجود طلبات مرتبطة به.",
+      "deleteError": "تعذر حذف هذا الفرع."
     },
     "team": {
       "title": "إدارة الفريق",

@@ -139,11 +139,12 @@ interface PrintOrder {
   updated_at?: string;
 }
 
-function buildAuthHeaders(token: string, json = false): Record<string, string> {
+function buildAuthHeaders(token: string, json = false, shopId?: string): Record<string, string> {
   const authPrefix = token.split('.').length === 3 ? 'Bearer' : 'Token';
   return {
     ...getLanguageHeaders(),
     Authorization: `${authPrefix} ${token}`,
+    ...(shopId ? { 'X-PrintShop-Id': shopId } : {}),
     ...(json ? { 'Content-Type': 'application/json' } : {}),
   };
 }
@@ -196,6 +197,8 @@ export const GraphistePrintDashboard: React.FC<{ onRequireAuth?: () => void }> =
     }
   });
   const [user, setUser] = useState<PrintShopUser | null>(null);
+  const [shops, setShops] = useState<{ id: string; name: string; slug: string }[]>([]);
+  const [selectedShopId, setSelectedShopId] = useState<string>('');
   const [checkingSession, setCheckingSession] = useState<boolean>(Boolean(token));
 
   // Login form state
@@ -258,10 +261,10 @@ export const GraphistePrintDashboard: React.FC<{ onRequireAuth?: () => void }> =
   const isOwner = user?.role === 'owner';
 
   const fetchDashboardData = useCallback(
-    async (authToken: string, role: UserRole) => {
+    async (authToken: string, role: UserRole, shopIdOverride?: string) => {
       setLoadingData(true);
       try {
-        const headers = buildAuthHeaders(authToken);
+        const headers = buildAuthHeaders(authToken, false, shopIdOverride || selectedShopId || undefined);
         const requests: Promise<Response>[] = [
           fetch(`${API_BASE}/api/printshops/orders/`, { headers }),
           fetch(`${API_BASE}/api/printshops/branches/`, { headers }),
@@ -301,13 +304,32 @@ export const GraphistePrintDashboard: React.FC<{ onRequireAuth?: () => void }> =
     (async () => {
       try {
         const res = await fetch(`${API_BASE}/api/printshops/auth/me/`, {
-          headers: buildAuthHeaders(token),
+          headers: buildAuthHeaders(token, false, selectedShopId || undefined),
         });
         if (!res.ok) throw new Error('unauthorized');
-        const me: PrintShopUser = await res.json();
+        const me = await res.json();
+        const role: UserRole = me?.membership?.role ?? me?.role ?? 'operator';
+        const shopId = me?.shop?.id ?? me?.membership?.shop_id ?? me?.shop_id;
+        const normalizedUser: PrintShopUser = {
+          id: me?.user?.id ?? me?.id ?? '',
+          username: me?.user?.username ?? me?.username ?? '',
+          email: me?.user?.email ?? me?.email,
+          role,
+          shop_id: shopId,
+          shop_name: me?.shop?.name ?? me?.membership?.shop_name ?? me?.shop_name,
+          currency: me?.shop?.currency ?? me?.currency ?? 'XOF',
+          branch_id: me?.membership?.branch_id ?? null,
+          branch_name: me?.membership?.branch_name ?? null,
+        };
         if (!cancelled) {
-          setUser(me);
-          await fetchDashboardData(token, me.role);
+          setUser(normalizedUser);
+          if (Array.isArray(me?.shops)) {
+            setShops(me.shops);
+          }
+          if (shopId && !selectedShopId) {
+            setSelectedShopId(String(shopId));
+          }
+          await fetchDashboardData(token, role, shopId ? String(shopId) : undefined);
         }
       } catch {
         if (!cancelled) {
@@ -807,13 +829,32 @@ export const GraphistePrintDashboard: React.FC<{ onRequireAuth?: () => void }> =
           </div>
 
           <div className="flex items-center gap-2.5 flex-wrap">
+            {shops.length > 1 && (
+              <select
+                value={selectedShopId || String(user.shop_id || '')}
+                onChange={(e) => {
+                  const nextId = e.target.value;
+                  setSelectedShopId(nextId);
+                  if (token) void fetchDashboardData(token, user.role, nextId);
+                }}
+                aria-label={user.shop_name || ''}
+                className="px-2.5 py-1 rounded-lg bg-[#18232E] text-white border border-white/20 text-xs font-semibold"
+              >
+                {shops.map((s) => (
+                  <option key={s.id} value={s.id}>
+                    {s.name}
+                  </option>
+                ))}
+              </select>
+            )}
+
             <span className="px-3 py-1 rounded-full bg-[#335A79] text-xs font-semibold flex items-center gap-1.5">
               <span>{user.username}</span>
               <span className="text-[#C8A44D]">•</span>
               <span>{t(`shared.roles.${user.role}`)}</span>
             </span>
 
-            <LanguageSwitcher className="bg-[#18232E] text-white border-white/20" compact />
+            <LanguageSwitcher className="hidden md:inline-flex bg-[#18232E] text-white border-white/20" compact />
 
             <button
               type="button"

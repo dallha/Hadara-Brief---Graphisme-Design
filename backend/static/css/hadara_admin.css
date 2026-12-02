@@ -227,12 +227,31 @@ body.login-page {
         background: rgba(208, 162, 28, 0.1) !important;
     }
 
-    .table tbody td.action-checkbox,
-    .table thead th.action-checkbox-column {
-        display: inline-block !important;
-        vertical-align: middle !important;
-        margin-right: 0.5rem !important;
-        transform: scale(1.3) !important;
+    .table tbody td.action-checkbox {
+        display: flex !important;
+        align-items: center !important;
+        gap: 0.5rem !important;
+        width: 100% !important;
+        padding: 0.25rem 0 0.5rem 0 !important;
+        border-bottom: 1px dashed rgba(208, 162, 28, 0.25) !important;
+        margin-bottom: 0.4rem !important;
+        cursor: pointer !important;
+    }
+
+    input.action-select,
+    .table tbody td.action-checkbox input[type="checkbox"],
+    #action-toggle {
+        width: 22px !important;
+        height: 22px !important;
+        min-width: 22px !important;
+        min-height: 22px !important;
+        -webkit-appearance: checkbox !important;
+        appearance: checkbox !important;
+        accent-color: #D0A21C !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        position: static !important;
+        margin: 0 !important;
         cursor: pointer !important;
     }
 

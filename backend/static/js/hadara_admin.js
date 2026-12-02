@@ -25,6 +25,31 @@ document.addEventListener('DOMContentLoaded', function() {
         updateRowHighlight(tr, checkbox.checked);
     });
 
+    // Inject "Tout sélectionner" toggle on mobile changelist where thead is hidden
+    const actionsBar = document.querySelector('#changelist-form .actions');
+    const rowCheckboxes = document.querySelectorAll('#changelist-form input.action-select');
+    if (actionsBar && rowCheckboxes.length > 0 && !document.getElementById('hadara-mobile-select-all')) {
+        const wrap = document.createElement('label');
+        wrap.id = 'hadara-mobile-select-all';
+        wrap.style.cssText = 'display:inline-flex;align-items:center;gap:0.45rem;margin:0 0.75rem 0.5rem 0;font-size:0.85rem;font-weight:700;color:#D0A21C;cursor:pointer;';
+        const toggle = document.createElement('input');
+        toggle.type = 'checkbox';
+        toggle.style.cssText = 'width:20px;height:20px;-webkit-appearance:checkbox;appearance:checkbox;accent-color:#D0A21C;margin:0;';
+        toggle.addEventListener('change', function() {
+            rowCheckboxes.forEach(function(cb) {
+                cb.checked = toggle.checked;
+                cb.dispatchEvent(new Event('change', { bubbles: true }));
+                const row = cb.closest('tr');
+                if (row) updateRowHighlight(row, cb.checked);
+            });
+        });
+        const span = document.createElement('span');
+        span.textContent = '✓';
+        wrap.appendChild(toggle);
+        wrap.appendChild(span);
+        actionsBar.insertBefore(wrap, actionsBar.firstChild);
+    }
+
     document.addEventListener('change', function(e) {
         if (e.target.matches('.action-select, input[type="checkbox"]')) {
             const tr = e.target.closest('.table tbody tr');

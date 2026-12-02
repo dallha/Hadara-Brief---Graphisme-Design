@@ -146,7 +146,7 @@ export const QRCodeTool: React.FC<QRCodeToolProps> = ({ onGoToBrief }) => {
                 level="H"
                 includeMargin={false}
                 imageSettings={includeLogo ? {
-                  src: "/assets/logo-picto-Da8Z5ZPY.png", // Safe assumption since it was in dist/assets recently
+                  src: logoPicto,
                   height: 64,
                   width: 64,
                   excavate: true,

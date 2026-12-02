@@ -139,7 +139,11 @@ class BriefViewSet(viewsets.ModelViewSet):
         serializer.is_valid(raise_exception=True)
         old_status = instance.status
         self.perform_update(serializer)
-        send_status_email(instance, old_status, serializer.data.get('status'))
+        new_status = serializer.data.get('status')
+        send_status_email(instance, old_status, new_status)
+        if new_status and new_status != old_status:
+            from .telegram_bot import notify_brief_client_event
+            notify_brief_client_event(instance, _("ACTION CLIENT SUR BRIEF"))
         return Response(serializer.data, status=status.HTTP_200_OK)
 
     def update(self, request, *args, **kwargs):
@@ -211,55 +215,13 @@ class BriefViewSet(viewsets.ModelViewSet):
         
         # Send Notification via Official Telegram Bot
         if response.status_code == status.HTTP_201_CREATED:
-            telegram_token = os.getenv("TELEGRAM_BOT_TOKEN")
-            telegram_chat_id = os.getenv("TELEGRAM_CHAT_ID")
-            
-            if telegram_token and telegram_chat_id:
-                import threading
-                
-                def send_telegram_alert(data, token, chat_id):
-                    try:
-                        # Extraction des données
-                        dossier = data.get('id', 'N/A')
-                        client = data.get('clientName', 'N/A')
-                        orga = data.get('organization') or _('Particulier')
-                        wa_num = data.get('whatsapp', 'N/A')
-                        projet = data.get('projectType', 'N/A')
-                        format_tech = data.get('technicalFormat', '')
-                        evenement = data.get('contextDescription', 'N/A')[:50] + "..."
-                        livraison = data.get('desiredDeliveryDate', 'N/A')
-                        budget = data.get('budgetRange', 'N/A')
-                        urgence = _("Haute") if data.get('criticalDeadline') else _("Normale")
-                        
-                        # Message propre sans markdown ni emojis cassés
-                        titre = data.get('mainTitle', 'N/A')
-                        msg  = f"{_('NOUVEAU BRIEF RECU')}\n"
-                        msg += f"{'─' * 30}\n"
-                        msg += f"{_('N° Dossier')}      : {dossier}\n"
-                        msg += f"{_('Client')}          : {client} ({orga})\n"
-                        msg += f"{_('WhatsApp')}        : {wa_num}\n"
-                        msg += f"{_('Type de projet')}  : {projet.capitalize()}\n"
-                        msg += f"{_('Intitule')}        : {titre}\n"
-                        msg += f"{_('Format')}          : {format_tech}\n"
-                        msg += f"{_('Budget')}          : {budget}\n"
-                        msg += f"{_('Livraison')}       : {livraison}\n"
-                        msg += f"{_('Urgence')}         : {urgence}\n"
-                        msg += f"{'─' * 30}\n"
-                        frontend_url = os.getenv("FRONTEND_URL", "https://mrniass.dynv6.net").rstrip('/')
-                        msg += f"{_('Ouvrir')} : {frontend_url}/admin"
-                        
-                        url = f"https://api.telegram.org/bot{token}/sendMessage"
-                        payload = {
-                            "chat_id": chat_id,
-                            "text": msg,
-                        }
-                        requests.post(url, json=payload, timeout=5)
-                    except Exception as e:
-                        print(f"Erreur d'envoi Telegram asynchrone: {e}")
-                
-                # Launch thread
-                thread = threading.Thread(target=send_telegram_alert, args=(response.data, telegram_token, telegram_chat_id))
-                thread.start()
+            try:
+                from .telegram_bot import notify_new_brief
+                brief_obj = Brief.objects.filter(pk=response.data.get('id')).first()
+                if brief_obj:
+                    notify_new_brief(brief_obj)
+            except Exception as e:
+                print(f"Erreur d'envoi Telegram asynchrone: {e}")
 
             # Auto-trigger Hadara AI Workflow (async)
             try:
@@ -507,6 +469,14 @@ class PaymentViewSet(viewsets.ModelViewSet):
         if doc_id:
             qs = qs.filter(billing_document_id=doc_id)
         return qs
+
+    def perform_create(self, serializer):
+        payment = serializer.save()
+        try:
+            from .telegram_bot import notify_payment_received
+            notify_payment_received(payment)
+        except Exception:
+            pass
 
     def perform_create(self, serializer):
         # Ensure payment does not exceed invoice total

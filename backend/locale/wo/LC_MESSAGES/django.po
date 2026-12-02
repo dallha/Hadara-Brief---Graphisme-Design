@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 01:14+0000\n"
+"POT-Creation-Date: 2026-12-02 01:26+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -52,7 +52,7 @@ msgstr ""
 msgid "Aucun lien d'inspiration transmis par le client."
 msgstr ""
 
-#: api/admin.py:181 api/views.py:249 templates/admin/index.html:306
+#: api/admin.py:181 templates/admin/index.html:306
 msgid "Ouvrir"
 msgstr ""
 
@@ -467,9 +467,10 @@ msgstr ""
 msgid "Jeton invalide"
 msgstr ""
 
-#: api/auth_views.py:82 api/views.py:158 api/views.py:172 api/views.py:184
-#: api/views.py:353 api/views.py:358 api/views.py:364 api/views.py:373
-#: api/views.py:378 api/views.py:384 api/views.py:389
+#: api/auth_views.py:82 api/telegram_bot.py:434 api/telegram_bot.py:443
+#: api/telegram_bot.py:453 api/views.py:162 api/views.py:176 api/views.py:188
+#: api/views.py:315 api/views.py:320 api/views.py:326 api/views.py:335
+#: api/views.py:340 api/views.py:346 api/views.py:351
 msgid "Non autorisé"
 msgstr ""
 
@@ -573,6 +574,255 @@ msgstr ""
 msgid "Hadara Studio - Design Graphique & Stratégie Digitale"
 msgstr ""
 
+#: api/telegram_bot.py:83
+msgid "Nouveau"
+msgstr ""
+
+#: api/telegram_bot.py:84
+msgid "En attente"
+msgstr ""
+
+#: api/telegram_bot.py:85
+msgid "Devis envoyé"
+msgstr ""
+
+#: api/telegram_bot.py:86
+msgid "Acompte reçu"
+msgstr ""
+
+#: api/telegram_bot.py:87 templates/admin/index.html:234
+msgid "En création"
+msgstr ""
+
+#: api/telegram_bot.py:88
+msgid "Validation client"
+msgstr ""
+
+#: api/telegram_bot.py:89
+msgid "Commande validée"
+msgstr ""
+
+#: api/telegram_bot.py:90 templates/admin/index.html:236
+msgid "Terminé"
+msgstr ""
+
+#: api/telegram_bot.py:99
+msgid "📋 Briefs à traiter"
+msgstr ""
+
+#: api/telegram_bot.py:100
+msgid "🖨️ GraphistePrint"
+msgstr ""
+
+#: api/telegram_bot.py:103
+msgid "📊 Statistiques"
+msgstr ""
+
+#: api/telegram_bot.py:104 api/telegram_bot.py:138
+msgid "🌐 Ouvrir Admin"
+msgstr ""
+
+#: api/telegram_bot.py:113
+msgid "Particulier"
+msgstr ""
+
+#: api/telegram_bot.py:120
+msgid "Brief"
+msgstr ""
+
+#: api/telegram_bot.py:121 api/telegram_bot.py:158
+#: templates/admin/index.html:212 templates/admin/index.html:291
+msgid "Statut"
+msgstr ""
+
+#: api/telegram_bot.py:122 api/telegram_bot.py:159 api/telegram_bot.py:216
+#: templates/admin/index.html:210 templates/admin/index.html:289
+msgid "Client"
+msgstr ""
+
+#: api/telegram_bot.py:124
+msgid "Projet"
+msgstr ""
+
+#: api/telegram_bot.py:125
+msgid "Budget"
+msgstr ""
+
+#: api/telegram_bot.py:125
+msgid "Livraison"
+msgstr ""
+
+#: api/telegram_bot.py:130
+msgid "📤 Devis envoyé"
+msgstr ""
+
+#: api/telegram_bot.py:131
+msgid "💰 Acompte reçu"
+msgstr ""
+
+#: api/telegram_bot.py:134
+msgid "🎨 En création"
+msgstr ""
+
+#: api/telegram_bot.py:135
+msgid "✅ Terminé"
+msgstr ""
+
+#: api/telegram_bot.py:139 api/telegram_bot.py:174 api/telegram_bot.py:235
+#: api/telegram_bot.py:256
+msgid "⬅️ Menu"
+msgstr ""
+
+#: api/telegram_bot.py:156
+msgid "Commande GraphistePrint"
+msgstr ""
+
+#: api/telegram_bot.py:157 templates/admin/index.html:290
+msgid "Agence"
+msgstr ""
+
+#: api/telegram_bot.py:160
+msgid "Articles"
+msgstr ""
+
+#: api/telegram_bot.py:160
+msgid "Fichiers"
+msgstr ""
+
+#: api/telegram_bot.py:165
+msgid "🔍 À vérifier"
+msgstr ""
+
+#: api/telegram_bot.py:166
+msgid "🖨️ En production"
+msgstr ""
+
+#: api/telegram_bot.py:169
+msgid "📦 Prête retrait"
+msgstr ""
+
+#: api/telegram_bot.py:170
+msgid "✅ Livrée"
+msgstr ""
+
+#: api/telegram_bot.py:173
+msgid "🌐 Ouvrir Dashboard"
+msgstr ""
+
+#: api/telegram_bot.py:183
+msgid "NOUVEAU BRIEF REÇU"
+msgstr ""
+
+#: api/telegram_bot.py:195
+msgid "NOUVELLE COMMANDE GRAPHISTEPRINT"
+msgstr ""
+
+#: api/telegram_bot.py:201
+msgid "DEVIS ACCEPTÉ PAR LE CLIENT"
+msgstr ""
+
+#: api/telegram_bot.py:201
+msgid "DEVIS REFUSÉ PAR LE CLIENT"
+msgstr ""
+
+#: api/telegram_bot.py:214
+msgid "PAIEMENT ENREGISTRÉ"
+msgstr ""
+
+#: api/telegram_bot.py:215
+msgid "Document"
+msgstr ""
+
+#: api/telegram_bot.py:217
+msgid "Montant"
+msgstr ""
+
+#: api/telegram_bot.py:227
+msgid "Aucun brief en attente de traitement."
+msgstr ""
+
+#: api/telegram_bot.py:229 api/telegram_bot.py:281 api/telegram_bot.py:298
+msgid "Briefs à traiter"
+msgstr ""
+
+#: api/telegram_bot.py:248
+msgid "Aucune commande GraphistePrint en attente."
+msgstr ""
+
+#: api/telegram_bot.py:250 api/telegram_bot.py:300
+msgid "Commandes GraphistePrint à traiter"
+msgstr ""
+
+#: api/telegram_bot.py:280
+msgid "Statistiques Hadara Studio & GraphistePrint"
+msgstr ""
+
+#: api/telegram_bot.py:282
+msgid "Commandes Print actives"
+msgstr ""
+
+#: api/telegram_bot.py:283 templates/admin/index.html:103
+msgid "CA Facturé"
+msgstr ""
+
+#: api/telegram_bot.py:284 templates/admin/index.html:115
+msgid "CA Encaissé"
+msgstr ""
+
+#: api/telegram_bot.py:296
+msgid "Bot Hadara Studio & GraphistePrint"
+msgstr ""
+
+#: api/telegram_bot.py:297
+msgid "Commandes disponibles :"
+msgstr ""
+
+#: api/telegram_bot.py:299
+msgid "Détail & actions sur un brief"
+msgstr ""
+
+#: api/telegram_bot.py:301
+msgid "Détail & actions sur une commande"
+msgstr ""
+
+#: api/telegram_bot.py:302
+msgid "Indicateurs clés"
+msgstr ""
+
+#: api/telegram_bot.py:310
+msgid "Usage : /brief HAD-0001"
+msgstr ""
+
+#: api/telegram_bot.py:314 api/telegram_bot.py:371 api/telegram_bot.py:381
+msgid "Brief introuvable."
+msgstr ""
+
+#: api/telegram_bot.py:325
+msgid "Usage : /order GP-2026-000001"
+msgstr ""
+
+#: api/telegram_bot.py:329 api/telegram_bot.py:388 api/telegram_bot.py:407
+#: printshops/views.py:483 printshops/views.py:502 printshops/views.py:559
+#: printshops/views.py:672
+msgid "Commande introuvable."
+msgstr ""
+
+#: api/telegram_bot.py:338
+msgid "Commande inconnue. Tapez /help pour voir les commandes."
+msgstr ""
+
+#: api/telegram_bot.py:354
+msgid "Mis à jour"
+msgstr ""
+
+#: api/telegram_bot.py:357
+msgid "Menu Hadara Studio & GraphistePrint"
+msgstr ""
+
+#: api/telegram_bot.py:402
+msgid "Statut mis à jour via Telegram Bot"
+msgstr ""
+
 #: api/views.py:41
 #, python-format
 msgid "[Hadara Studio] Mise à jour de votre projet : %(title)s"
@@ -604,7 +854,7 @@ msgid ""
 "disponibles au téléchargement."
 msgstr ""
 
-#: api/views.py:59 api/views.py:284
+#: api/views.py:59 api/views.py:246
 #, python-format
 msgid "Bonjour %(name)s,"
 msgstr ""
@@ -623,7 +873,7 @@ msgstr ""
 msgid "Accéder à mon espace"
 msgstr ""
 
-#: api/views.py:63 api/views.py:289
+#: api/views.py:63 api/views.py:251
 msgid "L'équipe Hadara Studio."
 msgstr ""
 
@@ -631,97 +881,48 @@ msgstr ""
 msgid "Transition de statut non autorisée."
 msgstr ""
 
-#: api/views.py:225
-msgid "Particulier"
-msgstr ""
-
-#: api/views.py:232
-msgid "Haute"
-msgstr ""
-
-#: api/views.py:232
-msgid "Normale"
-msgstr ""
-
-#: api/views.py:236
-msgid "NOUVEAU BRIEF RECU"
-msgstr ""
-
-#: api/views.py:238
-msgid "N° Dossier"
-msgstr ""
-
-#: api/views.py:239 templates/admin/index.html:210
-#: templates/admin/index.html:289
-msgid "Client"
-msgstr ""
-
-#: api/views.py:240
-msgid "WhatsApp"
-msgstr ""
-
-#: api/views.py:241
-msgid "Type de projet"
-msgstr ""
-
-#: api/views.py:242
-msgid "Intitule"
-msgstr ""
-
-#: api/views.py:243
-msgid "Format"
-msgstr ""
-
-#: api/views.py:244
-msgid "Budget"
+#: api/views.py:146
+msgid "ACTION CLIENT SUR BRIEF"
 msgstr ""
 
 #: api/views.py:245
-msgid "Livraison"
-msgstr ""
-
-#: api/views.py:246
-msgid "Urgence"
-msgstr ""
-
-#: api/views.py:283
 msgid "[Hadara Studio] Confirmation de réception de votre brief"
 msgstr ""
 
-#: api/views.py:285
+#: api/views.py:247
 #, python-format
 msgid ""
 "Nous vous confirmons la bonne réception de votre demande (Projet: %(title)s)."
 msgstr ""
 
-#: api/views.py:286
+#: api/views.py:248
 msgid ""
 "Notre équipe va l'étudier avec attention. Vous recevrez très prochainement "
 "une estimation ou un devis détaillé."
 msgstr ""
 
-#: api/views.py:287
+#: api/views.py:249
 msgid ""
 "Vous pouvez suivre l'avancement de votre projet depuis votre espace client :"
 msgstr ""
 
-#: api/views.py:288
+#: api/views.py:250
 msgid "Mon espace projet"
 msgstr ""
 
-#: api/views.py:323
+#: api/views.py:285
 msgid "Messages missing"
 msgstr ""
 
-#: api/views.py:338
+#: api/views.py:300
 msgid "Texte manquant"
 msgstr ""
 
-#: api/views.py:438
+#: api/views.py:400
 msgid "Seul l'administrateur peut voir les statistiques."
 msgstr ""
 
-#: api/views.py:517
+#: api/views.py:487
 msgid "Payment amount exceeds outstanding balance."
 msgstr ""
 
@@ -1306,7 +1507,7 @@ msgstr ""
 msgid "Le contenu du fichier ne correspond pas au format .%(ext)s déclaré."
 msgstr ""
 
-#: printshops/storage.py:178 printshops/views.py:638
+#: printshops/storage.py:178 printshops/views.py:650
 msgid "Fichier introuvable sur le serveur."
 msgstr ""
 
@@ -1318,115 +1519,110 @@ msgstr ""
 msgid "Commande créée par le client"
 msgstr ""
 
-#: printshops/views.py:209 printshops/views.py:272
+#: printshops/views.py:215 printshops/views.py:278
 msgid "Commande introuvable ou jeton de suivi invalide."
 msgstr ""
 
-#: printshops/views.py:278
+#: printshops/views.py:284
 msgid "Action invalide. Utilisez 'accept' ou 'reject'."
 msgstr ""
 
-#: printshops/views.py:289
+#: printshops/views.py:295
 msgid "Aucun devis en attente de réponse pour cette commande."
-msgstr ""
-
-#: printshops/views.py:301
-#, python-format
-msgid "Devis %(ref)s accepté par le client"
 msgstr ""
 
 #: printshops/views.py:307
 #, python-format
+msgid "Devis %(ref)s accepté par le client"
+msgstr ""
+
+#: printshops/views.py:313
+#, python-format
 msgid "Devis %(ref)s refusé par le client"
 msgstr ""
 
-#: printshops/views.py:370 printshops/views.py:388
+#: printshops/views.py:382 printshops/views.py:400
 msgid "Agence introuvable."
 msgstr ""
 
-#: printshops/views.py:399
+#: printshops/views.py:411
 msgid "Agence archivée car elle possède des commandes associées."
 msgstr ""
 
-#: printshops/views.py:409
+#: printshops/views.py:421
 msgid "Agence supprimée avec succès."
 msgstr ""
 
-#: printshops/views.py:471 printshops/views.py:490 printshops/views.py:547
-#: printshops/views.py:660
-msgid "Commande introuvable."
-msgstr ""
-
-#: printshops/views.py:509
+#: printshops/views.py:521
 msgid "Membre d'équipe introuvable dans cette imprimerie."
 msgstr ""
 
-#: printshops/views.py:556
+#: printshops/views.py:568
 #, python-format
 msgid ""
 "Bonjour %(name)s, votre commande %(ref)s chez %(shop)s est actuellement : "
 "%(status)s. Suivi : %(url)s"
 msgstr ""
 
-#: printshops/views.py:596 printshops/views.py:630
+#: printshops/views.py:608 printshops/views.py:642
 msgid "Fichier introuvable."
 msgstr ""
 
-#: printshops/views.py:707
+#: printshops/views.py:719
 #, python-format
 msgid "Devis %(ref)s envoyé au client"
 msgstr ""
 
-#: printshops/views.py:731
+#: printshops/views.py:743
 msgid "Devis introuvable."
 msgstr ""
 
-#: printshops/views.py:737
+#: printshops/views.py:749
 msgid "Ce devis a déjà été converti en facture."
 msgstr ""
 
-#: printshops/views.py:764
+#: printshops/views.py:776
 #, python-format
 msgid "Facture générée depuis la commande %(ref)s"
 msgstr ""
 
-#: printshops/views.py:778
+#: printshops/views.py:790
 msgid "Frais supplémentaires"
 msgstr ""
 
-#: printshops/views.py:823 printshops/views.py:912
+#: printshops/views.py:835 printshops/views.py:924
 msgid "Membre introuvable."
 msgstr ""
 
-#: printshops/views.py:835 printshops/views.py:854
+#: printshops/views.py:847 printshops/views.py:866
 msgid "Rôle invalide."
 msgstr ""
 
-#: printshops/views.py:859
+#: printshops/views.py:871
 msgid "Le nom d'utilisateur est requis."
 msgstr ""
 
-#: printshops/views.py:868
+#: printshops/views.py:880
 msgid "Agence introuvable dans cette imprimerie."
 msgstr ""
 
-#: printshops/views.py:877
+#: printshops/views.py:889
 msgid "Un mot de passe est requis pour créer un nouvel utilisateur."
 msgstr ""
 
-#: printshops/views.py:884
+#: printshops/views.py:896
 msgid "Cet utilisateur est déjà membre de cette imprimerie."
 msgstr ""
 
-#: printshops/views.py:904
+#: printshops/views.py:916
 msgid "Identifiant de membre requis."
 msgstr ""
 
-#: printshops/views.py:917
+#: printshops/views.py:929
 msgid "Vous ne pouvez pas supprimer votre propre accès."
 msgstr ""
 
-#: printshops/views.py:922
+#: printshops/views.py:934
 msgid "Membre supprimé de l'équipe."
 msgstr ""
 
@@ -1459,16 +1655,8 @@ msgstr ""
 msgid "FCFA"
 msgstr ""
 
-#: templates/admin/index.html:103
-msgid "CA Facturé"
-msgstr ""
-
 #: templates/admin/index.html:107
 msgid "Voir Factures"
-msgstr ""
-
-#: templates/admin/index.html:115
-msgid "CA Encaissé"
 msgstr ""
 
 #: templates/admin/index.html:119
@@ -1535,10 +1723,6 @@ msgstr ""
 msgid "Type de Projet"
 msgstr ""
 
-#: templates/admin/index.html:212 templates/admin/index.html:291
-msgid "Statut"
-msgstr ""
-
 #: templates/admin/index.html:213
 msgid "Montant Estimé"
 msgstr ""
@@ -1557,14 +1741,6 @@ msgstr ""
 
 #: templates/admin/index.html:232
 msgid "Nouveau · À estimer"
-msgstr ""
-
-#: templates/admin/index.html:234
-msgid "En création"
-msgstr ""
-
-#: templates/admin/index.html:236
-msgid "Terminé"
 msgstr ""
 
 #: templates/admin/index.html:243
@@ -1593,10 +1769,6 @@ msgstr ""
 
 #: templates/admin/index.html:288
 msgid "Référence"
-msgstr ""
-
-#: templates/admin/index.html:290
-msgid "Agence"
 msgstr ""
 
 #: templates/admin/index.html:314

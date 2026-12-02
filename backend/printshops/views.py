@@ -181,6 +181,12 @@ class PublicBranchOrderCreateView(APIView):
                 default_private_storage.delete_file(path)
             raise
 
+        try:
+            from api.telegram_bot import notify_new_print_order
+            notify_new_print_order(order)
+        except Exception:
+            pass
+
         return Response(
             {
                 'id': str(order.id),
@@ -312,6 +318,12 @@ class PublicOrderQuoteResponseView(APIView):
                 to_status=order.status,
                 note=note,
             )
+
+        try:
+            from api.telegram_bot import notify_print_quote_response
+            notify_print_quote_response(order, quote, action)
+        except Exception:
+            pass
 
         return Response(
             {

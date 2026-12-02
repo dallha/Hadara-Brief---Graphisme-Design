@@ -16,11 +16,13 @@ router.register(r'billing/documents', BillingDocumentViewSet)
 router.register(r'billing/payments', PaymentViewSet)
 
 from .auth_views import AdminLoginView, AdminVerifyView, ClientLoginView
+from .telegram_bot import telegram_webhook_view
 
 urlpatterns = [
     path('', include(router.urls)),
     path('chat/', chat_api_view, name='chat-api'),
     path('ocr-correct/', ocr_correct_api_view, name='ocr-correct-api'),
+    path('telegram/webhook/', telegram_webhook_view, name='telegram-webhook'),
     path('auth/login/', AdminLoginView.as_view(), name='auth-login'),
     path('auth/verify/', AdminVerifyView.as_view(), name='auth-verify'),
     path('auth/client/login/', ClientLoginView.as_view(), name='auth-client-login'),

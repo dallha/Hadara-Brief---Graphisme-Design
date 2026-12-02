@@ -97,39 +97,79 @@ class BriefViewSet(viewsets.ModelViewSet):
         return [AdminOrClientTokenPermission()]
 
     def get_queryset(self):
+        import re
         qs = super().get_queryset()
         # AdminOrClientTokenPermission sets request.is_admin and request.client_whatsapp
         if hasattr(self.request, 'is_admin') and self.request.is_admin:
             return qs
         if hasattr(self.request, 'client_whatsapp') and self.request.client_whatsapp:
-            # Client can only see their own briefs, matching whatsapp partially or exactly
-            # Since whatsapp numbers might be formatted differently, we do an icontains or exact match
-            # For exact security we should match the exact stripped number
-            return qs.filter(whatsapp__icontains=self.request.client_whatsapp)
+            raw_phone = self.request.client_whatsapp.strip()
+            digits = re.sub(r'\D', '', raw_phone)
+            if len(digits) >= 9:
+                tail = digits[-9:]
+                # Match ignoring spaces/formatting by checking normalized digits in Python or icontains
+                matched_ids = [
+                    b.id for b in qs.only('id', 'whatsapp')
+                    if tail in re.sub(r'\D', '', b.whatsapp or '')
+                ]
+                return qs.filter(id__in=matched_ids)
+            return qs.filter(whatsapp__icontains=raw_phone)
         return qs.none()
 
-    def update(self, request, *args, **kwargs):
-        if not verify_admin_token(request):
-            return Response({"error": _("Non autorisé")}, status=status.HTTP_401_UNAUTHORIZED)
-        instance = self.get_object()
+    def _apply_client_safe_update(self, request, instance):
+        allowed_fields = {
+            'status',
+            'deliverableVersions',
+            'comments',
+            'activityLog',
+            'csatRating',
+            'csatComment',
+        }
+        filtered_data = {k: v for k, v in request.data.items() if k in allowed_fields}
+        if 'status' in filtered_data:
+            new_status = filtered_data['status']
+            if new_status != instance.status:
+                allowed_transitions = {
+                    'devis_envoye': {'acompte_recu'},
+                    'validation': {'termine', 'en_creation'},
+                }
+                if new_status not in allowed_transitions.get(instance.status, set()):
+                    return Response({"error": _("Transition de statut non autorisée.")}, status=status.HTTP_403_FORBIDDEN)
+        serializer = self.get_serializer(instance, data=filtered_data, partial=True)
+        serializer.is_valid(raise_exception=True)
         old_status = instance.status
-        kwargs['partial'] = True
-        response = super().update(request, *args, **kwargs)
-        if response.status_code == 200:
-            new_status = response.data.get('status')
-            send_status_email(instance, old_status, new_status)
-        return response
+        self.perform_update(serializer)
+        send_status_email(instance, old_status, serializer.data.get('status'))
+        return Response(serializer.data, status=status.HTTP_200_OK)
+
+    def update(self, request, *args, **kwargs):
+        if verify_admin_token(request):
+            instance = self.get_object()
+            old_status = instance.status
+            kwargs['partial'] = True
+            response = super().update(request, *args, **kwargs)
+            if response.status_code == 200:
+                new_status = response.data.get('status')
+                send_status_email(instance, old_status, new_status)
+            return response
+        if verify_client_token(request):
+            instance = self.get_object()
+            return self._apply_client_safe_update(request, instance)
+        return Response({"error": _("Non autorisé")}, status=status.HTTP_401_UNAUTHORIZED)
 
     def partial_update(self, request, *args, **kwargs):
-        if not verify_admin_token(request):
-            return Response({"error": _("Non autorisé")}, status=status.HTTP_401_UNAUTHORIZED)
-        instance = self.get_object()
-        old_status = instance.status
-        response = super().partial_update(request, *args, **kwargs)
-        if response.status_code == 200:
-            new_status = response.data.get('status')
-            send_status_email(instance, old_status, new_status)
-        return response
+        if verify_admin_token(request):
+            instance = self.get_object()
+            old_status = instance.status
+            response = super().partial_update(request, *args, **kwargs)
+            if response.status_code == 200:
+                new_status = response.data.get('status')
+                send_status_email(instance, old_status, new_status)
+            return response
+        if verify_client_token(request):
+            instance = self.get_object()
+            return self._apply_client_safe_update(request, instance)
+        return Response({"error": _("Non autorisé")}, status=status.HTTP_401_UNAUTHORIZED)
         
     @action(detail=True, methods=['get'])
     def download_pdf(self, request, pk=None):

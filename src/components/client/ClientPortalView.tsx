@@ -160,7 +160,9 @@ export const ClientPortalView: React.FC<ClientPortalViewProps> = ({
       ]
     };
 
+    setClientBriefs(prev => prev.map(b => b.id === updatedBrief.id ? updatedBrief : b));
     await onUpdateBriefEnriched(updatedBrief);
+    if (clientToken) await fetchClientBriefs(clientToken);
     alert(t('brief:clientPortal.alerts.versionApproved'));
   };
 
@@ -199,7 +201,9 @@ export const ClientPortalView: React.FC<ClientPortalViewProps> = ({
         ]
       };
 
+      setClientBriefs(prev => prev.map(b => b.id === updatedBrief.id ? updatedBrief : b));
       await onUpdateBriefEnriched(updatedBrief);
+      if (clientToken) await fetchClientBriefs(clientToken);
       setRevisionNote('');
       alert(t('brief:clientPortal.alerts.revisionSent'));
     } finally {
@@ -223,7 +227,9 @@ export const ClientPortalView: React.FC<ClientPortalViewProps> = ({
         ...(activeBrief.activityLog || [])
       ]
     };
+    setClientBriefs(prev => prev.map(b => b.id === updatedBrief.id ? updatedBrief : b));
     await onUpdateBriefEnriched(updatedBrief);
+    if (clientToken) await fetchClientBriefs(clientToken);
     alert(t('brief:clientPortal.alerts.quoteAccepted'));
   };
 

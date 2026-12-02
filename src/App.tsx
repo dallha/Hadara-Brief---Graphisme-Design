@@ -451,9 +451,14 @@ export default function App() {
 
   const handleUpdateStatus = async (briefId: string, status: BriefStatus, notes?: string) => {
     try {
+      const authToken = sessionStorage.getItem('hadara_admin_token') || '';
       const res = await fetch(`${API_BASE}/api/briefs/${briefId}/`, {
         method: 'PATCH',
-        headers: { 'Content-Type': 'application/json', ...getLanguageHeaders() },
+        headers: {
+          'Content-Type': 'application/json',
+          ...(authToken ? { 'Authorization': `Bearer ${authToken}` } : {}),
+          ...getLanguageHeaders(),
+        },
         body: JSON.stringify({ status, designerNotes: notes }),
       });
       const updated = res.ok ? (await res.json()) : null;
@@ -464,11 +469,12 @@ export default function App() {
   const handleUpdateBriefEnriched = async (updatedBrief: BriefData) => {
     setBriefs(prev => prev.map(b => b.id === updatedBrief.id ? updatedBrief : b));
     try {
+      const authToken = sessionStorage.getItem('hadara_admin_token') || localStorage.getItem('hadara_client_token') || '';
       const res = await fetch(`${API_BASE}/api/briefs/${updatedBrief.id}/`, {
         method: 'PATCH',
         headers: { 
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${sessionStorage.getItem('hadara_admin_token') || ''}`,
+          ...(authToken ? { 'Authorization': `Bearer ${authToken}` } : {}),
           ...getLanguageHeaders(),
         },
         body: JSON.stringify(updatedBrief),

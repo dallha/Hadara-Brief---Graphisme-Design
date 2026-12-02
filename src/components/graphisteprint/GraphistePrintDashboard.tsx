@@ -844,6 +844,51 @@ export const GraphistePrintDashboard: React.FC<{ onRequireAuth?: () => void }> =
     }
   };
 
+  const handleUpdateMember = async (
+    member: PrintShopUser,
+    updates: { role?: UserRole; is_active?: boolean }
+  ) => {
+    if (!token) return;
+    setTeamFeedback(null);
+    try {
+      const res = await fetch(`${API_BASE}/api/printshops/team/`, {
+        method: 'POST',
+        headers: buildAuthHeaders(token, true, selectedShopId || undefined),
+        body: JSON.stringify({
+          membership_id: member.id,
+          ...updates,
+        }),
+      });
+      if (!res.ok) throw new Error('team-update-failed');
+      setTeamFeedback({ type: 'success', text: t('dashboard.team.updatedSuccess') });
+      if (user) await fetchDashboardData(token, user.role);
+    } catch {
+      setTeamFeedback({ type: 'error', text: t('dashboard.team.updateError') });
+    }
+  };
+
+  const handleDeleteMember = async (member: PrintShopUser) => {
+    if (!token) return;
+    if (!window.confirm(t('dashboard.team.confirmDelete', { username: member.username }))) {
+      return;
+    }
+    setTeamFeedback(null);
+    try {
+      const res = await fetch(
+        `${API_BASE}/api/printshops/team/?membership_id=${encodeURIComponent(String(member.id))}`,
+        {
+          method: 'DELETE',
+          headers: buildAuthHeaders(token, false, selectedShopId || undefined),
+        }
+      );
+      if (!res.ok) throw new Error('team-delete-failed');
+      setTeamFeedback({ type: 'success', text: t('dashboard.team.deletedSuccess') });
+      if (user) await fetchDashboardData(token, user.role);
+    } catch {
+      setTeamFeedback({ type: 'error', text: t('dashboard.team.deleteError') });
+    }
+  };
+
   const filteredOrders = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return orders.filter((order) => {
@@ -1793,28 +1838,62 @@ export const GraphistePrintDashboard: React.FC<{ onRequireAuth?: () => void }> =
                 <p className="text-sm text-slate-500">{t('dashboard.team.empty')}</p>
               ) : (
                 <div className="divide-y divide-slate-100">
-                  {team.map((member) => (
-                    <div key={member.id} className="py-3 flex flex-wrap items-center justify-between gap-2">
-                      <div>
-                        <p className="font-bold text-sm text-[#172B3A]">{member.username}</p>
-                        <p className="text-xs text-slate-500">
-                          {t(`shared.roles.${member.role}`)}
-                          {member.branch_name ? ` · ${member.branch_name}` : ''}
-                        </p>
+                  {team.map((member) => {
+                    const isActive = member.is_active !== false;
+                    const isSelf = member.username === user.username;
+                    return (
+                      <div key={member.id} className="py-3 flex flex-wrap items-center justify-between gap-3">
+                        <div className="min-w-0">
+                          <p className="font-bold text-sm text-[#172B3A]">{member.username}</p>
+                          <p className="text-xs text-slate-500">
+                            {t(`shared.roles.${member.role}`)}
+                            {member.branch_name ? ` · ${member.branch_name}` : ''}
+                          </p>
+                        </div>
+                        <div className="flex items-center gap-2 flex-wrap">
+                          <select
+                            value={member.role}
+                            disabled={isSelf}
+                            onChange={(e) =>
+                              handleUpdateMember(member, { role: e.target.value as UserRole })
+                            }
+                            aria-label={t('dashboard.team.roleLabel')}
+                            className="px-2 py-1 rounded-lg border border-[#172B3A]/20 text-xs font-semibold text-[#172B3A] bg-[#F6F4EE]/60 disabled:opacity-60"
+                          >
+                            <option value="owner">{t('shared.roles.owner')}</option>
+                            <option value="manager">{t('shared.roles.manager')}</option>
+                            <option value="operator">{t('shared.roles.operator')}</option>
+                          </select>
+                          <button
+                            type="button"
+                            disabled={isSelf}
+                            onClick={() => handleUpdateMember(member, { is_active: !isActive })}
+                            title={t('dashboard.team.toggleActive')}
+                            className={`px-2.5 py-1 rounded-full text-[11px] font-bold transition-colors disabled:opacity-60 ${
+                              isActive
+                                ? 'bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-700'
+                                : 'bg-slate-200 hover:bg-slate-300 text-slate-600'
+                            }`}
+                          >
+                            {isActive
+                              ? t('dashboard.team.activeBadge')
+                              : t('dashboard.team.inactiveBadge')}
+                          </button>
+                          {!isSelf && (
+                            <button
+                              type="button"
+                              onClick={() => handleDeleteMember(member)}
+                              aria-label={t('dashboard.team.deleteButton')}
+                              title={t('dashboard.team.deleteButton')}
+                              className="p-1.5 rounded-lg border border-rose-200 hover:bg-rose-50 text-rose-600"
+                            >
+                              <Trash2 className="w-3.5 h-3.5" />
+                            </button>
+                          )}
+                        </div>
                       </div>
-                      <span
-                        className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
-                          member.is_active !== false
-                            ? 'bg-emerald-500/15 text-emerald-700'
-                            : 'bg-slate-200 text-slate-600'
-                        }`}
-                      >
-                        {member.is_active !== false
-                          ? t('dashboard.team.activeBadge')
-                          : t('dashboard.team.inactiveBadge')}
-                      </span>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
               )}
             </div>

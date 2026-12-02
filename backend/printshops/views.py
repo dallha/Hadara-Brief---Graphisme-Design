@@ -896,3 +896,29 @@ class TeamListManageView(APIView):
             PrintShopMembershipSerializer(membership).data,
             status=status.HTTP_201_CREATED,
         )
+
+    def delete(self, request):
+        membership_id = request.GET.get('membership_id') or request.data.get('membership_id')
+        if not membership_id:
+            return Response(
+                {'detail': _("Identifiant de membre requis.")},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+        target = PrintShopMembership.objects.filter(
+            id=membership_id, shop=request.printshop
+        ).first()
+        if target is None:
+            return Response(
+                {'detail': _("Membre introuvable.")},
+                status=status.HTTP_404_NOT_FOUND,
+            )
+        if target.user_id == request.user.id:
+            return Response(
+                {'detail': _("Vous ne pouvez pas supprimer votre propre accès.")},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+        target.delete()
+        return Response(
+            {'deleted': True, 'detail': _("Membre supprimé de l'équipe.")},
+            status=status.HTTP_200_OK,
+        )

@@ -429,7 +429,14 @@
       "addError": "Impossible d'ajouter le membre.",
       "empty": "Aucun membre dans l'équipe.",
       "activeBadge": "Actif",
-      "inactiveBadge": "Inactif"
+      "inactiveBadge": "Inactif",
+      "toggleActive": "Activer / Désactiver",
+      "updatedSuccess": "Membre mis à jour.",
+      "updateError": "Impossible de mettre à jour ce membre.",
+      "confirmDelete": "Retirer « {{username}} » de l’équipe ?",
+      "deletedSuccess": "Membre retiré de l’équipe.",
+      "deleteError": "Impossible de retirer ce membre.",
+      "deleteButton": "Retirer le membre"
     }
   }
 }

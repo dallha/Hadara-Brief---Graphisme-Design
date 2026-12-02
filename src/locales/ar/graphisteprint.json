@@ -429,7 +429,14 @@
       "addError": "تعذر إضافة العضو.",
       "empty": "لا يوجد أعضاء في الفريق.",
       "activeBadge": "نشط",
-      "inactiveBadge": "غير نشط"
+      "inactiveBadge": "غير نشط",
+      "toggleActive": "تفعيل / تعطيل",
+      "updatedSuccess": "تم تحديث العضو.",
+      "updateError": "تعذر تحديث هذا العضو.",
+      "confirmDelete": "هل تريد إزالة « {{username}} » من الفريق؟",
+      "deletedSuccess": "تمت إزالة العضو من الفريق.",
+      "deleteError": "تعذر إزالة هذا العضو.",
+      "deleteButton": "إزالة العضو"
     }
   }
 }

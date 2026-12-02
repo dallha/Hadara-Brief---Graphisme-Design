@@ -396,12 +396,20 @@ class PrintShopsAPITests(APITestCase):
 
         toggle = self.client.post(
             '/api/printshops/team/',
-            {'membership_id': new_mem_id},
+            {'membership_id': new_mem_id, 'role': 'manager'},
             format='json',
             **self._auth_headers(token_own),
         )
         self.assertEqual(toggle.status_code, status.HTTP_200_OK)
         self.assertFalse(toggle.data['is_active'])
+        self.assertEqual(toggle.data['role'], 'manager')
+
+        del_mem = self.client.delete(
+            f'/api/printshops/team/?membership_id={new_mem_id}',
+            **self._auth_headers(token_own),
+        )
+        self.assertEqual(del_mem.status_code, status.HTTP_200_OK)
+        self.assertTrue(del_mem.data['deleted'])
 
     def test_quote_accept_reject_and_convert_to_billing_document(self):
         create_resp = self._create_public_order()

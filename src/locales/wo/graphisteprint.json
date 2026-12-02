@@ -429,7 +429,14 @@
       "addError": "Yokk gi antuwul.",
       "empty": "Amul benn liggéeykat.",
       "activeBadge": "Mi ngi liggéey",
-      "inactiveBadge": "Taxaw na"
+      "inactiveBadge": "Taxaw na",
+      "toggleActive": "Tàkk / Fay",
+      "updatedSuccess": "Nit ki yeesal nañu ko.",
+      "updateError": "Mënuloo yeesal nit kii.",
+      "confirmDelete": "Ndax bëgg nga génne « {{username}} » ci mbooloo mi?",
+      "deletedSuccess": "Génne nañu nit ki ci mbooloo mi.",
+      "deleteError": "Mënuloo génne nit kii.",
+      "deleteButton": "Génne nit ki"
     }
   }
 }

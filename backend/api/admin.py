@@ -35,7 +35,9 @@ def _hadara_each_context(self, request):
         en_retard = docs.filter(payment_status='en_retard').count()
         
         active_products = StoreProduct.objects.filter(visible=True).count()
-        latest_briefs = list(Brief.objects.order_by('-created_at')[:6])
+        latest_briefs = list(
+            Brief.objects.exclude(status__in=['termine', 'commande_validee']).order_by('-created_at')[:6]
+        )
     except Exception:
         pending = all_briefs = active_products = 0
         ca_facture = ca_encaisse = ca_restant = en_retard = 0

@@ -4,6 +4,7 @@ import { QRCodeCanvas } from 'qrcode.react';
 import { motion } from 'framer-motion';
 import { QrCode, Download, Link as LinkIcon, Settings2, Sparkles, ArrowRight, PaintBucket } from 'lucide-react';
 import { ToolsNav } from './ToolsNav';
+import logoPicto from '../assets/logos/logo-picto.png';
 
 interface QRCodeToolProps {
   onGoToBrief: () => void;

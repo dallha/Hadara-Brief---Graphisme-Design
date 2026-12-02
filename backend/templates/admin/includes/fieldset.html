@@ -1,4 +1,4 @@
-{% load jazzmin %}
+{% load i18n jazzmin %}
 {% if card %}
 <div class="card {{ fieldset.classes|cut:"collapse" }}">
     {% if card_header and fieldset.name %}
@@ -15,8 +15,41 @@
     </div>
     {%endif%}
 
-    <div class="p-5{% if fieldset.name %} card-body{% endif %}">
+    <div class="p-3 p-md-5{% if fieldset.name %} card-body{% endif %}">
 {% endif %}
+
+<style>
+@media (max-width: 767px) {
+    .card-body,
+    .form-group,
+    .col-sm-9,
+    .col-sm-7,
+    .col-sm-3,
+    .fieldBox,
+    .readonly,
+    .flex-container {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding-left: 0.5rem !important;
+        padding-right: 0.5rem !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+    }
+    .form-group > .row {
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+    .form-group > .row > .col-auto {
+        flex: 0 0 100% !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+    .readonly {
+        overflow-x: auto;
+        word-wrap: break-word;
+    }
+}
+</style>
 
     {% for line in fieldset %}
     <div class="form-group{% if line.fields|length == 1 and line.errors %} errors{% endif %}{% if not line.has_visible_field %} hidden{% endif %}{% for field in line %}{% if field.field.name %} field-{{ field.field.name }}{% endif %}{% endfor %}">

@@ -7,64 +7,128 @@
 
 {% block breadcrumbs %}
 <ol class="breadcrumb">
-    <li class="breadcrumb-item"><a href="{% url 'admin:index' %}">Hadara Studio</a></li>
-    <li class="breadcrumb-item active">Cockpit OperatIonnel</li>
+    <li class="breadcrumb-item"><a href="{% url 'admin:index' %}">{% trans "Hadara Studio" %}</a></li>
+    <li class="breadcrumb-item active">{% trans "Cockpit Opérationnel" %}</li>
 </ol>
 {% endblock %}
 
 {% block content %}
 
+<style>
+.hadara-quick-actions .btn {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    white-space: normal;
+    word-break: break-word;
+}
+@media (max-width: 767px) {
+    .hadara-kpi-row {
+        margin-left: -0.35rem;
+        margin-right: -0.35rem;
+    }
+    .hadara-kpi-row > [class*="col-"] {
+        padding-left: 0.35rem;
+        padding-right: 0.35rem;
+    }
+    .small-box {
+        margin-bottom: 0.75rem;
+    }
+    .small-box .inner {
+        padding: 0.75rem 0.65rem;
+        min-width: 0;
+    }
+    .small-box .inner h3 {
+        font-size: 1.15rem !important;
+        line-height: 1.25;
+        word-break: break-word;
+    }
+    .small-box .inner p {
+        font-size: 0.8rem;
+        margin-bottom: 0;
+    }
+    .small-box .icon {
+        display: none;
+    }
+    .hadara-quick-actions {
+        margin-left: -0.35rem;
+        margin-right: -0.35rem;
+    }
+    .hadara-quick-actions > [class*="col-"] {
+        padding-left: 0.35rem;
+        padding-right: 0.35rem;
+        margin-bottom: 0.7rem !important;
+    }
+    .hadara-quick-actions .btn {
+        padding: 0.75rem 0.45rem !important;
+        font-size: 0.85rem;
+    }
+    .hadara-quick-actions .btn i {
+        font-size: 1.4rem;
+    }
+    .card-body {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding-left: 0.5rem !important;
+        padding-right: 0.5rem !important;
+        min-width: 0 !important;
+    }
+}
+</style>
+
 <!-- ===== SALUTATION COCKPIT ===== -->
 <div class="mb-4 p-3 rounded" style="background: linear-gradient(135deg, #151F2E 0%, #1B2636 100%); border: 1px solid rgba(245, 158, 11, 0.25); border-left: 4px solid #f59e0b;">
     <div class="d-flex justify-content-between align-items-center">
         <div>
-            <h4 class="mb-1" style="color: #F5F5F5; font-weight: 700;">Bonjour El Hadji 👋</h4>
-            <p class="mb-0 text-muted small" style="color: #94A3B8 !important;">Voici ce qui mérite votre attention aujourd'hui dans Hadara Studio.</p>
+            <h4 class="mb-1" style="color: #F5F5F5; font-weight: 700;">{% trans "Bonjour El Hadji 👋" %}</h4>
+            <p class="mb-0 text-muted small" style="color: #94A3B8 !important;">{% trans "Voici ce qui mérite votre attention aujourd'hui dans Hadara Studio." %}</p>
         </div>
         <div class="d-none d-sm-block">
             <span class="badge px-3 py-2" style="background: rgba(245, 158, 11, 0.15); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.3);">
-                <i class="fas fa-database mr-1"></i> Neon PostgreSQL
+                <i class="fas fa-database mr-1"></i> {% trans "Neon PostgreSQL" %}
             </span>
         </div>
     </div>
 </div>
 
 <!-- ===== KPI FINANCIERS ===== -->
-<h5 class="mb-3 text-muted"><i class="fas fa-chart-line mr-2"></i> Dashboard Financier</h5>
-<div class="row mb-4">
+<h5 class="mb-3 text-muted"><i class="fas fa-chart-line mr-2"></i> {% trans "Dashboard Financier" %}</h5>
+<div class="row mb-4 hadara-kpi-row">
     <div class="col-lg-3 col-6 mb-3">
         <div class="small-box bg-info">
             <div class="inner">
-                <h3 style="font-size:1.5rem;">{{ kpi_ca_facture }}&thinsp;<sup style="font-size:11px">FCFA</sup></h3>
-                <p>CA Facturé</p>
+                <h3 style="font-size:1.5rem;">{{ kpi_ca_facture }}&thinsp;<sup style="font-size:11px">{% trans "FCFA" %}</sup></h3>
+                <p>{% trans "CA Facturé" %}</p>
             </div>
             <div class="icon"><i class="fas fa-file-invoice-dollar"></i></div>
             <a href="{% url 'admin:api_billingdocument_changelist' %}?type=facture" class="small-box-footer">
-                Voir Factures <i class="fas fa-arrow-circle-right ml-1"></i>
+                {% trans "Voir Factures" %} <i class="fas fa-arrow-circle-right ml-1"></i>
             </a>
         </div>
     </div>
     <div class="col-lg-3 col-6 mb-3">
         <div class="small-box bg-success">
             <div class="inner">
-                <h3 style="font-size:1.5rem;">{{ kpi_ca_encaisse }}&thinsp;<sup style="font-size:11px">FCFA</sup></h3>
-                <p>CA Encaissé</p>
+                <h3 style="font-size:1.5rem;">{{ kpi_ca_encaisse }}&thinsp;<sup style="font-size:11px">{% trans "FCFA" %}</sup></h3>
+                <p>{% trans "CA Encaissé" %}</p>
             </div>
             <div class="icon"><i class="fas fa-coins"></i></div>
             <a href="{% url 'admin:api_payment_changelist' %}" class="small-box-footer">
-                Voir Paiements <i class="fas fa-arrow-circle-right ml-1"></i>
+                {% trans "Voir Paiements" %} <i class="fas fa-arrow-circle-right ml-1"></i>
             </a>
         </div>
     </div>
     <div class="col-lg-3 col-6 mb-3">
         <div class="small-box bg-warning">
             <div class="inner">
-                <h3 style="font-size:1.5rem;">{{ kpi_ca_restant }}&thinsp;<sup style="font-size:11px">FCFA</sup></h3>
-                <p>À Encaisser</p>
+                <h3 style="font-size:1.5rem;">{{ kpi_ca_restant }}&thinsp;<sup style="font-size:11px">{% trans "FCFA" %}</sup></h3>
+                <p>{% trans "À Encaisser" %}</p>
             </div>
             <div class="icon"><i class="fas fa-hand-holding-usd"></i></div>
             <a href="{% url 'admin:api_billingdocument_changelist' %}?payment_status=en_attente" class="small-box-footer">
-                Voir Impayés <i class="fas fa-arrow-circle-right ml-1"></i>
+                {% trans "Voir Impayés" %} <i class="fas fa-arrow-circle-right ml-1"></i>
             </a>
         </div>
     </div>
@@ -72,28 +136,28 @@
         <div class="small-box bg-danger">
             <div class="inner">
                 <h3 style="font-size:1.5rem;">{{ kpi_en_retard }}</h3>
-                <p>Factures en Retard</p>
+                <p>{% trans "Factures en Retard" %}</p>
             </div>
             <div class="icon"><i class="fas fa-exclamation-triangle"></i></div>
             <a href="{% url 'admin:api_billingdocument_changelist' %}?payment_status=en_retard" class="small-box-footer">
-                Voir Retards <i class="fas fa-arrow-circle-right ml-1"></i>
+                {% trans "Voir Retards" %} <i class="fas fa-arrow-circle-right ml-1"></i>
             </a>
         </div>
     </div>
 </div>
 
 <!-- ===== KPI OPÉRATIONNELS ===== -->
-<h5 class="mb-3 text-muted"><i class="fas fa-cubes mr-2"></i> Activité Opérationnelle</h5>
-<div class="row mb-4">
+<h5 class="mb-3 text-muted"><i class="fas fa-cubes mr-2"></i> {% trans "Activité Opérationnelle" %}</h5>
+<div class="row mb-4 hadara-kpi-row">
     <div class="col-lg-4 col-12 mb-3">
         <div class="small-box bg-warning">
             <div class="inner">
                 <h3>{{ kpi_pending_briefs }}</h3>
-                <p>Nouveaux Briefs</p>
+                <p>{% trans "Nouveaux Briefs" %}</p>
             </div>
             <div class="icon"><i class="fas fa-envelope-open-text"></i></div>
             <a href="{% url 'admin:api_brief_changelist' %}" class="small-box-footer">
-                Traiter <i class="fas fa-arrow-circle-right ml-1"></i>
+                {% trans "Traiter" %} <i class="fas fa-arrow-circle-right ml-1"></i>
             </a>
         </div>
     </div>
@@ -101,11 +165,11 @@
         <div class="small-box bg-info">
             <div class="inner">
                 <h3>{{ kpi_active_products }}</h3>
-                <p>Produits en Store</p>
+                <p>{% trans "Produits en Store" %}</p>
             </div>
             <div class="icon"><i class="fas fa-store"></i></div>
             <a href="{% url 'admin:api_storeproduct_changelist' %}" class="small-box-footer">
-                Gérer Store <i class="fas fa-arrow-circle-right ml-1"></i>
+                {% trans "Gérer Store" %} <i class="fas fa-arrow-circle-right ml-1"></i>
             </a>
         </div>
     </div>
@@ -113,11 +177,11 @@
         <div class="small-box bg-secondary">
             <div class="inner">
                 <h3>{{ kpi_all_briefs }}</h3>
-                <p>Total Briefs Studio</p>
+                <p>{% trans "Total Briefs Studio" %}</p>
             </div>
             <div class="icon"><i class="fas fa-folder-open"></i></div>
             <a href="{% url 'admin:api_brief_changelist' %}" class="small-box-footer">
-                Historique <i class="fas fa-arrow-circle-right ml-1"></i>
+                {% trans "Historique" %} <i class="fas fa-arrow-circle-right ml-1"></i>
             </a>
         </div>
     </div>
@@ -127,13 +191,13 @@
 <div class="row mb-4">
     <div class="col-12">
         <div class="card card-primary card-outline">
-            <div class="card-header d-flex justify-content-between align-items-center">
+            <div class="card-header d-flex flex-wrap justify-content-between align-items-center" style="gap: 0.5rem;">
                 <h3 class="card-title font-weight-bold" style="color: #f59e0b;">
-                    <i class="fas fa-fire text-danger mr-2"></i>🔥 À traiter maintenant
+                    <i class="fas fa-fire text-danger mr-2"></i>🔥 {% trans "À traiter maintenant" %}
                 </h3>
                 <div class="card-tools">
                     <a href="{% url 'admin:api_brief_changelist' %}" class="btn btn-sm btn-primary">
-                        Tous les briefs <i class="fas fa-arrow-right ml-1"></i>
+                        {% trans "Tous les briefs" %} <i class="fas fa-arrow-right ml-1"></i>
                     </a>
                 </div>
             </div>
@@ -142,13 +206,13 @@
                     <table class="table table-hover mb-0">
                         <thead>
                             <tr>
-                                <th>ID</th>
-                                <th>Client</th>
-                                <th>Type de Projet</th>
-                                <th>Statut</th>
-                                <th>Montant Estimé</th>
-                                <th>Date</th>
-                                <th class="text-right">Action</th>
+                                <th>{% trans "ID" %}</th>
+                                <th>{% trans "Client" %}</th>
+                                <th>{% trans "Type de Projet" %}</th>
+                                <th>{% trans "Statut" %}</th>
+                                <th>{% trans "Montant Estimé" %}</th>
+                                <th>{% trans "Date" %}</th>
+                                <th class="text-right">{% trans "Action" %}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -159,29 +223,32 @@
                                     <strong>{{ brief.client_name }}</strong>
                                     {% if brief.email %}<br><small class="text-muted">{{ brief.email }}</small>{% endif %}
                                 </td>
-                                <td><small class="badge badge-secondary">{{ brief.project_type|default:"Projet Créatif" }}</small></td>
+                                <td>
+                                    {% trans "Projet Créatif" as default_project_type %}
+                                    <small class="badge badge-secondary">{{ brief.project_type|default:default_project_type }}</small>
+                                </td>
                                 <td>
                                     {% if brief.status == 'nouveau' or brief.status == 'pending' %}
-                                        <span class="badge badge-warning">Nouveau · À estimer</span>
+                                        <span class="badge badge-warning">{% trans "Nouveau · À estimer" %}</span>
                                     {% elif brief.status == 'in_progress' %}
-                                        <span class="badge badge-info">En création</span>
+                                        <span class="badge badge-info">{% trans "En création" %}</span>
                                     {% elif brief.status == 'completed' %}
-                                        <span class="badge badge-success">Terminé</span>
+                                        <span class="badge badge-success">{% trans "Terminé" %}</span>
                                     {% else %}
                                         <span class="badge badge-secondary">{{ brief.status }}</span>
                                     {% endif %}
                                 </td>
                                 <td>
                                     {% if brief.status == 'nouveau' %}
-                                        <span class="text-muted small">À deviser</span>
+                                        <span class="text-muted small">{% trans "À deviser" %}</span>
                                     {% else %}
-                                        <span class="text-muted small">Via Facture</span>
+                                        <span class="text-muted small">{% trans "Via Facture" %}</span>
                                     {% endif %}
                                 </td>
                                 <td><small class="text-muted">{{ brief.created_at|date:"d/m/Y H:i" }}</small></td>
                                 <td class="text-right">
                                     <a href="{% url 'admin:api_brief_change' brief.id %}" class="btn btn-xs btn-primary">
-                                        Ouvrir le brief <i class="fas fa-arrow-right ml-1"></i>
+                                        {% trans "Ouvrir le brief" %} <i class="fas fa-arrow-right ml-1"></i>
                                     </a>
                                 </td>
                             </tr>
@@ -189,7 +256,7 @@
                             <tr>
                                 <td colspan="7" class="text-center py-4 text-muted">
                                     <i class="fas fa-check-circle text-success fa-2x mb-2 d-block"></i>
-                                    Tous les briefs ont été traités ! Aucun nouveau brief en attente.
+                                    {% trans "Tous les briefs ont été traités ! Aucun nouveau brief en attente." %}
                                 </td>
                             </tr>
                             {% endfor %}
@@ -207,44 +274,44 @@
     <div class="col-lg-8 mb-4">
         <div class="card card-outline card-info">
             <div class="card-header">
-                <h5 class="card-title m-0 font-weight-bold"><i class="fas fa-cubes mr-2"></i> Modules Hadara Manager</h5>
+                <h5 class="card-title m-0 font-weight-bold"><i class="fas fa-cubes mr-2"></i> {% trans "Modules Hadara Manager" %}</h5>
             </div>
             <div class="card-body">
-                <div class="row text-center">
+                <div class="row text-center hadara-quick-actions">
                     <div class="col-sm-4 col-6 mb-3">
                         <a href="{% url 'admin:api_brief_changelist' %}" class="btn btn-block btn-outline-warning p-3">
                             <i class="fas fa-file-signature fa-2x mb-2 d-block"></i>
-                            <strong>Briefs & Projets</strong>
+                            <strong>{% trans "Briefs & Projets" %}</strong>
                         </a>
                     </div>
                     <div class="col-sm-4 col-6 mb-3">
                         <a href="{% url 'admin:api_storeproduct_changelist' %}" class="btn btn-block btn-outline-info p-3">
                             <i class="fas fa-store fa-2x mb-2 d-block"></i>
-                            <strong>Hadara Store</strong>
+                            <strong>{% trans "Hadara Store" %}</strong>
                         </a>
                     </div>
                     <div class="col-sm-4 col-6 mb-3">
                         <a href="{% url 'admin:api_portfolioitem_changelist' %}" class="btn btn-block btn-outline-success p-3">
                             <i class="fas fa-palette fa-2x mb-2 d-block"></i>
-                            <strong>Portfolio</strong>
+                            <strong>{% trans "Portfolio" %}</strong>
                         </a>
                     </div>
                     <div class="col-sm-4 col-6 mb-3">
                         <a href="{% url 'admin:api_template_changelist' %}" class="btn btn-block btn-outline-warning p-3">
                             <i class="fas fa-layer-group fa-2x mb-2 d-block"></i>
-                            <strong>Modèles de Brief</strong>
+                            <strong>{% trans "Modèles de Brief" %}</strong>
                         </a>
                     </div>
                     <div class="col-sm-4 col-6 mb-3">
                         <a href="{% url 'admin:printshops_printorder_changelist' %}" class="btn btn-block btn-outline-info p-3">
                             <i class="fas fa-print fa-2x mb-2 d-block"></i>
-                            <strong>GraphistePrint</strong>
+                            <strong>{% trans "GraphistePrint" %}</strong>
                         </a>
                     </div>
                     <div class="col-sm-4 col-6 mb-3">
                         <a href="{% url 'admin:auth_user_changelist' %}" class="btn btn-block btn-outline-secondary p-3">
                             <i class="fas fa-users-cog fa-2x mb-2 d-block"></i>
-                            <strong>Utilisateurs & Accès</strong>
+                            <strong>{% trans "Utilisateurs & Accès" %}</strong>
                         </a>
                     </div>
                 </div>
@@ -256,7 +323,7 @@
     <div class="col-lg-4 mb-4">
         <div class="card card-outline card-secondary">
             <div class="card-header">
-                <h5 class="card-title m-0 font-weight-bold"><i class="fas fa-history mr-2"></i> Dernières modifications</h5>
+                <h5 class="card-title m-0 font-weight-bold"><i class="fas fa-history mr-2"></i> {% trans "Dernières modifications" %}</h5>
             </div>
             <div class="card-body p-2">
                 {% get_admin_log 8 as admin_log for_user user %}
@@ -279,13 +346,13 @@
                                 {% else %}
                                     <span class="d-block font-weight-bold small text-light">{{ entry.object_repr }}</span>
                                 {% endif %}
-                                <small class="text-muted">{{ entry.action_time|timesince }} ago</small>
+                                <small class="text-muted">{% blocktrans with time=entry.action_time|timesince %}{{ time }} ago{% endblocktrans %}</small>
                             </div>
                         </li>
                         {% endfor %}
                     </ul>
                 {% else %}
-                    <p class="text-muted text-center py-3">Aucune action récente.</p>
+                    <p class="text-muted text-center py-3">{% trans "Aucune action récente." %}</p>
                 {% endif %}
             </div>
         </div>

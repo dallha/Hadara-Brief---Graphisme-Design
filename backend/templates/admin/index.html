@@ -268,6 +268,61 @@
     </div>
 </div>
 
+<!-- ===== COMMANDES GRAPHISTEPRINT À TRAITER ===== -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card card-outline card-info">
+            <div class="card-header d-flex justify-content-between align-items-center hadara-card-header-wrap">
+                <h5 class="card-title m-0 font-weight-bold">
+                    <i class="fas fa-print text-info mr-2"></i> {% trans "GraphistePrint — Commandes à traiter" %} ({{ kpi_pending_print_orders }})
+                </h5>
+                <a href="{% url 'admin:printshops_printorder_changelist' %}" class="btn btn-sm btn-outline-info">
+                    {% trans "Voir toutes les commandes" %} <i class="fas fa-arrow-right ml-1"></i>
+                </a>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover table-striped m-0">
+                        <thead>
+                            <tr>
+                                <th>{% trans "Référence" %}</th>
+                                <th>{% trans "Client" %}</th>
+                                <th>{% trans "Agence" %}</th>
+                                <th>{% trans "Statut" %}</th>
+                                <th>{% trans "Date" %}</th>
+                                <th class="text-right">{% trans "Action" %}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for order in kpi_latest_print_orders %}
+                            <tr>
+                                <td><strong>{{ order.reference }}</strong></td>
+                                <td>{{ order.customer_name }}</td>
+                                <td><span class="badge badge-dark">{{ order.branch.name }}</span></td>
+                                <td><span class="badge badge-info">{{ order.get_status_display }}</span></td>
+                                <td><small class="text-muted">{{ order.created_at|date:"d/m/Y H:i" }}</small></td>
+                                <td class="text-right">
+                                    <a href="{% url 'admin:printshops_printorder_change' order.id %}" class="btn btn-xs btn-info">
+                                        {% trans "Ouvrir" %} <i class="fas fa-arrow-right ml-1"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="6" class="text-center py-4 text-muted">
+                                    <i class="fas fa-check-circle text-success fa-2x mb-2 d-block"></i>
+                                    {% trans "Aucune commande GraphistePrint en attente de traitement." %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
 <!-- ===== MODULES ET ACTIONS RAPIDES ===== -->
 <div class="row">
     <!-- Raccourcis Métier -->

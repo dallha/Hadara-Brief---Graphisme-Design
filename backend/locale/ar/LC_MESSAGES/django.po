@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 00:44+0000\n"
+"POT-Creation-Date: 2026-12-02 01:14+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -19,87 +19,87 @@ msgstr ""
 "Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
 "&& n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
 
-#: api/admin.py:77
+#: api/admin.py:94
 msgid "Enregistrez le brief pour afficher le gestionnaire de fichiers client."
-msgstr ""
-
-#: api/admin.py:115
-#, python-format
-msgid "🖼️ Fichiers Client Reçus (%(count)d)"
-msgstr ""
-
-#: api/admin.py:121
-msgid "Aucun fichier client téléversé."
 msgstr ""
 
 #: api/admin.py:132
 #, python-format
+msgid "🖼️ Fichiers Client Reçus (%(count)d)"
+msgstr ""
+
+#: api/admin.py:138
+msgid "Aucun fichier client téléversé."
+msgstr ""
+
+#: api/admin.py:149
+#, python-format
 msgid "Fichier Client #%(num)d"
 msgstr ""
 
-#: api/admin.py:133
+#: api/admin.py:150
 msgid "✓ Document/Visuel sécurisé"
 msgstr ""
 
-#: api/admin.py:134
+#: api/admin.py:151
 msgid "👁️ Voir Fichier"
 msgstr ""
 
-#: api/admin.py:155
+#: api/admin.py:172
 #, python-format
 msgid "🔗 Liens d'Inspiration & Références (%(count)d)"
 msgstr ""
 
-#: api/admin.py:161
+#: api/admin.py:178
 msgid "Aucun lien d'inspiration transmis par le client."
 msgstr ""
 
-#: api/admin.py:164 api/views.py:209
+#: api/admin.py:181 api/views.py:249 templates/admin/index.html:306
 msgid "Ouvrir"
 msgstr ""
 
-#: api/admin.py:182
+#: api/admin.py:199
 msgid "Enregistrez le brief pour publier des maquettes."
 msgstr ""
 
-#: api/admin.py:203
+#: api/admin.py:220
 msgid "Aucune maquette publiée pour le moment"
 msgstr ""
 
-#: api/admin.py:204
+#: api/admin.py:221
 msgid ""
 "Publiez votre première proposition visuelle V1 à destination du Portail "
 "Client."
 msgstr ""
 
-#: api/admin.py:210 api/admin.py:259 api/admin.py:347
+#: api/admin.py:227 api/admin.py:276 api/admin.py:364
 #, python-format
 msgid "Maquette V%(num)d"
 msgstr ""
 
-#: api/admin.py:215
+#: api/admin.py:232
 msgid "🟢 Approuvé par le Client"
 msgstr ""
 
-#: api/admin.py:215
+#: api/admin.py:232
 msgid "🟡 En Révision Client"
 msgstr ""
 
-#: api/admin.py:216
+#: api/admin.py:233
 #, python-format
 msgid "🎨 Version V%(num)d : %(title)s"
 msgstr ""
 
-#: api/admin.py:217
+#: api/admin.py:234
 #, python-format
 msgid "Publié le %(date)s"
 msgstr ""
 
-#: api/admin.py:218
+#: api/admin.py:235
 msgid "🖼️ Ouvrir l'aperçu"
 msgstr ""
 
-#: api/admin.py:235
+#: api/admin.py:252
 #, python-format
 msgid ""
 "Pour publier la <strong>Maquette V%(num)d</strong> au client, utilisez "
@@ -107,331 +107,331 @@ msgid ""
 "strong>."
 msgstr ""
 
-#: api/admin.py:272
+#: api/admin.py:289
 #, python-format
 msgid ""
 "%(count)d nouvelle(s) version(s) V%(v_num)d publiée(s) avec succès pour le "
 "Portail Client !"
 msgstr ""
 
-#: api/admin.py:295
+#: api/admin.py:312
 msgid "L'analyse doit être déclenchée via un bouton (POST)."
 msgstr ""
 
-#: api/admin.py:301
+#: api/admin.py:318
 msgid "Le brief n'existe pas."
 msgstr ""
 
-#: api/admin.py:304
+#: api/admin.py:321
 msgid "Vous n'avez pas la permission d'analyser ce brief."
 msgstr ""
 
-#: api/admin.py:322
+#: api/admin.py:339
 msgid "✅ Analyse Hadara AI mise à jour avec succès."
 msgstr ""
 
-#: api/admin.py:334
+#: api/admin.py:351
 msgid ""
 "⚠️ Ajoutez d’abord la maquette à publier dans la section 'Pièces Jointes'."
 msgstr ""
 
-#: api/admin.py:360
+#: api/admin.py:377
 #, python-format
 msgid ""
 "Maquette V%(num)d publiée avec succès ! Elle est immédiatement visible par "
 "le client."
 msgstr ""
 
-#: api/admin.py:382 api/admin.py:423 api/admin.py:895 api/admin.py:935
+#: api/admin.py:399 api/admin.py:440 api/admin.py:912 api/admin.py:952
 msgid "Client Hadara"
 msgstr ""
 
-#: api/admin.py:387 api/admin.py:428 api/admin.py:900 api/admin.py:940
+#: api/admin.py:404 api/admin.py:445 api/admin.py:917 api/admin.py:957
 #, python-format
 msgid "Facturation globale - %(brief_id)s"
 msgstr ""
 
-#: api/admin.py:399 api/admin.py:440 api/admin.py:912 api/admin.py:952
+#: api/admin.py:416 api/admin.py:457 api/admin.py:929 api/admin.py:969
 msgid "Encaissement rapide depuis le Brief"
 msgstr ""
 
-#: api/admin.py:403
+#: api/admin.py:420
 #, python-format
 msgid "Facture générée et encaissée (Wave) pour %(brief_id)s."
 msgstr ""
 
-#: api/admin.py:444
+#: api/admin.py:461
 #, python-format
 msgid "Facture générée et encaissée (Espèces) pour %(brief_id)s."
 msgstr ""
 
-#: api/admin.py:459 api/admin.py:1173
+#: api/admin.py:476 api/admin.py:1190
 msgid "👁️ Ouvrir"
 msgstr ""
 
-#: api/admin.py:462 api/admin.py:773
+#: api/admin.py:479 api/admin.py:790
 #, python-format
 msgid ""
 "Publier cette maquette en V%(num)d ? Elle sera immédiatement visible par le "
 "client."
 msgstr ""
 
-#: api/admin.py:463
+#: api/admin.py:480
 #, python-format
 msgid "🎨 Publier V%(num)d"
 msgstr ""
 
-#: api/admin.py:466
+#: api/admin.py:483
 msgid "📦 Préparer Livraison"
 msgstr ""
 
-#: api/admin.py:471
+#: api/admin.py:488
 msgid "Générer la facture et encaisser via Wave ?"
 msgstr ""
 
-#: api/admin.py:472
+#: api/admin.py:489
 msgid "Générer la facture et encaisser via Espèces ?"
 msgstr ""
 
-#: api/admin.py:473 api/admin.py:1178
+#: api/admin.py:490 api/admin.py:1195
 msgid "💳 Wave"
 msgstr ""
 
-#: api/admin.py:474 api/admin.py:1179
+#: api/admin.py:491 api/admin.py:1196
 msgid "💵 Espèces"
 msgstr ""
 
-#: api/admin.py:485
+#: api/admin.py:502
 msgid "Enregistrez le brief pour débloquer le panneau d'action."
 msgstr ""
 
-#: api/admin.py:645
+#: api/admin.py:662
 msgid "INCONNUE"
 msgstr ""
 
-#: api/admin.py:659
+#: api/admin.py:676
 msgid "Aucun risque ou manque détecté"
 msgstr ""
 
-#: api/admin.py:660
+#: api/admin.py:677
 msgid "Aucune question requise"
 msgstr ""
 
-#: api/admin.py:668
+#: api/admin.py:685
 msgid "📋 Copier"
 msgstr ""
 
-#: api/admin.py:669
+#: api/admin.py:686
 msgid "✅ Copié !"
 msgstr ""
 
-#: api/admin.py:677 api/admin.py:762
+#: api/admin.py:694 api/admin.py:779
 msgid "Hadara AI Analyzer"
 msgstr ""
 
-#: api/admin.py:679
+#: api/admin.py:696
 msgid "🔄 Réanalyser"
 msgstr ""
 
-#: api/admin.py:685
+#: api/admin.py:702
 msgid "Recommandation"
 msgstr ""
 
-#: api/admin.py:692
+#: api/admin.py:709
 msgid "Complétude"
 msgstr ""
 
-#: api/admin.py:702
+#: api/admin.py:719
 msgid "Complexité IA"
 msgstr ""
 
-#: api/admin.py:714
+#: api/admin.py:731
 msgid "Estimation Métier (Pricing Engine)"
 msgstr ""
 
-#: api/admin.py:718
+#: api/admin.py:735
 msgid "Budget Estimé"
 msgstr ""
 
-#: api/admin.py:720
+#: api/admin.py:737
 msgid "Acompte :"
 msgstr ""
 
-#: api/admin.py:723
+#: api/admin.py:740
 msgid "Charge de travail"
 msgstr ""
 
-#: api/admin.py:727
+#: api/admin.py:744
 msgid "Délai conseillé"
 msgstr ""
 
-#: api/admin.py:728
+#: api/admin.py:745
 msgid "jours"
 msgstr ""
 
-#: api/admin.py:736
+#: api/admin.py:753
 msgid "⚠️ Points d'attention"
 msgstr ""
 
-#: api/admin.py:740
+#: api/admin.py:757
 msgid "❓ À clarifier"
 msgstr ""
 
-#: api/admin.py:749
+#: api/admin.py:766
 msgid "📱 Brouillon WhatsApp (Généré par IA)"
 msgstr ""
 
-#: api/admin.py:764
+#: api/admin.py:781
 msgid ""
 "Obtenez instantanément l'estimation métier (prix/délai) couplée à une "
 "analyse intelligente des risques et un brouillon de réponse client."
 msgstr ""
 
-#: api/admin.py:766
+#: api/admin.py:783
 msgid "✨ Analyser ce brief"
 msgstr ""
 
-#: api/admin.py:774
+#: api/admin.py:791
 #, python-format
 msgid "📤 Publier V%(num)d"
 msgstr ""
 
-#: api/admin.py:775
+#: api/admin.py:792
 msgid "📦 Préparer la livraison HD"
 msgstr ""
 
-#: api/admin.py:777
+#: api/admin.py:794
 msgid "🎨 Projet en création"
 msgstr ""
 
-#: api/admin.py:777
+#: api/admin.py:794
 msgid "🔵 Le client demande une modification"
 msgstr ""
 
-#: api/admin.py:778
+#: api/admin.py:795
 msgid "La prochaine étape est de publier la première proposition."
 msgstr ""
 
-#: api/admin.py:778
+#: api/admin.py:795
 msgid "Publiez la nouvelle maquette une fois corrigée."
 msgstr ""
 
-#: api/admin.py:783
+#: api/admin.py:800
 msgid "📨 Brief reçu"
 msgstr ""
 
-#: api/admin.py:784
+#: api/admin.py:801
 msgid "Vérifiez les informations du client et saisissez le devis."
 msgstr ""
 
-#: api/admin.py:789
+#: api/admin.py:806
 msgid "💰 Devis Transmis"
 msgstr ""
 
-#: api/admin.py:790
+#: api/admin.py:807
 msgid "En attente de validation client. Aucun travail requis."
 msgstr ""
 
-#: api/admin.py:795
+#: api/admin.py:812
 msgid "💳 Paiement confirmé"
 msgstr ""
 
-#: api/admin.py:796
+#: api/admin.py:813
 msgid "Le projet peut commencer."
 msgstr ""
 
-#: api/admin.py:809
+#: api/admin.py:826
 msgid "🟡 En attente du retour client"
 msgstr ""
 
-#: api/admin.py:810
+#: api/admin.py:827
 msgid "Aucun travail requis pour le moment."
 msgstr ""
 
-#: api/admin.py:815
+#: api/admin.py:832
 msgid "🟢 Conception validée"
 msgstr ""
 
-#: api/admin.py:816
+#: api/admin.py:833
 msgid "La maquette finale a été approuvée par le client."
 msgstr ""
 
-#: api/admin.py:822
+#: api/admin.py:839
 msgid "✅ Projet Officiellement Terminé & Livré"
 msgstr ""
 
-#: api/admin.py:826
+#: api/admin.py:843
 msgid "Projet en cours de traitement."
 msgstr ""
 
-#: api/admin.py:844
+#: api/admin.py:861
 #, python-format
 msgid ""
 "Bonjour %(client)s, nous avons bien reçu votre brief pour %(project)s. Êtes-"
 "vous disponible pour en discuter ?"
 msgstr ""
 
-#: api/admin.py:852
+#: api/admin.py:869
 #, python-format
 msgid "Ouvrir WhatsApp pour %(client)s"
 msgstr ""
 
-#: api/admin.py:859
+#: api/admin.py:876
 #, python-format
 msgid "%(count)d projet(s) mis à jour."
 msgstr ""
 
-#: api/admin.py:866
+#: api/admin.py:883
 msgid "Les briefs sélectionnés ont été marqués comme 'Commande Validée'."
 msgstr ""
 
-#: api/admin.py:918
+#: api/admin.py:935
 #, python-format
 msgid "%(count)d encaissement(s) effectué(s) avec succès (Wave)."
 msgstr ""
 
-#: api/admin.py:958
+#: api/admin.py:975
 #, python-format
 msgid "%(count)d encaissement(s) effectué(s) avec succès (Espèces)."
 msgstr ""
 
-#: api/admin.py:972
+#: api/admin.py:989
 #, python-format
 msgid "%(count)d brief(s) analysé(s) avec succès par l'IA."
 msgstr ""
 
-#: api/admin.py:1035 api/admin.py:1069
+#: api/admin.py:1052 api/admin.py:1086
 msgid "🖼️ Sans image"
 msgstr ""
 
-#: api/admin.py:1207
+#: api/admin.py:1224
 msgid "Encaissement rapide (Wave)"
 msgstr ""
 
-#: api/admin.py:1209
+#: api/admin.py:1226
 #, python-format
 msgid "Encaissement Wave réussi pour %(doc)s."
 msgstr ""
 
-#: api/admin.py:1226
+#: api/admin.py:1243
 msgid "Encaissement rapide (Espèces)"
 msgstr ""
 
-#: api/admin.py:1228
+#: api/admin.py:1245
 #, python-format
 msgid "Encaissement Espèces réussi pour %(doc)s."
 msgstr ""
 
-#: api/admin.py:1248 api/admin.py:1264
+#: api/admin.py:1265 api/admin.py:1281
 msgid "Encaissement rapide depuis mobile"
 msgstr ""
 
-#: api/admin.py:1251
+#: api/admin.py:1268
 #, python-format
 msgid "%(count)d paiement(s) enregistré(s) avec succès (Wave)."
 msgstr ""
 
-#: api/admin.py:1267
+#: api/admin.py:1284
 #, python-format
 msgid "%(count)d paiement(s) enregistré(s) avec succès (Espèces)."
 msgstr ""
@@ -469,9 +469,9 @@ msgstr ""
 msgid "Jeton invalide"
 msgstr ""
 
-#: api/auth_views.py:82 api/views.py:113 api/views.py:125 api/views.py:144
-#: api/views.py:313 api/views.py:318 api/views.py:324 api/views.py:333
-#: api/views.py:338 api/views.py:344 api/views.py:349
+#: api/auth_views.py:82 api/views.py:158 api/views.py:172 api/views.py:184
+#: api/views.py:353 api/views.py:358 api/views.py:364 api/views.py:373
+#: api/views.py:378 api/views.py:384 api/views.py:389
 msgid "Non autorisé"
 msgstr ""
 
@@ -606,7 +606,7 @@ msgid ""
 "disponibles au téléchargement."
 msgstr ""
 
-#: api/views.py:59 api/views.py:244
+#: api/views.py:59 api/views.py:284
 #, python-format
 msgid "Bonjour %(name)s,"
 msgstr ""
@@ -625,100 +625,105 @@ msgstr ""
 msgid "Accéder à mon espace"
 msgstr ""
 
-#: api/views.py:63 api/views.py:249
+#: api/views.py:63 api/views.py:289
 msgid "L'équipe Hadara Studio."
 msgstr ""
 
-#: api/views.py:185
+#: api/views.py:137
+msgid "Transition de statut non autorisée."
+msgstr ""
+
+#: api/views.py:225
 msgid "Particulier"
 msgstr ""
 
-#: api/views.py:192
+#: api/views.py:232
 msgid "Haute"
 msgstr ""
 
-#: api/views.py:192
+#: api/views.py:232
 msgid "Normale"
 msgstr ""
 
-#: api/views.py:196
+#: api/views.py:236
 msgid "NOUVEAU BRIEF RECU"
 msgstr ""
 
-#: api/views.py:198
+#: api/views.py:238
 msgid "N° Dossier"
 msgstr ""
 
-#: api/views.py:199 templates/admin/index.html:210
+#: api/views.py:239 templates/admin/index.html:210
+#: templates/admin/index.html:289
 msgid "Client"
 msgstr ""
 
-#: api/views.py:200
+#: api/views.py:240
 msgid "WhatsApp"
 msgstr ""
 
-#: api/views.py:201
+#: api/views.py:241
 msgid "Type de projet"
 msgstr ""
 
-#: api/views.py:202
+#: api/views.py:242
 msgid "Intitule"
 msgstr ""
 
-#: api/views.py:203
+#: api/views.py:243
 msgid "Format"
 msgstr ""
 
-#: api/views.py:204
+#: api/views.py:244
 msgid "Budget"
 msgstr ""
 
-#: api/views.py:205
+#: api/views.py:245
 msgid "Livraison"
 msgstr ""
 
-#: api/views.py:206
+#: api/views.py:246
 msgid "Urgence"
 msgstr ""
 
-#: api/views.py:243
+#: api/views.py:283
 msgid "[Hadara Studio] Confirmation de réception de votre brief"
 msgstr ""
 
-#: api/views.py:245
+#: api/views.py:285
 #, python-format
 msgid ""
 "Nous vous confirmons la bonne réception de votre demande (Projet: %(title)s)."
 msgstr ""
 
-#: api/views.py:246
+#: api/views.py:286
 msgid ""
 "Notre équipe va l'étudier avec attention. Vous recevrez très prochainement "
 "une estimation ou un devis détaillé."
 msgstr ""
 
-#: api/views.py:247
+#: api/views.py:287
 msgid ""
 "Vous pouvez suivre l'avancement de votre projet depuis votre espace client :"
 msgstr ""
 
-#: api/views.py:248
+#: api/views.py:288
 msgid "Mon espace projet"
 msgstr ""
 
-#: api/views.py:283
+#: api/views.py:323
 msgid "Messages missing"
 msgstr ""
 
-#: api/views.py:298
+#: api/views.py:338
 msgid "Texte manquant"
 msgstr ""
 
-#: api/views.py:398
+#: api/views.py:438
 msgid "Seul l'administrateur peut voir les statistiques."
 msgstr ""
 
-#: api/views.py:477
+#: api/views.py:517
 msgid "Payment amount exceeds outstanding balance."
 msgstr ""
 
@@ -1532,7 +1537,7 @@ msgstr ""
 msgid "Type de Projet"
 msgstr ""
 
-#: templates/admin/index.html:212
+#: templates/admin/index.html:212 templates/admin/index.html:291
 msgid "Statut"
 msgstr ""
 
@@ -1540,11 +1545,11 @@ msgstr ""
 msgid "Montant Estimé"
 msgstr ""
 
-#: templates/admin/index.html:214
+#: templates/admin/index.html:214 templates/admin/index.html:292
 msgid "Date"
 msgstr ""
 
-#: templates/admin/index.html:215
+#: templates/admin/index.html:215 templates/admin/index.html:293
 msgid "Action"
 msgstr ""
 
@@ -1581,42 +1586,62 @@ msgid "Tous les briefs ont été traités ! Aucun nouveau brief en attente."
 msgstr ""
 
 #: templates/admin/index.html:277
-msgid "Modules Hadara Manager"
+msgid "GraphistePrint — Commandes à traiter"
 msgstr ""
 
-#: templates/admin/index.html:284
-msgid "Briefs & Projets"
+#: templates/admin/index.html:280
+msgid "Voir toutes les commandes"
+msgstr ""
+
+#: templates/admin/index.html:288
+msgid "Référence"
 msgstr ""
 
 #: templates/admin/index.html:290
-msgid "Hadara Store"
-msgstr ""
-
-#: templates/admin/index.html:296
-msgid "Portfolio"
-msgstr ""
-
-#: templates/admin/index.html:302
-msgid "Modèles de Brief"
-msgstr ""
-
-#: templates/admin/index.html:308
-msgid "GraphistePrint"
+msgid "Agence"
 msgstr ""
 
 #: templates/admin/index.html:314
+msgid "Aucune commande GraphistePrint en attente de traitement."
+msgstr ""
+
+#: templates/admin/index.html:332
+msgid "Modules Hadara Manager"
+msgstr ""
+
+#: templates/admin/index.html:339
+msgid "Briefs & Projets"
+msgstr ""
+
+#: templates/admin/index.html:345
+msgid "Hadara Store"
+msgstr ""
+
+#: templates/admin/index.html:351
+msgid "Portfolio"
+msgstr ""
+
+#: templates/admin/index.html:357
+msgid "Modèles de Brief"
+msgstr ""
+
+#: templates/admin/index.html:363
+msgid "GraphistePrint"
+msgstr ""
+
+#: templates/admin/index.html:369
 msgid "Utilisateurs & Accès"
 msgstr ""
 
-#: templates/admin/index.html:326
+#: templates/admin/index.html:381
 msgid "Dernières modifications"
 msgstr ""
 
-#: templates/admin/index.html:349
+#: templates/admin/index.html:404
 #, python-format
 msgid "%(time)s ago"
 msgstr ""
 
-#: templates/admin/index.html:355
+#: templates/admin/index.html:410
 msgid "Aucune action récente."
 msgstr ""

@@ -36,12 +36,25 @@ def _hadara_each_context(self, request):
         
         active_products = StoreProduct.objects.filter(visible=True).count()
         latest_briefs = list(
-            Brief.objects.exclude(status__in=['termine', 'commande_validee']).order_by('-created_at')[:6]
+            Brief.objects.filter(
+                status__in=['nouveau', 'pending', 'acompte_recu', 'en_creation']
+            ).order_by('-created_at')[:6]
         )
+        from printshops.models import PrintOrder
+        print_actionable_statuses = [
+            'new', 'to_verify', 'awaiting_quote', 'validated', 'in_production', 'quality_check'
+        ]
+        latest_print_orders = list(
+            PrintOrder.objects.filter(status__in=print_actionable_statuses)
+            .select_related('branch')
+            .order_by('-created_at')[:6]
+        )
+        pending_print_orders = PrintOrder.objects.filter(status__in=print_actionable_statuses).count()
     except Exception:
-        pending = all_briefs = active_products = 0
+        pending = all_briefs = active_products = pending_print_orders = 0
         ca_facture = ca_encaisse = ca_restant = en_retard = 0
         latest_briefs = []
+        latest_print_orders = []
 
     ctx.update({
         'kpi_pending_briefs': pending,
@@ -52,6 +65,8 @@ def _hadara_each_context(self, request):
         'kpi_en_retard': en_retard,
         'kpi_active_products': active_products,
         'kpi_latest_briefs': latest_briefs,
+        'kpi_latest_print_orders': latest_print_orders,
+        'kpi_pending_print_orders': pending_print_orders,
     })
     return ctx
 
